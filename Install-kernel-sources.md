@@ -12,8 +12,10 @@ This guide assumes everything is done as root
 Long running commands are timed with the ''time'' command.
 
 ## make zinstall preperation
-''make zinstall'' won't work out of the box. One piece is missing.
-This is a simple solution with the caveat that ''make install'' will do ''zinstall''
+''make zinstall'' won't work out of the box. One piece is missing.  
+*/sbin/installkernel* needs to find a script.
+
+This is a simple solution with the caveat that ''make install'' will actually do ''zinstall''
 
 Create directory
 
@@ -38,9 +40,11 @@ Make the file execuable
 
     chmod +x /etc/kernel/postinst.d/kernel_img
 
-Note: This is an example of how this script will be invoked by the kernel build system
+It is also possible to override /sbin/installkernel with INSTALLKERNEL. See [kbuild.txt](http://www.kernel.org/doc/Documentation/kbuild/kbuild.txt)
 
+    # This is an example on how 'make zinstall' will call the script /sbin/installkernel
     /sbin/installkernel 3.2.27+ arch/arm/boot/zImage System.map "/boot"
+
 
 ## Install programs
     apt-get update
