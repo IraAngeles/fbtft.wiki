@@ -1,0 +1,33 @@
+This page list some ways to test the framebuffer drivers.
+All commands are issued from a SSH session.
+
+
+## mplayer
+WIDTH is the display width.  
+_scale_ is used because the movie is larger than most small displays. -3 means keep aspect ratio and calculate height.
+
+    apt-get install -y mplayer
+    wget http://fredrik.hubbe.net/plugger/test.mpg
+
+    mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=WIDTH:-3 test.mpg
+
+## Image viewer
+
+    apt-get -y install fim
+    wget http://www.olsug.org/wiki/images/9/95/Tux-small.png
+
+    FRAMEBUFFER=/dev/fb1 fim Tux-small.png
+
+## Console
+Use display as the primary console.  
+If a keyboard is plugged in after power on, a reboot may be necessary.
+
+    # Map console 1 to framebuffer 1, login screen will show up on the display
+    con2fbmap 1 1
+
+    con2fbmap 1
+    console 1 is mapped to framebuffer 1
+
+    # Revert
+    con2fbmap 1 0
+
