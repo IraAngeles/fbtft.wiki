@@ -29,7 +29,7 @@ Verify configuration and see if any new options has been added to the kernel bet
 
 ## Build and install kernel/modules
 
-    # build targets: vmlinux, modules, zImage. This takes betwen 8 and 9 hours. Overnight job?
+    # build targets: vmlinux, modules, zImage. This takes between 8 and 9 hours. Overnight job?
     time make
 
     # Install kernel
@@ -56,6 +56,6 @@ Verify configuration and see if any new options has been added to the kernel bet
     # 1. Install all modules
     make install
 
-    # 2. install one module (example)
+    # 2. install only one driver (example)
     cp fbtft.ko /usr/lib/modules/3.2.27+/not sure which subdir
     cp adafruit22fb.ko /usr/lib/modules/3.2.27+/not sure which subdir
