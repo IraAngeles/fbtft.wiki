@@ -23,7 +23,7 @@ Enable options not available in menuconfig
     sed -i '/CONFIG_FB_DEFERRED_IO/s/# \([A-Z0-9_]*\) is not set/\1=y/' .config
     sed -i '/CONFIG_FB_SYS/s/# \([A-Z0-9_]*\) is not set/\1=y/' .config
 
-Verify configuration and see if new options has been added to the kernel between distro release and now
+Verify configuration and see if any new options has been added to the kernel between distro release and now
 
     make oldconfig
 
