@@ -3,6 +3,13 @@ The _fbtft_ drivers will be build as out-of-tree kernel modules.
 
 First [Install kernel sources](https://github.com/notro/fbtft/wiki/Install-kernel-sources)
 
+## Enable SPI
+SPI is disabled on this distro. Comment out blacklisting.
+
+/etc/modprobe.d/raspi-blacklist.conf
+
+    #blacklist spi-bcm2708
+
 ## Configure kernel
 First the kernel must be set up with the kernel configuration options required by _fbtft_.
 
@@ -22,7 +29,7 @@ Verify configuration and see if new options has been added to the kernel between
 
 ## Build and install kernel/modules
 
-    # build targets: vmlinux, modules, zImage. This takes betwen 8 and 9 hours. Over night job?
+    # build targets: vmlinux, modules, zImage. This takes betwen 8 and 9 hours. Overnight job?
     time make
 
     # Install kernel
