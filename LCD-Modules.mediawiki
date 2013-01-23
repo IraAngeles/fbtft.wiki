@@ -1,0 +1,21 @@
+== Supported LCD Modules ==
+
+{|
+!Module
+!Driver
+!SPI
+!Controller
+!URL
+|-
+|Adafruit 2.2
+|adafruit22fb
+|9-bit
+|HX8340bn
+|www.adafruit.com
+|-
+|Sainsmart 1.8
+|sainsmart18fb
+|8-bit
+|ST7735R
+|www.sainsmart.com
+|}
