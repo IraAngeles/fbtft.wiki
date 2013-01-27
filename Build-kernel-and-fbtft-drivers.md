@@ -22,6 +22,44 @@ SPI is disabled on this distro. Comment out blacklisting.
     ln fbtft/fbtft.h ../../include/linux/fbtft.h
 
 
+## Configure plattform devices
+Make the kernel aware of the connected display.  
+This info is contained in *arch/arm/mach-bcm2708/bcm2708.c*  
+For testing, *spidevices* can be used instead (no boot console).  
+To get a boot console, *fbtft* and the driver must me compiled into the kernel.
+
+Add this to the include section so the structures are available:
+
+    #include <linux/fbtft.h>
+
+Example config
+
+    static const struct fbtft_gpio adafruit22_gpios[] = {
+    	{ "reset", 25 },
+    	{ },
+    };
+    
+    static struct fbtft_platform_data adafruit22_pdata = {
+    	.gpios = adafruit22_gpios,
+    };
+    
+    static struct spi_board_info bcm2708_spi_devices[] = {
+    	{
+    		.modalias = "adafruit22fb",
+    		.max_speed_hz = 32000000,
+    		.bus_num = 0,
+    		.chip_select = 0,
+    		.mode = SPI_MODE_0,
+    		.platform_data = &adafruit22_pdata,
+    	}, {
+    		.modalias = "spidev",
+    		.max_speed_hz = 500000,
+    		.bus_num = 0,
+    		.chip_select = 1,
+    		.mode = SPI_MODE_0,
+    	}
+    };
+
 ## Configure kernel
 Copy configuration from the running kernel
 
@@ -53,3 +91,12 @@ y - copiles it into the kermel image (shown as a star *)
 
     # Reboot into the new kernel
     shutdown -r now
+
+## Console
+To use the display as a console, add this to the end of the line in */boot/cmdline.txt*
+
+    fbcon=map:10 fbcon=font:ProFont6x11
+
+*fbcon=rotate:1* can also be used. See
+[fbcon doc](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
+for more info.
