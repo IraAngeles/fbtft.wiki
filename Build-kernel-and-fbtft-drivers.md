@@ -18,6 +18,9 @@ SPI is disabled on this distro. Comment out blacklisting.
     echo "obj-y += fbtft/" >> Makefile
     sed -i 's/endmenu/source "drivers\/video\/fbtft\/Kconfig"\n\nendmenu/' Kconfig
 
+    # Make the header file available
+    ln fbtft/fbtft.h ../../include/linux/fbtft.h
+
 
 ## Configure kernel
 Copy configuration from the running kernel
@@ -50,4 +53,3 @@ y - copiles it into the kermel image (shown as a star *)
 
     # Reboot into the new kernel
     shutdown -r now
-
