@@ -1,5 +1,5 @@
 This guide shows how to build the kernel on the Raspberry Pi itself (takes 8-9 hours).  
-Cross compiling on a faster machine is possible.
+Cross compiling on a faster machine is possible. See [http://elinux.org/RPi_Kernel_Compilation](http://elinux.org/RPi_Kernel_Compilation).
 
 First [Install kernel sources](https://github.com/notro/fbtft/wiki/Install-kernel-sources)
 
