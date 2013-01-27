@@ -45,11 +45,11 @@ y - copiles it into the kermel image (shown as a star *)
     # build targets: vmlinux, modules, zImage. This takes between 8 and 9 hours. Overnight job?
     time make
 
-    # Install kernel
-    make zinstall
-
     # Install modules
     make modules_install
+
+    # Install kernel
+    make zinstall
 
     # Reboot into the new kernel
     shutdown -r now
