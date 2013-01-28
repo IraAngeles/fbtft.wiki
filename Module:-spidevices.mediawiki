@@ -32,6 +32,9 @@ Now, changing the SPI setup only means building and reloading this module.
  # Rebuilding only changed FBTFT modules
  make modules SUBDIRS=drivers/video/fbtft
  
+ # Remove module if previously loaded
+ rmmod spidevices
+ 
  # Insert module
  insmod drivers/video/fbtft/spidevices.ko
  
