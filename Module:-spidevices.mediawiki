@@ -26,7 +26,7 @@ During testing and development, changing this file frequently is a lot of overhe
 To remedy this the ''spidevices'' module was born.
 The module deletes the info given in the platform file, and adds new devices.
 
-Now, changing the SPI setup, only means building and reloading this module.
+Now, changing the SPI setup only means building and reloading this module.
 
  <nowiki>cd /usr/src/linux
  # Rebuilding only changed FBTFT modules
