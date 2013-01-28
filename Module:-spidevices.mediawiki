@@ -1,0 +1,45 @@
+Devices on the SPI bus must be explicit specified for the kernel to know about them. There is no enumeration protocol on this bus, as on other busses like PCI.
+This information is therefore given in the so called platform file.
+
+On the rPi this is: [https://github.com/raspberrypi/linux/blob/rpi-3.6.y/arch/arm/mach-bcm2708/bcm2708.c arch/arm/mach-bcm2708/bcm2708.c]
+
+As of this writing the relevant section is:
+ <nowiki>static struct spi_board_info bcm2708_spi_devices[] = {
+     {
+         .modalias = "spidev",
+         .max_speed_hz = 500000,
+         .bus_num = 0,
+         .chip_select = 0,
+         .mode = SPI_MODE_0,
+     }, {
+         .modalias = "spidev",
+         .max_speed_hz = 500000,
+         .bus_num = 0,
+         .chip_select = 1,
+         .mode = SPI_MODE_0,
+     }
+ };
+</nowiki>
+
+During testing and development, changing this file frequently is a lot of overhead, since the kernel must be rebuilt each time.
+
+To remedy this the ''spidevices'' module was born.
+The module deletes the info given in the platform file, and adds new devices.
+
+Now, changing the SPI setup, only means building and reloading this module.
+
+ <nowiki>cd /usr/src/linux
+ # Rebuilding only changed FBTFT modules
+ make modules SUBDIRS=drivers/video/fbtft
+ 
+ # Insert module
+ insmod drivers/video/fbtft/spidevices.ko
+ 
+ # See ouput from module
+ dmesg
+</nowiki>
+
+Remember: ''modprobe'' loads modules from ''/lib/modules/''.
+Use ''insmod'' if ''make modules_install'' has not been used.
+
+Tip: When using ''rmmod'': just start writing the modulename and press TAB to get the full name.
