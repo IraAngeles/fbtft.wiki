@@ -79,7 +79,7 @@ GPIOs: reset=18 (when overriding, all must be mentioned)
  spidevices:      sainsmart18fb spi0.1 16000kHz 8 bits mode=0x00
 
 Remember: [http://linux.die.net/man/8/modprobe modprobe] loads modules from ''/lib/modules/''.
-Use [http://linux.die.net/man/8/insmod insmod] if ''make modules_install'' has not been used.
+Use [http://linux.die.net/man/8/insmod insmod] to load a kernel module file directly.
 
 Tip: When using [http://linux.die.net/man/8/rmmod rmmod]: just start writing the modulename and press TAB to get the full name.
 
