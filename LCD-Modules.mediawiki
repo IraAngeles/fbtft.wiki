@@ -22,3 +22,5 @@
 
 
 Video: [http://youtu.be/0vfDifIU7gw Raspberry Pi boots on a small display and shows a movie simultaneously on two displays]
+
+See [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support note] about 9-bit support in Raspian.
