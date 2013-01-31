@@ -24,25 +24,67 @@ As of this writing the relevant section is:
 During testing and development, changing this file frequently is a lot of overhead, since the kernel must be rebuilt each time.
 
 To remedy this the ''spidevices'' module was born.
-The module deletes the info given in the platform file, and adds new devices.
+The module deletes the info given in the platform file if needed, and adds the specified device.
 
-Now, changing the SPI setup only means building and reloading this module.
+ # List supported parameters
+ modinfo -p ./spidevices.ko
+ name:Devicename (required). name=list lists supported devices. (charp)
+ busnum:SPI bus number (default=0) (uint)
+ cs:SPI chip select (default=0) (uint)
+ speed:SPI speed (used to override default) (uint)
+ mode:SPI mode (used to override default) (int)
+ gpios:List of gpios. Comma seperated with the form: reset:23,dc:24 (used to override default) (array of charp)
 
- <nowiki>cd /usr/src/linux
- # Rebuilding only changed FBTFT modules
- make modules SUBDIRS=drivers/video/fbtft
- 
+Load adafruit22fb device with default values:
+
  # Remove module if previously loaded
  rmmod spidevices
  
  # Insert module
- insmod drivers/video/fbtft/spidevices.ko
+ insmod ./spidevices.ko name=adafruit22fb
+ 
+ # Or if the module is installed
+ modprobe spidevices name=adafruit22fb
  
  # See ouput from module
  dmesg
-</nowiki>
+ spidevices:  SPI registered devices:
+ spidevices:  GPIOS used by 'adafruit22fb':
+ spidevices:    'reset' = GPIO25
+ spidevices:    'blank' = GPIO23
+ spidevices:  SPI registered devices:
+ spidevices:      adafruit22fb spi0.0 32000kHz 8 bits mode=0x00
 
-Remember: ''modprobe'' loads modules from ''/lib/modules/''.
-Use ''insmod'' if ''make modules_install'' has not been used.
+Show supported devices
 
-Tip: When using ''rmmod'': just start writing the modulename and press TAB to get the full name.
+ insmod ./spidevices.ko name=list
+ Error: could not insert module ./spidevices.ko: Operation canceled
+ dmesg
+ spidevices:  SPI registered devices:
+ spidevices:  Supported drivers:
+ spidevices:      adafruit22fb
+ spidevices:      sainsmart18fb
+
+'''Example'''<br />
+Driver: sainsmart18fb<br />
+SPI: spi0.1 at 16MHz<br />
+GPIOs: reset=18 (when overriding, all must be mentioned)
+
+ insmod ./spidevices.ko name=sainsmart18fb cs=1 speed=16000000 gpios=reset:18,dc:24
+ spidevices:  SPI registered devices:
+ spidevices:  GPIOS used by 'sainsmart18fb':
+ spidevices:    'reset' = GPIO18
+ spidevices:    'dc' = GPIO24
+ spidevices:  SPI registered devices:
+ spidevices:      sainsmart18fb spi0.1 16000kHz 8 bits mode=0x00
+
+Remember: [http://linux.die.net/man/8/modprobe modprobe] loads modules from ''/lib/modules/''.
+Use [http://linux.die.net/man/8/insmod insmod] if ''make modules_install'' has not been used.
+
+Tip: When using [http://linux.die.net/man/8/rmmod rmmod]: just start writing the modulename and press TAB to get the full name.
+
+=== A note on probe() ===
+When loading a driver, it's ''init()'' function is called and the device(s) it supports is made known to the kernel.<br />
+If the device it supports is registered in the kernel, the drivers ''probe()'' function is called with the device as an argument.<br />
+So, loading a driver when the device is not present, will just sit there. It is loaded, but it won't do anything before the supported device is present.<br />
+A driver can support more than one device.
