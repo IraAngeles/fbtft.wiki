@@ -5,22 +5,125 @@
 !Driver
 !SPI
 !Controller
-!URL
+!Note
 |-
 |Adafruit 2.2
 |adafruit22fb
 |9-bit
 |HX8340bn
-|www.adafruit.com
+|
 |-
 |Sainsmart 1.8
 |sainsmart18fb
 |8-bit
 |ST7735R
-|www.sainsmart.com
+|
 |}
 
 
 Video: [http://youtu.be/0vfDifIU7gw Raspberry Pi boots on a small display and shows a movie simultaneously on two displays]
 
 See [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support note] about 9-bit support in Raspian.
+
+
+=== Adafruit 2.2" ===
+Product page: http://adafruit.com/products/797
+
+'''Wiring'''
+{|
+!Display
+!Driver gpio name
+!Raspberry Pi
+!Remark
+|-
+|BL
+| blank
+|
+|
+|-
+|MISO
+|
+|
+| Used by SD-card
+|-
+|SCK
+|
+|SCLK
+|
+|-
+|MOSI
+|
+|MOSI
+|
+|-
+|CS
+|
+|CSn
+|Chip Select
+|-
+|SDCS
+|
+|
+|SC-card detect
+|-
+|RST
+| reset
+|
+|
+|-
+|VIN
+|
+|P1-01 or P1-17
+|3.3V
+|-
+|GND
+|
+|P1-{6,9,14,20,25}
+|
+|}
+
+=== Sainsmart 1.8" ===
+Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
+
+'''Wiring'''
+{|
+!Display
+!Driver gpio name
+!Raspberry Pi
+!Remark
+|-
+|GND
+|
+|
+|
+|-
+|VCC
+|
+|
+|
+|-
+|SCL
+|
+|SCLK
+|
+|-
+|SDA
+|
+|MOSI
+|
+|-
+|RS/DC
+|dc
+|
+|Command/data
+|-
+|RES
+|reset
+|
+|
+|-
+|CS
+|
+|CSn
+|Chip Select
+|}
