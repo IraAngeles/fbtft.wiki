@@ -13,6 +13,12 @@
 |HX8340bn
 |See [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support note] about 9-bit support in Raspian.
 |-
+|Adafruit 1.8
+|adafruit18fb
+|8-bit
+|ST7735R
+|Not tested
+|-
 |Sainsmart 1.8
 |sainsmart18fb
 |8-bit
@@ -79,6 +85,9 @@ Product page: http://adafruit.com/products/797
 |P1-{6,9,14,20,25}
 |
 |}
+
+=== Adafruit 2.2" ===
+Product page: http://www.adafruit.com/products/358
 
 === Sainsmart 1.8" ===
 Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
