@@ -27,23 +27,21 @@ To remedy this the ''spidevices'' module was born.
 The module deletes the info given in the platform file if needed, and adds the specified device.
 
  # List supported parameters
- modinfo -p ./spidevices.ko
+ modinfo -p spidevices
  name:Devicename (required). name=list lists supported devices. (charp)
  busnum:SPI bus number (default=0) (uint)
  cs:SPI chip select (default=0) (uint)
  speed:SPI speed (used to override default) (uint)
  mode:SPI mode (used to override default) (int)
  gpios:List of gpios. Comma seperated with the form: reset:23,dc:24 (used to override default) (array of charp)
+ fps:Frames per second (used to override default) (uint)
+ txbuflen:txbuflen (used to override default) (int)
 
 Load adafruit22fb device with default values:
 
  # Remove module if previously loaded
  rmmod spidevices
  
- # Insert module
- insmod ./spidevices.ko name=adafruit22fb
- 
- # Or if the module is installed
  modprobe spidevices name=adafruit22fb
  
  # See ouput from module
@@ -57,7 +55,8 @@ Load adafruit22fb device with default values:
 
 Show supported devices
 
- insmod ./spidevices.ko name=list
+ # modprobe doesn't work for some reason..
+ insmod /lib/modules/3.6.11+/kernel/drivers/video/fbtft/spidevices.ko name=list
  Error: could not insert module ./spidevices.ko: Operation canceled
  dmesg
  spidevices:  SPI registered devices:
@@ -70,16 +69,13 @@ Driver: sainsmart18fb<br />
 SPI: spi0.1 at 16MHz<br />
 GPIOs: reset=18 (when overriding, all must be mentioned)
 
- insmod ./spidevices.ko name=sainsmart18fb cs=1 speed=16000000 gpios=reset:18,dc:24
+ modprobe spidevices name=sainsmart18fb cs=1 speed=16000000 gpios=reset:18,dc:24
  spidevices:  SPI registered devices:
  spidevices:  GPIOS used by 'sainsmart18fb':
  spidevices:    'reset' = GPIO18
  spidevices:    'dc' = GPIO24
  spidevices:  SPI registered devices:
  spidevices:      sainsmart18fb spi0.1 16000kHz 8 bits mode=0x00
-
-Remember: [http://linux.die.net/man/8/modprobe modprobe] loads modules from ''/lib/modules/''.
-Use [http://linux.die.net/man/8/insmod insmod] to load a kernel module file directly.
 
 Tip: When using [http://linux.die.net/man/8/rmmod rmmod]: just start writing the modulename and press TAB to get the full name.
 
