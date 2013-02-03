@@ -47,10 +47,14 @@ Load adafruit22fb device with default values:
  # See ouput from module
  dmesg
  spidevices:  SPI registered devices:
+ spidevices:      spidev spi0.0 5000kHz 8 bits mode=0x00
+ spidevices:      spidev spi0.1 5000kHz 8 bits mode=0x00
+ spidevices: Deleting spi0.0
  spidevices:  GPIOS used by 'adafruit22fb':
  spidevices:    'reset' = GPIO25
  spidevices:    'blank' = GPIO23
  spidevices:  SPI registered devices:
+ spidevices:      spidev spi0.1 5000kHz 8 bits mode=0x00
  spidevices:      adafruit22fb spi0.0 32000kHz 8 bits mode=0x00
 
 Show supported devices
