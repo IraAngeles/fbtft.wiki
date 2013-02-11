@@ -34,15 +34,6 @@ Add this to the include section so the structures are available:
 
 Example config
 
-    static const struct fbtft_gpio adafruit22_gpios[] = {
-    	{ "reset", 25 },
-    	{ },
-    };
-    
-    static struct fbtft_platform_data adafruit22_pdata = {
-    	.gpios = adafruit22_gpios,
-    };
-    
     static struct spi_board_info bcm2708_spi_devices[] = {
     	{
     		.modalias = "adafruit22fb",
@@ -50,7 +41,13 @@ Example config
     		.bus_num = 0,
     		.chip_select = 0,
     		.mode = SPI_MODE_0,
-    		.platform_data = &adafruit22_pdata,
+    		.platform_data = &(struct fbtft_platform_data) {
+    			.gpios = (const struct fbtft_gpio []) {
+    				{ "reset", 25 },
+    				{ "backlight", 23 },
+    				{},
+    			},
+    		}
     	}, {
     		.modalias = "spidev",
     		.max_speed_hz = 500000,
