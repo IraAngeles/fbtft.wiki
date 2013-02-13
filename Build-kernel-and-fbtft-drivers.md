@@ -94,7 +94,7 @@ To use the display as a console, add this to the end of the line in */boot/cmdli
 
     fbcon=map:10 fbcon=font:ProFont6x11
 
-*fbcon=rotate:1* can also be used. But support for it must compiled in:
+*fbcon=rotate:1* can also be used. But support for it must be enable in the kernel configuration:
 
     Device Drivers -> Graphics support -> Console display driver support -> Framebuffer Console Rotation
 
