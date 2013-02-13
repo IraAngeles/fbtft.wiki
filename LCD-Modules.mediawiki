@@ -9,9 +9,9 @@
 |-
 |Adafruit 2.2
 |adafruit22fb
-|9-bit
+|9/8-bit
 |HX8340bn
-|See [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support note] about 9-bit support in Raspian.
+|Can emulate 9-bit using 8-bit if [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support needed].
 |-
 |Adafruit 1.8
 |adafruit18fb
