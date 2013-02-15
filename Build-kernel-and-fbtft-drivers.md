@@ -100,3 +100,15 @@ To use the display as a console, add this to the end of the line in */boot/cmdli
 
 [fbcon.txt](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
 has more info.
+
+## Load modules automatically at boot
+To load kernel modules/drivers at boot, add them to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
+
+    # /etc/modules: kernel modules to load at boot time.
+    #
+    # This file contains the names of kernel modules that should be loaded
+    # at boot time, one per line. Lines beginning with "#" are ignored.
+    # Parameters can be specified after the module name.
+    
+    snd-bcm2835
+    adafruit22fb
