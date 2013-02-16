@@ -1,4 +1,4 @@
-To make pygame use the display, two evironment variables must be set:
+For pygame to use the display, two evironment variables must be set:
 
 **Shell**
 
