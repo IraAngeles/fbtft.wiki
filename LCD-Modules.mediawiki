@@ -86,11 +86,8 @@ Product page: http://adafruit.com/products/797
 |
 |}
 
-=== Adafruit 2.2" ===
-Product page: http://www.adafruit.com/products/358
-
 === Adafruit 1.8" ===
-Product page: https://www.adafruit.com/products/358
+Product page: http://www.adafruit.com/products/358
 
 '''Wiring'''
 {|
