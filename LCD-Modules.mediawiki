@@ -17,7 +17,7 @@
 |adafruit18fb
 |8-bit
 |ST7735R
-|Not tested
+|Works - green tab version
 |-
 |Sainsmart 1.8
 |sainsmart18fb
@@ -88,6 +88,67 @@ Product page: http://adafruit.com/products/797
 
 === Adafruit 2.2" ===
 Product page: http://www.adafruit.com/products/358
+
+=== Adafruit 1.8" ===
+Product page: https://www.adafruit.com/products/358
+
+'''Wiring'''
+{|
+!Display
+!Driver gpio name
+!Raspberry Pi
+!Remark
+|-
+|LITE
+|
+|P1-02
+|Backlight 5V 
+|-
+|MISO
+|
+|GPIO9 MISO P1-21
+|Used by SD-card
+|-
+|SCK
+|
+|GPIO11 SCLK P1-23
+|
+|-
+|MOSI
+|
+|GPIO10 MOSI P1-19
+|
+|-
+|TFT_CS
+|
+|GPIO8 CE0 P1-24
+|TFT Chip Select
+|-
+|CARD_CS
+|
+|
+|microSD Chip Select
+|-
+|D/C
+|dc
+|GPIO24 P1-18
+|
+|-
+|RESET
+|reset
+|GPIO25 P1-22
+|
+|-
+|VCC
+|
+|P1-01 or P1-17
+|3.3V
+|-
+|GND
+|
+|P1-{6,9,14,20,25}
+|
+|}
 
 === Sainsmart 1.8" ===
 Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
