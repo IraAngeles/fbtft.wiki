@@ -24,6 +24,12 @@
 |8-bit
 |ST7735R
 |
+|-
+|Nokia 5110/3310
+|nokia3310fb
+|8-bit
+|PCD8544
+|Rotation is not supported yet. Display is 48x84.
 |}
 
 
@@ -191,4 +197,55 @@ Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sai
 |
 |CSn
 |Chip Select
+|}
+
+=== Nokia 5110/3310 ===
+Product page: http://adafruit.com/products/338
+
+'''Wiring'''
+{|
+!Display
+!Driver gpio name
+!Raspberry Pi
+!Remark
+|-
+|GND
+|
+|
+|
+|-
+|VCC
+|
+|
+|
+|-
+|CLK
+|
+|SCLK
+|
+|-
+|DIN
+|
+|MOSI
+|
+|-
+|D/C
+|dc
+|
+|Command/data
+|-
+|CS
+|
+|CSn
+|Chip Select
+|-
+|RST
+|reset
+|
+|
+|-
+|LED
+|led
+|
+|
 |}
