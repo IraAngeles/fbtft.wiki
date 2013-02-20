@@ -10,13 +10,13 @@
 |Adafruit 2.2
 |adafruit22fb
 |9/8-bit
-|HX8340bn
+|[ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf HX8340bn]
 |Can emulate 9-bit using 8-bit if [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support needed].
 |-
 |Adafruit 1.8
 |adafruit18fb
 |8-bit
-|ST7735R
+|[http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf ST7735R]
 |Works - [https://github.com/notro/fbtft/issues/2 "green tab" version has extra random pixels on two edges]
 |-
 |Sainsmart 1.8
@@ -28,7 +28,7 @@
 |Nokia 5110/3310
 |nokia3310fb
 |8-bit
-|PCD8544
+|[http://www.adafruit.com/datasheets/pcd8544.pdf PCD8544]
 |Rotation is not supported yet. Display is 48x84.
 |}
 
