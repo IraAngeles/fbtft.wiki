@@ -104,8 +104,8 @@ Product page: http://www.adafruit.com/products/358
 |-
 |LITE
 |
-|P1-02
-|Backlight 5V 
+|P1-02, P1-17, or PWM?
+|Backlight PWM 
 |-
 |MISO
 |
