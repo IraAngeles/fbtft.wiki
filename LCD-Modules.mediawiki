@@ -17,7 +17,13 @@
 |adafruit18fb
 |8-bit
 |[http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf ST7735R]
-|Works - [https://github.com/notro/fbtft/issues/2 "green tab" version has extra random pixels on two edges]
+|
+|-
+|Adafruit 1.8 Green tab
+|adafruit18fb
+|8-bit
+|ST7735R
+|Use device: adafruit18greenfb - See [https://github.com/notro/fbtft/issues/2 issue]
 |-
 |Sainsmart 1.8
 |sainsmart18fb
