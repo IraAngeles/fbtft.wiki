@@ -80,7 +80,7 @@ Product page: http://adafruit.com/products/797
 |SDCS
 |
 |
-|SC-card detect
+|SC-card Chip Select
 |-
 |RST
 | reset
