@@ -23,7 +23,7 @@
 |adafruit18fb
 |8-bit
 |ST7735R
-|Use device: adafruit18greenfb - See [https://github.com/notro/fbtft/issues/2 issue]
+|Use device: adafruit18greenfb
 |-
 |Sainsmart 1.8
 |sainsmart18fb
