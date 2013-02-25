@@ -208,6 +208,8 @@ Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sai
 === Nokia 5110/3310 ===
 Product page: http://adafruit.com/products/338
 
+I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''fim''. Probably because it is 1 bit per pixel.
+
 '''Wiring'''
 {|
 !Display
