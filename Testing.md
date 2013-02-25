@@ -31,5 +31,8 @@ If a keyboard is plugged in after power on, a reboot may be necessary.
     # Revert
     con2fbmap 1 0
 
+## fbtft_test
+This project has some tests: https://github.com/notro/fbtft_test
+
 ## Debug
 To get debug output, add to the top of sourcefile: _#define DEBUG_
