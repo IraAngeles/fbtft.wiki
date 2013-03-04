@@ -37,10 +37,10 @@
 |[http://www.adafruit.com/datasheets/pcd8544.pdf PCD8544]
 |Rotation is not supported yet. Display is 48x84.
 |-
-|Watterott MI0283QT
+|Watterott MI0283QT-2
 |r61505ufb
 |8-bit
-|
+|[http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf HX8347D]
 |
 |}
 
@@ -264,5 +264,9 @@ I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''
 |
 |}
 
-=== Watterott MI0283QT ===
+=== Watterott MI0283QT-2 ===
 Blog post: http://lallafa.de/blog/2013/03/watterott-display-on-raspberry-pi/
+
+Datasheet: http://www.watterott.com/media/files_public/hluoxsmptl/MI0283QT-2_Datasheet.pdf
+
+The '''MI0283QT-9A''' has a different LCD controller and will not work with this driver.
