@@ -36,6 +36,12 @@
 |8-bit
 |[http://www.adafruit.com/datasheets/pcd8544.pdf PCD8544]
 |Rotation is not supported yet. Display is 48x84.
+|-
+|Watterott MI0283QT
+|r61505ufb
+|8-bit
+|
+|
 |}
 
 
@@ -257,3 +263,6 @@ I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''
 |
 |
 |}
+
+=== Watterott MI0283QT ===
+Blog post: http://lallafa.de/blog/2013/03/watterott-display-on-raspberry-pi/
