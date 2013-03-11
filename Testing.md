@@ -19,6 +19,8 @@ Start X server
 
     startx
 
+Source: [blogpost](http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/)
+
 ## mplayer
 WIDTH is the display width.  
 _scale_ is used because the movie is larger than most small displays. -3 means keep aspect ratio and calculate height.
