@@ -2,6 +2,23 @@ This page list some ways to test the framebuffer drivers.
 All commands are issued from a SSH session.
 
 
+## X server
+Install framebuffer driver
+
+    sudo apt-get install xserver-xorg-video-fbdev
+
+Create file: /usr/share/X11/xorg.conf.d/99-fbdev.conf
+
+    Section "Device"  
+      Identifier "myfb"
+      Driver "fbdev"
+      Option "fbdev" "/dev/fb1"
+    EndSection
+
+Start X server
+
+    startx
+
 ## mplayer
 WIDTH is the display width.  
 _scale_ is used because the movie is larger than most small displays. -3 means keep aspect ratio and calculate height.
