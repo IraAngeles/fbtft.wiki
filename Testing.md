@@ -54,4 +54,5 @@ If a keyboard is plugged in after power on, a reboot may be necessary.
 This project has some tests: https://github.com/notro/fbtft_test
 
 ## Debug
-To get debug output, add to the top of sourcefile: _#define DEBUG_
+To get debug output, add to the top of sourcefile: _#define DEBUG_  
+For drivers supporting dynamic debug see [Debug](https://github.com/notro/fbtft/wiki/Debug)
