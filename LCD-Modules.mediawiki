@@ -290,6 +290,8 @@ Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html<br /
 Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf<br />
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf
 
+Flip display upside down: modprobe itdb28fb rotate=2
+
 '''Wiring'''
 {|
 !Display
