@@ -2,7 +2,7 @@ This page list some ways to test the framebuffer drivers.
 All commands are issued from a SSH session.
 
 
-## X server
+# X server
 Install framebuffer driver
 
     sudo apt-get install xserver-xorg-video-fbdev
@@ -21,7 +21,7 @@ Start X server
 
 Source: [blogpost](http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/)
 
-## mplayer
+# mplayer
 WIDTH is the display width.  
 _scale_ is used because the movie is larger than most small displays. -3 means keep aspect ratio and calculate height.
 
@@ -30,14 +30,14 @@ _scale_ is used because the movie is larger than most small displays. -3 means k
 
     mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=WIDTH:-3 test.mpg
 
-## Image viewer
+# Image viewer
 
     apt-get -y install fim
     wget http://www.olsug.org/wiki/images/9/95/Tux-small.png
 
     FRAMEBUFFER=/dev/fb1 fim Tux-small.png
 
-## Console
+# Console
 Use display as the primary console.  
 If a keyboard is plugged in after power on, a reboot may be necessary.
 
@@ -50,9 +50,21 @@ If a keyboard is plugged in after power on, a reboot may be necessary.
     # Revert
     con2fbmap 1 0
 
-## fbtft_test
+# fbtest
+Framebuffer Test suite by Geert Uytterhoeven
+
+    apt-get install libnetpbm10-dev
+    git clone https://git.kernel.org/pub/scm/linux/kernel/git/geert/fbtest.git
+    cd fbtest
+    # fb.c - remove #include <asm/page.h>
+    make
+    ./fbtest --fbdev /dev/fb1
+
+The benchmarking numbers are not valid. They only report video memory writing speed. The drivers update the display at a fixed rate (deferred_io).
+
+# fbtft_test
 This project has some tests: https://github.com/notro/fbtft_test
 
-## Debug
+# Debug
 To get debug output, add to the top of sourcefile: _#define DEBUG_  
 For drivers supporting dynamic debug see [Debug](https://github.com/notro/fbtft/wiki/Debug)
