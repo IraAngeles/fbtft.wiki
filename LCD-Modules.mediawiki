@@ -48,6 +48,12 @@
 |9/8-bit
 |[http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf ILI9341]
 |Can emulate 9-bit using 8-bit if [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support needed].
+|-
+|ITDB02-28
+|itdb28fb
+| -
+|[ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf ILI9325]
+|8 bit parallel databus
 |}
 
 
@@ -278,3 +284,61 @@ Datasheet: http://www.watterott.com/media/files_public/hluoxsmptl/MI0283QT-2_Dat
 === Watterott MI0283QT-9A ===
 Product page: http://www.watterott.com/de/MI0283QT-2-Adapter<br />
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
+
+=== ITDB02-28 ===
+Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html<br />
+Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf<br />
+Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf
+
+'''Wiring'''
+{|
+!Display
+!Driver gpio name
+!Raspberry Pi
+!Remark
+|-
+|VCC
+|
+|5V
+|can use 3.3V if R3 is shorted. See schematic
+|-
+|GND
+|
+|GND
+|
+|-
+|RS
+|dc
+|
+|
+|-
+|WR
+|wr
+|
+|
+|-
+|RD
+|
+|3.3V
+|
+|-
+|DB8-15
+|db0-7
+|
+|
+|-
+|CS
+|cs
+|
+|
+|-
+|RST
+|reset
+|
+|
+|-
+|LED
+|led
+|
+|Can't drive backlight directly. Use transistor (100mA)
+|}
