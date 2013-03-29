@@ -1,3 +1,5 @@
+'''Update''': The Pull Request has been accepted and will be in the next release of raspian.
+
 Currently raspian doesn't support 9-bit SPI.
 
 There is a Pull Request with this functionality: https://github.com/raspberrypi/linux/pull/202
