@@ -298,7 +298,7 @@ ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.
 * 3=Rotate counterclockwise
 
 Usage:
-<code>modprobe itdb28fb rotate=2</code><br />
+<code>modprobe itdb28fb rotate=3</code><br />
 
 To make it permanent, create a file /etc/modprobe.d/itdb28fb.conf with contents<br />
 <code>options itdb28fb rotate=3</code>
