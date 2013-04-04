@@ -28,6 +28,6 @@ Make file _/etc/rsyslog.d/kern_pi.conf_ with contents:
 
     kern.err  pi
 
-This will show kernel error messages and worse.
+This will show kernel error messages and worse when user _pi_ is logged in.
 
     service rsyslog restart
