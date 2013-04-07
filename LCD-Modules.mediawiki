@@ -71,7 +71,7 @@ Product page: http://adafruit.com/products/797
 !Remark
 |-
 |BL
-| backlight
+| led
 |
 |
 |-
