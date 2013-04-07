@@ -1,4 +1,3 @@
-
 * [Supported LCD modules](https://github.com/notro/fbtft/wiki/LCD-Modules)
 * [Using spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices)
 
@@ -8,4 +7,39 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Images with FBTFT support
 * [2013-02-09-wheezy-raspbian-2013-04-07-fbtft](http://tronnes.org/files/2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)
 
-[Howto Remake SD image](https://github.com/notro/fbtft/wiki/Remake-SD-image)
+### Step-by-step using FBTFT
+Using the Watterott MI0283QT-9A Display as an example
+
+Register device:
+
+    sudo modprobe spidevices name=ili9341fb
+
+Use _dmesg_ to show the default pin assignements, and wire according to this.
+* 'reset' = GPIO23
+* 'led' = GPIO24
+
+dmesg output
+
+    spidevices:  SPI devices registered:
+    spidevices:      spidev spi0.0 500kHz 8 bits mode=0x00
+    spidevices:      spidev spi0.1 500kHz 8 bits mode=0x00
+    spidevices:  'fb' Platform devices registered:
+    spidevices:      bcm2708_fb id=-1 pdata? no
+    spidevices: Deleting spi0.0
+    spidevices:  GPIOS used by 'ili9341fb':
+    spidevices:    'reset' = GPIO23
+    spidevices:    'led' = GPIO24
+    spidevices:  SPI devices registered:
+    spidevices:      spidev spi0.1 500kHz 8 bits mode=0x00
+    spidevices:      ili9341fb spi0.0 32000kHz 8 bits mode=0x00
+
+Load driver
+
+    sudo modprobe ili9341fb
+
+    dmesg
+      graphics fb1: ili9341fb frame buffer, 150 KiB video memory, 16 KiB buffer memory, fps=10, spi0.0 at 32 MHz
+
+Start X Windows
+
+    sudo FRAMEBUFFER=/dev/fb1 startx
