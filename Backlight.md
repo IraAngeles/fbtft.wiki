@@ -1,0 +1,16 @@
+Some drivers use the _fbtft_ backlight support to control backlight.
+
+These drivers will have backlight power control exposed in the sysfs filesystem.
+
+    # Turn off backlight
+    echo "1" > /sys/class/backlight/<drivername>/bl_power
+
+    # Turn on backlight
+    echo "0" > /sys/class/backlight/<drivername>/bl_power
+
+Brightness is currently not supported (need a kernel PWM driver for the Raspberry Pi).
+
+Reference:
+http://www.mjmwired.net/kernel/Documentation/ABI/stable/sysfs-class-backlight
+
+Note: The old _fbtft_ way of controlling backlight was using fbtftops.blank()
