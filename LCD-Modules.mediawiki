@@ -282,7 +282,7 @@ Blog post: http://lallafa.de/blog/2013/03/watterott-display-on-raspberry-pi/
 Datasheet: http://www.watterott.com/media/files_public/hluoxsmptl/MI0283QT-2_Datasheet.pdf
 
 === Watterott MI0283QT-9A ===
-Product page: http://www.watterott.com/de/MI0283QT-2-Adapter<br />
+Product page: http://www.watterott.com/en/MI0283QT-2-Adapter<br />
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
 
 === ITDB02-28 ===
