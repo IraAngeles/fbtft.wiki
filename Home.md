@@ -55,9 +55,21 @@ Using the Watterott MI0283QT-9A Display as an example
     sudo FRAMEBUFFER=/dev/fb1 startx
    ```
 
-4. Make it permanent  
+4. Optional: Make it permanent  
    Add to file ```/etc/modules```
    ```text
    spidevices name=ili9341fb
    ili9341fb
    ```
+
+5. Optional: Auto login and startx  
+   Auto login: modify file ```/etc/inittab```
+   ```text
+   #1:2345:respawn:/sbin/getty 115200 tty1
+   1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1
+   ```
+   Auto startx: modify file ```/etc/rc.local```
+   ```text
+   su -l pi -c "env FRAMEBUFFER=/dev/fb1 startx &"
+   ```
+   Ref: http://elinux.org/RPi_Debian_Auto_Login
