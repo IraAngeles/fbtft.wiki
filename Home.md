@@ -18,8 +18,8 @@ Raspberry Pi image with FBTFT support
 Step-by-step using FBTFT
 ------------------------
 Using the Watterott MI0283QT-9A Display as an example
-
-1. Register device
+#### Enable driver
+1. **Register device**
     ```text
     sudo modprobe spidevices name=ili9341fb
     ```
@@ -43,26 +43,32 @@ Using the Watterott MI0283QT-9A Display as an example
    spidevices:      ili9341fb spi0.0 32000kHz 8 bits mode=0x00
    ```
 
-2. Load driver
+2. **Load driver**
    ```text
     sudo modprobe ili9341fb
     dmesg
       graphics fb1: ili9341fb frame buffer, 150 KiB video memory, 16 KiB buffer memory, fps=10, spi0.0 at 32 MHz
    ```
 
-3. Start X Windows
-   ```text
-    sudo FRAMEBUFFER=/dev/fb1 startx
-   ```
+#### Test
+* **X Windows**
+  ```text
+   sudo FRAMEBUFFER=/dev/fb1 startx
+  ```
+* **Console**
+  ```text
+   sudo con2fbmap 1 1
+  ```
 
-4. Optional: Make it permanent  
+#### Make it permanent
+* **Driver**  
    Add to file ```/etc/modules```
    ```text
    spidevices name=ili9341fb
    ili9341fb
    ```
 
-5. Optional: Auto login and startx  
+* **Auto login and startx**  
    Auto login: modify file ```/etc/inittab```
    ```text
    #1:2345:respawn:/sbin/getty 115200 tty1
@@ -73,3 +79,9 @@ Using the Watterott MI0283QT-9A Display as an example
    su -l pi -c "env FRAMEBUFFER=/dev/fb1 startx &"
    ```
    Ref: http://elinux.org/RPi_Debian_Auto_Login
+
+* **Console at boot**  
+   Add kernel arguments to file ```/boot/cmdline.txt```
+   ```text
+   fbcon=map:10 fbcon=font:ProFont6x11
+   ```
