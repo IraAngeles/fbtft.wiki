@@ -1,4 +1,4 @@
-For those who want a boot console on their display, there are two possibilities
+For those who want a boot [console](http://en.wikipedia.org/wiki/Linux_console) on their display, there are two possibilities
 
 1. Compile the driver into the kernel and provide device info in the platform file
    * displays kernel messages on an early stage in the boot process
