@@ -1,7 +1,7 @@
 For those who want a boot console on their display, there are two possibilities
 
 1. Compile the driver into the kernel and provide device info in the platform file
-   * displays kernel messages on a more early stage in the boot process, because it is loaded earlier
+   * displays kernel messages on an early stage in the boot process
    * requires kernel compilation
 2. Compile the driver as a module and load it from ```/etc/modules```
    * can use prebuild **fbtft** image
