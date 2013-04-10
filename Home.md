@@ -85,3 +85,4 @@ Using the Watterott MI0283QT-9A Display as an example
    ```text
    fbcon=map:10 fbcon=font:ProFont6x11
    ```
+   For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
