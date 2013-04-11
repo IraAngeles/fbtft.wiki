@@ -36,6 +36,7 @@ The module deletes the info given in the platform file if needed, and adds the s
  gpios:List of gpios. Comma seperated with the form: reset:23,dc:24 (used to override default) (array of charp)
  fps:Frames per second (used to override default) (uint)
  txbuflen:txbuflen (used to override default) (int)
+ verbose:0=silent, 0< show gpios, 1< show devices, 2< show devices before (default) (uint)
 
 Load adafruit22fb device with default values:
 
