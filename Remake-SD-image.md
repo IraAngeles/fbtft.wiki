@@ -53,5 +53,5 @@ Uncomment the SPI blacklisting
 #### Zip up image
 
     # Takes approx. 30 minutes
-    zip 2013-02-09-wheezy-raspbian-fbtft.zip 2013-02-09-wheezy-raspbian.img
+    zip 2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip 2013-02-09-wheezy-raspbian.img
 
