@@ -29,7 +29,7 @@
 |sainsmart18fb
 |8-bit
 |ST7735R
-|
+|No backlight control, always on
 |-
 |Nokia 5110/3310
 |nokia3310fb
