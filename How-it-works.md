@@ -1,4 +1,3 @@
-
 This is **Work In Progress**. Only init and exit is currently covered.
 
 
@@ -250,17 +249,22 @@ struct fb_info *fbtft_framebuffer_alloc(struct fbtft_display *display, struct de
 	void *txbuf = NULL;
 	void *buf = NULL;
 	int txbuflen = display->txbuflen;
+	unsigned bpp = display->bpp;
 	unsigned fps = display->fps;
-	int vmem_size = display->width*display->height*display->bpp/8;
+	int vmem_size;
 
-	// sanity checks
+	/* defaults */
 	if (!fps)
-		fps = 1;
+		fps = 20;
+	if (!bpp)
+		bpp = 16;
+
+	vmem_size = display->width*display->height*bpp/8;
 ```
 * _txbuflen_ defines the size of the transmit buffer
-* _fps_ - Frames per second
+* _bpp_ - Bit per Pixel, default 16
+* _fps_ - Frames per second, default 20
 * _vmem_size_ - Size of video memory
-* Make sure _fps_ is not zero
 
 ```c
 	/* platform_data override ? */
@@ -1063,8 +1067,6 @@ easyfb.c
 #define DRVNAME	    "easyfb"
 #define WIDTH       128
 #define HEIGHT      160
-#define BPP         16
-#define FPS			10
 
 
 /* Module Parameter: debug  (also available through sysfs) */
@@ -1089,8 +1091,6 @@ static int easyfb_init_display(struct fbtft_par *par)
 struct fbtft_display easyfb_display = {
 	.width = WIDTH,
 	.height = HEIGHT,
-	.bpp = BPP,
-	.fps = FPS,
 };
 
 static int __devinit easyfb_probe(struct spi_device *spi)
