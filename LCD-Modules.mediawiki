@@ -47,7 +47,7 @@
 |ili9341fb
 |9/8-bit
 |[http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf ILI9341]
-|Can emulate 9-bit using 8-bit if [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support needed].
+|'''Warning: Maybe [http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=39661&p=329149 broken].''' Can emulate 9-bit using 8-bit if [https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support needed].
 |-
 |ITDB02-28
 |itdb28fb
