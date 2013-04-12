@@ -3,7 +3,7 @@ Cross compiling on a faster machine is possible. See [http://elinux.org/RPi_Kern
 
 First [Install kernel sources](https://github.com/notro/fbtft/wiki/Install-kernel-sources)
 
-## Enable SPI
+## Enable SPI if needed
 SPI is disabled on this distro. Comment out blacklisting.
 
 /etc/modprobe.d/raspi-blacklist.conf
@@ -22,17 +22,17 @@ SPI is disabled on this distro. Comment out blacklisting.
     ln fbtft/fbtft.h ../../include/linux/fbtft.h
 
 
-## Configure plattform devices
+## Configure devices
+For most purposes, [spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices) can be used instead (ref: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)).  
+
 Make the kernel aware of the connected display.  
 This info is contained in *arch/arm/mach-bcm2708/bcm2708.c*  
-For testing, [spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices) can be used instead (no boot console).  
-To get a boot console, *fbtft* and the driver must me compiled into the kernel.
 
 Add this to the include section so the structures are available:
 
     #include <linux/fbtft.h>
 
-Example config
+Example SPI config
 
     static struct spi_board_info bcm2708_spi_devices[] = {
     	{
@@ -56,6 +56,40 @@ Example config
     		.mode = SPI_MODE_0,
     	}
     };
+
+Example Platform device
+
+    static struct platform_device itdb28fb_device = {
+       .name = "itdb28fb",
+       .id = 0,
+       .dev = {
+             .platform_data = &(struct fbtft_platform_data) {
+                .gpios = (const struct fbtft_gpio []) {
+                   { "reset", 17 },
+                   { "dc", 1 },
+                   { "wr", 0 },
+                   { "cs", 21 },
+                   { "db00", 9 },
+                   { "db01", 11 },
+                   { "db02", 18 },
+                   { "db03", 23 },
+                   { "db04", 24 },
+                   { "db05", 25 },
+                   { "db06", 8 },
+                   { "db07", 7 },
+                   { "led", 4 },
+                   {},
+                },
+             },
+          },
+    };
+
+    void __init bcm2708_init(void)
+    {
+    [snip]
+    	bcm_register_device(&itdb28fb_device);
+    [snip]
+    }
 
 ## Configure kernel
 Copy configuration from the running kernel
@@ -88,15 +122,3 @@ y - copiles it into the kermel image (shown as a star *)
 
     # Reboot into the new kernel
     shutdown -r now
-
-## Load modules automatically at boot
-To load kernel modules/drivers at boot, add them to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
-
-    # /etc/modules: kernel modules to load at boot time.
-    #
-    # This file contains the names of kernel modules that should be loaded
-    # at boot time, one per line. Lines beginning with "#" are ignored.
-    # Parameters can be specified after the module name.
-    
-    snd-bcm2835
-    adafruit22fb
