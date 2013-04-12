@@ -8,6 +8,21 @@ For those who want a boot [console](http://en.wikipedia.org/wiki/Linux_console) 
    * can use prebuild **fbtft** image
    * only shows the last few kernel boot messages (the rest of the boot process is displayed)
 
+Enable Console
+--------------
+To use the display as a console, add this to the end of the line in */boot/cmdline.txt*
+
+    fbcon=map:10 fbcon=font:ProFont6x11
+
+*fbcon=rotate:1* can also be used. But support for it must be enabled in the kernel configuration:
+
+    Device Drivers -> Graphics support -> Console display driver support -> Framebuffer Console Rotation
+
+[fbcon.txt](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
+has more info.
+
+Kernel messages
+---------------
 Following is the kernel messages produced with the above two options.
 The only thing that differs, is when the **fbtft** driver is loaded.
 
