@@ -12,12 +12,22 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 
 Downloads
 ---------
-Raspberry Pi image with FBTFT support
-* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/files/2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)
-
-
+Raspberry Pi images with FBTFT support
+* [2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip](https://www.dropbox.com/s/muxvi053cv2fc3o/2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip)  
+  Changes
+  * fbtft - backlight did not respond to blanking, add defaults: bpp=16, fps=20, only show dirty_lines warning while debugging,  
+    remove unneeded gpio_free()
+  * all drivers - remove unneeded #include's
+  * adafruit18fb - 'led' is handled by core, use backlight subsystem, use fbtft defaults for bpp and fps
+  * adafruit22fb - use fbtft defaults for bpp and fps
+  * itdb28fb - use backlight subsystem
+  * nokia3310fb - 'led' is handled by core, use write_reg(), use backlight subsystem
+  * sainsmart18fb - use fbtft defaults for bpp and fps
+  * spidevices - add module argument: verbose
+* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/files/2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)  
+  First image released
 * [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](https://www.dropbox.com/s/71sv0p8sx6nv13g/2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip)  
-  Use this for the Watterott MI0283QT-9A display. ili9341fb is broken in the above image. See [issue](https://github.com/notro/fbtft/issues/5)
+  Use this for the Watterott MI0283QT-9A display. ili9341fb is broken in the above images. See [issue](https://github.com/notro/fbtft/issues/5)
 
 Step-by-step using FBTFT
 ------------------------
