@@ -3,9 +3,10 @@ For those who want a boot [console](http://en.wikipedia.org/wiki/Linux_console) 
 1. Compile the driver into the kernel and provide device info in the platform file
    * displays kernel messages on an early stage in the boot process
    * requires kernel compilation
+   * with SPI displays the _BCM2708 SPI controller driver_ must also be compiled into the kernel
 2. Compile the driver as a module and load it from ```/etc/modules```
    * can use prebuild **fbtft** image
-   * only shows the last few kernel messages
+   * only shows the last few kernel boot messages (the rest of the boot process is displayed)
 
 Following is the kernel messages produced with the above two options.
 The only thing that differs, is when the **fbtft** driver is loaded.
@@ -260,5 +261,5 @@ Kernel loading continues
 smsc95xx 1-1.1:1.0: eth0: link up, 100Mbps, full-duplex, lpa 0xC1E1
 Adding 102396k swap on /var/swap.  Priority:-1 extents:1 across:102396k SS
 ```
-
-Kernel is loaded, and login is presented on the console.
+The boot scripts is now run.  
+Login is presented on the console.
