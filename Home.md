@@ -15,6 +15,10 @@ Downloads
 Raspberry Pi image with FBTFT support
 * [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/files/2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)
 
+
+* [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](https://www.dropbox.com/s/71sv0p8sx6nv13g/2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip)  
+  Use this for the Watterott MI0283QT-9A display. ili9341fb is broken. See [issue](https://github.com/notro/fbtft/issues/5)
+
 Step-by-step using FBTFT
 ------------------------
 Using the Watterott MI0283QT-9A Display as an example
