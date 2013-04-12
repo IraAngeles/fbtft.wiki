@@ -1,12 +1,12 @@
-For those who want a boot [console](http://en.wikipedia.org/wiki/Linux_console) on their display, there are two possibilities
+For those who want a boot [console](http://en.wikipedia.org/wiki/Linux_console) on their display, there are two options:
 
 1. Compile the driver into the kernel and provide device info in the platform file
    * displays kernel messages on an early stage in the boot process
    * requires kernel compilation
-   * with SPI displays the _BCM2708 SPI controller driver_ must also be compiled into the kernel
+   * with SPI displays the _BCM2708 SPI controller driver_ must be compiled into the kernel
 2. Compile the driver as a module and load it from ```/etc/modules```
    * can use prebuild **fbtft** image
-   * only shows the last few kernel boot messages (the rest of the boot process is displayed)
+   * only shows the last few kernel boot messages
 
 Enable Console
 --------------
@@ -23,7 +23,7 @@ has more info.
 
 Kernel messages
 ---------------
-Following is the kernel messages produced with the above two options.
+Following is the kernel messages produced with the two options.  
 The only thing that differs, is when the **fbtft** driver is loaded.
 
 ```text
