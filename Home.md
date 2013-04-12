@@ -17,20 +17,20 @@ Raspberry Pi image with FBTFT support
 
 
 * [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](https://www.dropbox.com/s/71sv0p8sx6nv13g/2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip)  
-  Use this for the Watterott MI0283QT-9A display. ili9341fb is broken. See [issue](https://github.com/notro/fbtft/issues/5)
+  Use this for the Watterott MI0283QT-9A display. ili9341fb is broken in the above image. See [issue](https://github.com/notro/fbtft/issues/5)
 
 Step-by-step using FBTFT
 ------------------------
-Using the Watterott MI0283QT-9A Display as an example
+Using the Adafruit 2.2" display as an example
 #### Enable driver
 1. **Register device**
     ```text
-    sudo modprobe spidevices name=ili9341fb
+    sudo modprobe spidevices name=adafruit22fb
     ```
 
     Use _dmesg_ to show the default pin assignements, and wire according to this.
-    * 'reset' = GPIO23
-    * 'led' = GPIO24
+    * 'reset' = GPIO25
+    * 'led' = GPIO23
 
    ```text
    spidevices:  SPI devices registered:
@@ -39,19 +39,19 @@ Using the Watterott MI0283QT-9A Display as an example
    spidevices:  'fb' Platform devices registered:
    spidevices:      bcm2708_fb id=-1 pdata? no
    spidevices: Deleting spi0.0
-   spidevices:  GPIOS used by 'ili9341fb':
-   spidevices:    'reset' = GPIO23
-   spidevices:    'led' = GPIO24
+   spidevices:  GPIOS used by 'adafruit22fbfb':
+   spidevices:    'reset' = GPIO25
+   spidevices:    'led' = GPIO23
    spidevices:  SPI devices registered:
    spidevices:      spidev spi0.1 500kHz 8 bits mode=0x00
-   spidevices:      ili9341fb spi0.0 32000kHz 8 bits mode=0x00
+   spidevices:      adafruit22fbfb spi0.0 32000kHz 8 bits mode=0x00
    ```
 
 2. **Load driver**
    ```text
-    sudo modprobe ili9341fb
+    sudo modprobe adafruit22fb
     dmesg
-      graphics fb1: ili9341fb frame buffer, 150 KiB video memory, 16 KiB buffer memory, fps=10, spi0.0 at 32 MHz
+      graphics fb1: adafruit22fb frame buffer, 75 KiB video memory, 16 KiB buffer memory, fps=20, spi0.0 at 32 MHz
    ```
 
 #### Test
@@ -68,8 +68,8 @@ Using the Watterott MI0283QT-9A Display as an example
 * **Driver**  
    Add to file ```/etc/modules```
    ```text
-   spidevices name=ili9341fb
-   ili9341fb
+   spidevices name=adafruit22fb
+   adafruit22fb
    ```
 
 * **Auto login and startx**  
