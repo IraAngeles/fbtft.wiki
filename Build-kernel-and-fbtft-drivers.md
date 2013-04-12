@@ -89,18 +89,6 @@ y - copiles it into the kermel image (shown as a star *)
     # Reboot into the new kernel
     shutdown -r now
 
-## Console
-To use the display as a console, add this to the end of the line in */boot/cmdline.txt*
-
-    fbcon=map:10 fbcon=font:ProFont6x11
-
-*fbcon=rotate:1* can also be used. But support for it must be enable in the kernel configuration:
-
-    Device Drivers -> Graphics support -> Console display driver support -> Framebuffer Console Rotation
-
-[fbcon.txt](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
-has more info.
-
 ## Load modules automatically at boot
 To load kernel modules/drivers at boot, add them to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
 
