@@ -78,7 +78,7 @@ Using the Adafruit 2.2" display as an example
 * **Driver**  
    Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
    ```text
-   spidevices name=adafruit22fb
+   spidevices name=adafruit22fb verbose=0
    adafruit22fb
    ```
 
