@@ -5,7 +5,7 @@ Remember to add a link to the information source.
 ![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
 
 Some displays have touchpanels with a controller on the breakoutboard.  
-I have only one display with touch, the ITDB02-28, but sadly it uses nearly all my GPIOs.
+I have only one display with touch, the ITDB02-28, but sadly it uses nearly all my GPIOs for the display.
 
 But nevertheless touch support will be a part of **fbtft** in the future.  
 Probably the driver will register a touch device that is setup with the characteristics of the touchpanel.  
