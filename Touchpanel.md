@@ -1,5 +1,6 @@
-**!!!** People with a github account can edit these pages.  
-Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading..
+**!!!** People with a github account can edit these pages. **!!!**  
+Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading.  
+Remember to add a link to the information source.
 
 ![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
 
@@ -10,7 +11,8 @@ But nevertheless touch support will be a part of **fbtft** in the future.
 Probably the driver will register a touch device that is setup with the characteristics of the touchpanel.  
 When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
 
-When I make my next image, I will add support for _ads7846_ in it. What I'm unsure about is should I use dronus' patched version, valdodov's variant or the original.
+When I make my next image, I will add support for _ads7846_ in it.  
+What I'm unsure about is should I use dronus' patched version, valdodov's variant or the original.
 
 References:
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
@@ -36,10 +38,11 @@ Patched versions:
 Application note: [Touch screen controller tips](http://www.ti.com/litv/pdf/sbaa036)
 
 ## Decoding the _ads7846_platform_data_ fields
-Todo: Comment the fields fields important to this project, with details about their meaning/usage. Also make a note on those that don't apply including the reason.
+**Todo**: Comment the fields fields important to this project, with details about their meaning/usage. Also make a note on those that don't apply including the reason.
 
 This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/include/linux/spi/ads7846.h)
 
+```c
     /* Touchscreen characteristics vary between boards and models.  The
      * platform_data for the device's "struct device" holds this information.
      *
@@ -92,6 +95,7 @@ This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/in
     	bool	wakeup;
     	unsigned long irq_flags;
     };
+```
 
 * **model** - 7843, 7845, 7846 (default), 7873.
 * **vref_delay_usecs** -  0 for external vref; etc
@@ -119,8 +123,10 @@ This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controlle
 * Forum search: [ads784*](http://www.raspberrypi.org/phpBB3/search.php?keywords=ads784*&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
 * Forum thread: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=45&t=23302&p=323265
 
-This is the device registration used by dronus with his patched _ads7846.c_:
+**dronus' approach**  
+Using his patched _ads7846.c_:
 
+```c
     /* arch/arm/mach-bcm2708/bcm2708.c */
     static struct ads7846_platform_data ads7846_config = {
     	.x_max      = 0x0fff,
@@ -148,6 +154,108 @@ This is the device registration used by dronus with his patched _ads7846.c_:
     	.mode = SPI_MODE_0
      },
     };
+```
+
+**valdodov's aproach**  
+arch/arm/mach-bcm2708/bcm2708.c:
+```c
+#include <linux/spi/ads7846.h>
+
+.....
+
+#define PEN_DOWN_STATE_PIN   17
+
+.....
+
+#ifdef CONFIG_SPI
+static int ads7846_pendown_state(void)
+{
+   return !gpio_get_value(PEN_DOWN_STATE_PIN);   /* Touchscreen PENIRQ */
+}
+static struct ads7846_platform_data ads_info = {
+   .model         = 7846,
+   .swap_xy = 1,
+   .x_min         = 280,
+   .x_max         = 3830,
+   .y_min         = 190,
+   .y_max         = 3830,
+   .vref_delay_usecs   = 100,
+   .x_plate_ohms      = 576,
+   .y_plate_ohms      = 366,
+   .pressure_max      = 15000,
+   .debounce_max      = 1,
+   .debounce_rep      = 0,
+   .debounce_tol      = (~0),
+   .get_pendown_state   = ads7846_pendown_state,
+};
+
+static struct spi_board_info bcm2708_spi_devices[] = {
+   {
+      .modalias = "spi-ssd1289",
+      .max_speed_hz = 16000000,
+      .bus_num = 0,
+      .chip_select = 0,
+      .mode = SPI_MODE_0,
+   },
+   {   
+      .modalias   = "ads7846",
+      .chip_select   = 1,
+      .bus_num      = 0,
+      .max_speed_hz   = 5000 * 26,
+      .platform_data   = &ads_info,
+      .irq      = -1, 
+   }
+};
+#endif
+
+
+void __init bcm2708_init(void)
+{
+.....
+#ifdef CONFIG_SPI
+   bcm2708_spi_devices[1].irq=gpio_to_irq(PEN_DOWN_STATE_PIN);
+   spi_register_board_info(bcm2708_spi_devices, ARRAY_SIZE(bcm2708_spi_devices));
+#endif
+.....
+}
+```
+
+drivers/input/touchscreen/ads7846.c diff
+```diff
+@@ @@ static void ads7846_report_state(struct ads7846 *ts)
+		if (ts->swap_xy)
+			swap(x, y);
+
++		x=pdata->x_max+320-x;
++		y=pdata->y_max+280-y;
++
+		if (!ts->pendown) {
+			input_report_key(input, BTN_TOUCH, 1);
+			ts->pendown = true;
+```
+
+#### Comparison
+<pre>
+ Field              |   valdodov              |   dronus              |
+-----------------------------------------------------------------------
+ model              |  7846                   |  (defaults to 7846)   |
+ swap_xy            |  1                      |  true                 |
+ invert_x           |          n/a            |  true                 |
+ x_min              |  280                    |                       |
+ x_max              |  3830                   |  0x0fff               |
+ y_min              |  190                    |                       |
+ y_max              |  3830                   |  0x0fff               |
+ vref_delay_usecs   |  100                    |                       |
+ keep_vref_on       |                         |  1                    |
+ x_plate_ohms       |  576                    |  180                  |
+ y_plate_ohms       |  366                    |                       |
+ pressure_max       |  15000                  |  255                  |
+ debounce_max       |  1                      |  10                   |
+ debounce_rep       |  0                      |  1                    |
+ debounce_tol       |  (~0)                   |  3                    |
+ gpio_pendown       |                         |  17                   |
+ get_pendown_state  |  ads7846_pendown_state  |                       |
+</pre>
 
 
 ## ITDB02-2.8
