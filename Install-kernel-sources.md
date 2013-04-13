@@ -7,8 +7,7 @@ The kernel used for this guide:
 
 This guide assumes everything is done as root
 
-    # the [-] minus will give an evironment as if logged in as root
-    sudo su  -
+    sudo -i
 
 Long running commands are timed with the ''time'' command.
 
