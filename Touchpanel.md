@@ -14,6 +14,9 @@ When the ads7846 driver is loaded, it finds a touch device that matches the one 
 When I make my next image, I would line to add support for _ads7846_ in it.  
 What I'm unsure about is should I use dronus' patched version or the original. Is there a way around patching it?
 
+Tools:
+* evtest can be used to monitor input events ```apt-get install evtest```
+
 References:
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
 * Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
