@@ -1,0 +1,156 @@
+**!!!** People with a github account can edit these pages.  
+Please help advancing the knowledge on this subject. Add your experience with a particular display under it own heading..
+
+- - -
+
+Some displays have touchpanels with a controller on the breakoutboard.  
+I have only one display with touch, the ITDB02-28, but sadly it uses nearly all my GPIOs.
+
+But nevertheless touch support will be a part of **fbtft** in the future.  
+Probably the driver will register a touch device that is setup with the characteristics of the touchpanel.  
+When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
+
+When I make my next image, I will add support for _ads7846_ in it. What I'm unsure about is should I use dronus' patched version, or is the original good enough. Some info on why he inverted the axis is appreciated. Can it be done another way, without patching the driver?
+
+This page will for now be snippets of info trying to piece together how touch support could be done for the various displays.
+
+References:
+* Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
+
+
+ADS784x
+-------
+Many displays with touchpanel uses an ADS784x touch controller.
+It has a Linux driver: [drivers/input/touchscreen/ads7846.c](https://github.com/raspberrypi/linux/blob/rpi-3.6.y/drivers/input/touchscreen/ads7846.c)
+
+It's not enabled in the kernel config by default (make menuconfig):
+
+    Device Drivers  ---> Input device support  --->[*]  Touchscreens  ---> ADS7846/TSC2046/AD7873 and AD(S)7843 based touchscreens
+
+Patched versions:
+ * dronus has made a patched version which can invert the x/y-axis:  
+   https://github.com/dronus/linux/commit/24666a13e8dfac1dfeaf55fa3c6e413b64af1a42
+ * valdodov has done something similar:  
+   http://www.raspberrypi.org/phpBB3/viewtopic.php?p=309437#p309437
+
+
+Application note: [Touch screen controller tips](http://www.ti.com/litv/pdf/sbaa036)
+
+## Decoding the _ads7846_platform_data_ fields
+Todo: Comment the fields fields important to this project, with details about their meaning/usage. Also make a note on those that don't apply including the reason.
+
+This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/include/linux/spi/ads7846.h)
+
+    /* Touchscreen characteristics vary between boards and models.  The
+     * platform_data for the device's "struct device" holds this information.
+     *
+     * It's OK if the min/max values are zero.
+     */
+    
+    struct ads7846_platform_data {
+    	u16	model;			/* 7843, 7845, 7846, 7873. */
+    	u16	vref_delay_usecs;	/* 0 for external vref; etc */
+    	u16	vref_mv;		/* external vref value, milliVolts
+    					 * ads7846: if 0, use internal vref */
+    	bool	keep_vref_on;		/* set to keep vref on for differential
+    					 * measurements as well */
+    	bool	swap_xy;		/* swap x and y axes */
+    
+    	/* Settling time of the analog signals; a function of Vcc and the
+    	 * capacitance on the X/Y drivers.  If set to non-zero, two samples
+    	 * are taken with settle_delay us apart, and the second one is used.
+    	 * ~150 uSec with 0.01uF caps.
+    	 */
+    	u16	settle_delay_usecs;
+    
+    	/* If set to non-zero, after samples are taken this delay is applied
+    	 * and penirq is rechecked, to help avoid false events.  This value
+    	 * is affected by the material used to build the touch layer.
+    	 */
+    	u16	penirq_recheck_delay_usecs;
+    
+    	u16	x_plate_ohms;
+    	u16	y_plate_ohms;
+    
+    	u16	x_min, x_max;
+    	u16	y_min, y_max;
+    	u16	pressure_min, pressure_max;
+    
+    	u16	debounce_max;		/* max number of additional readings
+    					 * per sample */
+    	u16	debounce_tol;		/* tolerance used for filtering */
+    	u16	debounce_rep;		/* additional consecutive good readings
+    					 * required after the first two */
+    	int	gpio_pendown;		/* the GPIO used to decide the pendown
+    					 * state if get_pendown_state == NULL
+    					 */
+    	int	(*get_pendown_state)(void);
+    	int	(*filter_init)	(const struct ads7846_platform_data *pdata,
+    				 void **filter_data);
+    	int	(*filter)	(void *filter_data, int data_idx, int *val);
+    	void	(*filter_cleanup)(void *filter_data);
+    	void	(*wait_for_sync)(void);
+    	bool	wakeup;
+    	unsigned long irq_flags;
+    };
+
+* **model** - 7843, 7845, 7846 (default), 7873.
+* **vref_delay_usecs** -  0 for external vref; etc
+* **vref_mv** - external vref value, milliVolts ads7846: if 0, use internal vref
+* **keep_vref_on** - set to keep vref on for differential measurements as well
+* **swap_xy** - swap x and y axes
+* **settle_delay_usecs** - Settling time of the analog signals; a function of Vcc and the capacitance on the X/Y drivers.  
+  If set to non-zero, two samples are taken with settle_delay us apart, and the second one is used. ~150 uSec with 0.01uF caps.
+* **penirq_recheck_delay_usecs** - If set to non-zero, after samples are taken this delay is applied and penirq is rechecked,  
+  to help avoid false events.  This value is affected by the material used to build the touch layer.
+* **x_plate_ohms**
+* **y_plate_ohms**
+* **x_min**, **x_max**
+* **y_min**, **y_max**
+* **pressure_min**, **pressure_max**
+* **debounce_max** - max number of additional readings per sample
+* **debounce_tol** - tolerance used for filtering
+* **debounce_rep** - additional consecutive good readings required after the first two
+* **gpio_pendown** - the GPIO used to decide the pendown state if get_pendown_state == NULL
+* **irq_flags**
+
+
+## Watterott MI0283QT-9A
+This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controller.
+* Forum search: [ads784*](http://www.raspberrypi.org/phpBB3/search.php?keywords=ads784*&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
+* Forum thread: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=45&t=23302&p=323265
+
+This is the device registration used by dronus with his patched _ads7846.c_:
+
+    /* arch/arm/mach-bcm2708/bcm2708.c */
+    static struct ads7846_platform_data ads7846_config = {
+    	.x_max      = 0x0fff,
+    	.y_max      = 0x0fff,
+    	.x_plate_ohms    = 180,
+    	.pressure_max    = 255,
+    	.debounce_max    = 10,
+    	.debounce_tol    = 3,
+    	.debounce_rep    = 1,
+    	.gpio_pendown    = 17,
+    	.keep_vref_on    = 1,
+    	.swap_xy                = true,
+    	.invert_x    = true
+    ;
+    
+    static struct spi_board_info bcm2708_spi_devices[] = {
+     {
+    	.modalias    = "ads7846",
+    	.bus_num    = 0,
+    	.chip_select    = 0,
+    	.max_speed_hz           = 500000,
+    	//    .controller_data  = &ads7846_mcspi_config,
+    	.irq      = GPIO_IRQ_START+17,
+    	.platform_data    = &ads7846_config,
+    	.mode = SPI_MODE_0
+     },
+    };
+
+
+## ITDB02-2.8
+This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controller.
+* Forum search: [tsc2046](http://www.raspberrypi.org/phpBB3/search.php?keywords=tsc2046&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
