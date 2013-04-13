@@ -1,5 +1,5 @@
 **!!!** People with a github account can edit these pages.  
-Please help advancing the knowledge on this subject. Add your experience with a particular display under it own heading..
+Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading..
 
 - - -
 
@@ -11,8 +11,6 @@ Probably the driver will register a touch device that is setup with the characte
 When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
 
 When I make my next image, I will add support for _ads7846_ in it. What I'm unsure about is should I use dronus' patched version, or is the original good enough. Some info on why he inverted the axis is appreciated. Can it be done another way, without patching the driver?
-
-This page will for now be snippets of info trying to piece together how touch support could be done for the various displays.
 
 References:
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
