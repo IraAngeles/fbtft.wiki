@@ -120,6 +120,7 @@ This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/in
 
 ## Watterott MI0283QT-9A
 This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controller.
+* [MI0283QT9A schematics + layout](https://github.com/watterott/MI0283QT-Adapter/blob/master/pcb/MI0283QT_v12.pdf?raw=true)
 * Forum search: [ads784*](http://www.raspberrypi.org/phpBB3/search.php?keywords=ads784*&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
 * Forum thread: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=45&t=23302&p=323265
 
