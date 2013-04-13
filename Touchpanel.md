@@ -1,7 +1,7 @@
 **!!!** People with a github account can edit these pages.  
 Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading..
 
-- - -
+![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
 
 Some displays have touchpanels with a controller on the breakoutboard.  
 I have only one display with touch, the ITDB02-28, but sadly it uses nearly all my GPIOs.
@@ -10,7 +10,7 @@ But nevertheless touch support will be a part of **fbtft** in the future.
 Probably the driver will register a touch device that is setup with the characteristics of the touchpanel.  
 When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
 
-When I make my next image, I will add support for _ads7846_ in it. What I'm unsure about is should I use dronus' patched version, or is the original good enough. Some info on why he inverted the axis is appreciated. Can it be done another way, without patching the driver?
+When I make my next image, I will add support for _ads7846_ in it. What I'm unsure about is should I use dronus' patched version, valdodov's variant or the original.
 
 References:
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
