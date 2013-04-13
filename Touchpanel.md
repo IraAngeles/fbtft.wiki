@@ -11,8 +11,8 @@ But nevertheless touch support will be a part of **fbtft** in the future.
 Probably the driver will register a touch device that is setup with the characteristics of the touchpanel.  
 When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
 
-When I make my next image, I will add support for _ads7846_ in it.  
-What I'm unsure about is should I use dronus' patched version, valdodov's variant or the original.
+When I make my next image, I would line to add support for _ads7846_ in it.  
+What I'm unsure about is should I use dronus' patched version or the original. Is there a way around patching it?
 
 References:
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
@@ -234,7 +234,8 @@ drivers/input/touchscreen/ads7846.c diff
 			ts->pendown = true;
 ```
 
-#### Comparison
+#### Comparison of the two approaches
+##### ads7846_platform_data
 <pre>
  Field              |   valdodov              |   dronus              |
 -----------------------------------------------------------------------
@@ -256,6 +257,41 @@ drivers/input/touchscreen/ads7846.c diff
  gpio_pendown       |                         |  17                   |
  get_pendown_state  |  ads7846_pendown_state  |                       |
 </pre>
+
+##### get_pendown_state()
+dronus relies on the built in function, with ```.gpio_pendown = 17,```
+```c
+static int get_pendown_state(struct ads7846 *ts)
+{
+	if (ts->get_pendown_state)
+		return ts->get_pendown_state();
+
+	return !gpio_get_value(ts->gpio_pendown);
+}
+```
+valdodov provides his own, with ```#define PEN_DOWN_STATE_PIN   17```
+```c
+static int ads7846_pendown_state(void)
+{
+   return !gpio_get_value(PEN_DOWN_STATE_PIN);   /* Touchscreen PENIRQ */
+}
+```
+
+##### ads7846_report_state() diff
+dronus  
+From ads7846.h: ```#define	MAX_12BIT	((1<<12)-1)``` = 0x0fff = 4095
+```c
+    if(ts->invert_x)
+      x=MAX_12BIT-x;
+    if(ts->invert_y)
+      y=MAX_12BIT-y;
+```
+
+valdodov  
+```c
+		x=pdata->x_max+320-x;
+		y=pdata->y_max+280-y;
+```
 
 
 ## ITDB02-2.8
