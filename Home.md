@@ -7,6 +7,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [Testing](https://github.com/notro/fbtft/wiki/Testing)
 * [Debug](https://github.com/notro/fbtft/wiki/Debug)
 * [Backlight](https://github.com/notro/fbtft/wiki/Backlight)
+* [Touchpanel](https://github.com/notro/fbtft/wiki/Touchpanel)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
