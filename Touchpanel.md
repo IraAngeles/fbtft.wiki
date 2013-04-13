@@ -19,7 +19,7 @@ References:
 
 ADS784x
 -------
-Many displays with touchpanel uses an ADS784x touch controller.
+Many displays with a touchpanel uses an ADS784x touch controller.
 It has a Linux driver: [drivers/input/touchscreen/ads7846.c](https://github.com/raspberrypi/linux/blob/rpi-3.6.y/drivers/input/touchscreen/ads7846.c)
 
 It's not enabled in the kernel config by default (make menuconfig):
