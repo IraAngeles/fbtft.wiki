@@ -15,6 +15,7 @@ When I make my next image, I will add support for _ads7846_ in it. What I'm unsu
 This page will for now be snippets of info trying to piece together how touch support could be done for the various displays.
 
 References:
+* ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
 * Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
 
 
