@@ -72,7 +72,6 @@ static int __devinit ads7846_probe(struct spi_device *spi)
 ```
 
 ## Decoding the _ads7846_platform_data_ fields
-**Todo**: Comment the fields fields important to this project, with details about their meaning/usage. Also make a note on those that don't apply including the reason.
 
 This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/include/linux/spi/ads7846.h)
 
