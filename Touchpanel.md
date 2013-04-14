@@ -148,12 +148,12 @@ This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/in
 * **x_plate_ohms** - Used to calculate pressure in ```ads7846_report_state()``` (default: 400)
 * **y_plate_ohms** - Not used by driver
 * **x_min** - Minimum value for x-axis (default: 0)
-* **x_max** - Maximum value for x-axis (default: MAX_12BIT == 4095)  
+* **x_max** - Maximum value for x-axis (default: MAX_12BIT == 0x0FFF == 4095)  
   ```input_set_abs_params(input_dev, ABS_X, pdata->x_min ? : 0, pdata->x_max ? : MAX_12BIT, 0, 0);```  
   from ```include/uapi/linux/input.h```:
   Resolution for main axes (ABS_X, ABS_Y, ABS_Z) is reported in units per millimeter (units/mm)
 * **y_min** - Minimum value for y-axis (default: 0)
-* **y_max** - Maximum value for y-axis (default: MAX_12BIT == 4095)  
+* **y_max** - Maximum value for y-axis (default: MAX_12BIT == 0x0FFF == 4095)  
   ```input_set_abs_params(input_dev, ABS_Y, pdata->y_min ? : 0, pdata->y_max ? : MAX_12BIT, 0, 0);```
 * **pressure_min**, **pressure_max** - (pressure_max default: ~0 == 0xFFFF)  
   ```input_set_abs_params(input_dev, ABS_PRESSURE, pdata->pressure_min, pdata->pressure_max, 0, 0);```
