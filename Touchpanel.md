@@ -130,25 +130,41 @@ This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/in
     };
 ```
 
-* **model** - 7843, 7845, 7846 (default), 7873.
-* **vref_delay_usecs** -  0 for external vref; etc
-* **vref_mv** - external vref value, milliVolts ads7846: if 0, use internal vref
-* **keep_vref_on** - set to keep vref on for differential measurements as well
+* **model** - 7843, 7845, 7846, 7873 (default: 7846)
+* **vref_delay_usecs** -  0 for external vref; etc  
+  micro seconds to delay between SPI transfers (spi_transfer.delay_usecs)
+* **vref_mv** - external vref value, milliVolts ads7846: if 0, use internal vref  
+  used for hwmon sensor code
+* **keep_vref_on** - set to keep vref on for differential measurements as well  
+  used in ads7846_setup_spi_msg(). READ_X(vref) == ```ADS_START | ADS_A2A1A0_d_ x | ADS_12_BIT | ADS_DFR | ADS_PD10_ADC_ON | (vref ? ADS_PD10_REF_ON : 0)```  
+  ```#define ADS_PD10_REF_ON (2 << 0) /* vREF on + penirq */```
 * **swap_xy** - swap x and y axes
 * **settle_delay_usecs** - Settling time of the analog signals; a function of Vcc and the capacitance on the X/Y drivers.  
-  If set to non-zero, two samples are taken with settle_delay us apart, and the second one is used. ~150 uSec with 0.01uF caps.
+  If set to non-zero, two samples are taken with settle_delay us apart, and the second one is used. ~150 uSec with 0.01uF caps.  
+  micro seconds to delay between SPI transfers (spi_transfer.delay_usecs)
 * **penirq_recheck_delay_usecs** - If set to non-zero, after samples are taken this delay is applied and penirq is rechecked,  
-  to help avoid false events.  This value is affected by the material used to build the touch layer.
-* **x_plate_ohms**
-* **y_plate_ohms**
-* **x_min**, **x_max**
-* **y_min**, **y_max**
-* **pressure_min**, **pressure_max**
-* **debounce_max** - max number of additional readings per sample
-* **debounce_tol** - tolerance used for filtering
-* **debounce_rep** - additional consecutive good readings required after the first two
+  to help avoid false events.  This value is affected by the material used to build the touch layer.  
+  used in ads7846_report_state ```udelay(ts->penirq_recheck_delay_usecs);```
+* **x_plate_ohms** - Used to calculate pressure in ```ads7846_report_state()``` (default: 400)
+* **y_plate_ohms** - Not used by driver
+* **x_min** - Minimum value for x-axis (default: 0)
+* **x_max** - Maximum value for x-axis (default: MAX_12BIT == 4095)  
+  ```input_set_abs_params(input_dev, ABS_X, pdata->x_min ? : 0, pdata->x_max ? : MAX_12BIT, 0, 0);```  
+  from ```include/uapi/linux/input.h```:
+  Resolution for main axes (ABS_X, ABS_Y, ABS_Z) is reported in units per millimeter (units/mm)
+* **y_min** - Minimum value for y-axis (default: 0)
+* **y_max** - Maximum value for y-axis (default: MAX_12BIT == 4095)  
+  ```input_set_abs_params(input_dev, ABS_Y, pdata->y_min ? : 0, pdata->y_max ? : MAX_12BIT, 0, 0);```
+* **pressure_min**, **pressure_max**  
+  ```input_set_abs_params(input_dev, ABS_PRESSURE, pdata->pressure_min, pdata->pressure_max, 0, 0);```
+* **debounce_max** - max number of additional readings per sample (0,1,2)  
+  if filter is not defined and debounce_max is non-zero, filter will be ```ads7846_debounce_filter()```
+* **debounce_tol** - tolerance used for filtering  
+  used in ads7846_debounce_filter
+* **debounce_rep** - additional consecutive good readings required after the first two  
+  used in ads7846_debounce_filter
 * **gpio_pendown** - the GPIO used to decide the pendown state if get_pendown_state == NULL
-* **irq_flags**
+* **irq_flags** - (default: IRQF_TRIGGER_FALLING)
 
 
 ## Watterott MI0283QT-9A
