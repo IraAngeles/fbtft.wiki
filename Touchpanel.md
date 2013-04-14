@@ -37,8 +37,9 @@ Patched versions:
  * valdodov has done something similar:  
    http://www.raspberrypi.org/phpBB3/viewtopic.php?p=309437#p309437
 
-References:
-* Application note: [Touch screen controller tips](http://www.ti.com/litv/pdf/sbaa036)
+Application notes:
+* [Touch screen controller tips](http://www.ti.com/litv/pdf/sbaa036)
+* [Operation Schemes of Touch Screen Controllers](http://www.ti.com/lit/an/slaa359/slaa359.pdf)
 
 #### Max SPI speed
 Max SPI speed is: 125000 * (8+16+2) Hz = 125000 * 26 Hz = 3250 kHz  
