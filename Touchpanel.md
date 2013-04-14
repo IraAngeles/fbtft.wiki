@@ -24,7 +24,7 @@ References:
 
 ADS784x
 -------
-Many displays with a touchpanel uses an ADS784x touch controller.
+Many displays with a touchpanel uses an ADS784x touch controller.  
 It has a Linux driver: [drivers/input/touchscreen/ads7846.c](https://github.com/raspberrypi/linux/blob/rpi-3.6.y/drivers/input/touchscreen/ads7846.c)
 
 It's not enabled in the kernel config by default (make menuconfig):
@@ -37,8 +37,38 @@ Patched versions:
  * valdodov has done something similar:  
    http://www.raspberrypi.org/phpBB3/viewtopic.php?p=309437#p309437
 
+References:
+* Application note: [Touch screen controller tips](http://www.ti.com/litv/pdf/sbaa036)
 
-Application note: [Touch screen controller tips](http://www.ti.com/litv/pdf/sbaa036)
+#### Max SPI speed
+Max SPI speed is: 125000 * (8+16+2) Hz = 125000 * 26 Hz = 3250 kHz  
+On the Raspberry Pi, we have two close values on [this list](http://www.raspberrypi.org/phpBB3/viewtopic.php?p=224394#p224394): 1.9 MHz and 3.9 MHz  
+Asking for 2 MHz will rount down to neares value which i 1.935 MHz
+
+The value 125000 probably comes from Datasheet - ELECTRICAL CHARACTERISTICS:
+<pre>
+|-----------------------------------------------------------|
+|                                 |    ADS7846E     |       |
+| PARAMETER          | CONDITIONS | MIN | TYP | MAX | UNITS |
+|-----------------------------------------------------------|
+| Throughput Rate    |            |     |     | 125 | kHz   | 
+|-----------------------------------------------------------|
+</pre>
+
+Excerpt from ads7846.c
+```c
+/* this driver doesn't aim at the peak continuous sample rate */
+#define	SAMPLE_BITS	(8 /*cmd*/ + 16 /*sample*/ + 2 /* before, after */)
+
+static int __devinit ads7846_probe(struct spi_device *spi)
+
+	/* don't exceed max specified sample rate */
+	if (spi->max_speed_hz > (125000 * SAMPLE_BITS)) {
+		dev_dbg(&spi->dev, "f(sample) %d KHz?\n",
+				(spi->max_speed_hz/SAMPLE_BITS)/1000);
+		return -EINVAL;
+	}
+```
 
 ## Decoding the _ads7846_platform_data_ fields
 **Todo**: Comment the fields fields important to this project, with details about their meaning/usage. Also make a note on those that don't apply including the reason.
