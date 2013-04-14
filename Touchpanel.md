@@ -1,4 +1,4 @@
-**!!!** People with a github account can edit these pages. **!!!**  
+People with a github account can edit these pages.  
 Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading.  
 Remember to add a link to the information source.
 
@@ -12,7 +12,14 @@ Probably the driver will register a touch device that is setup with the characte
 When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
 
 When I make my next image, I would line to add support for _ads7846_ in it.  
-What I'm unsure about is should I use dronus' patched version or the original. Is there a way around patching it?
+What I'm unsure about is should I use dronus' patched version or the original. Is there a way around patching it?  
+
+Info about inverting and swapping:
+* [Input Coordinate Transformation](https://wiki.ubuntu.com/X/InputCoordinateTransformation)
+* [evdev](http://linux.die.net/man/4/evdev) is an Xorg input driver for Linux's generic event devices  
+  Evdev Axis Inversion
+* [Touch screen relative coordinates](http://stackoverflow.com/questions/3710699/touch-screen-relative-coordinates)  
+  Shows by example how to do it
 
 Tools:
 * evtest can be used to monitor input events ```apt-get install evtest```
