@@ -269,6 +269,19 @@ drivers/input/touchscreen/ads7846.c diff
 ```
 
 #### Comparison of the two approaches
+
+##### spi_board_info
+<pre>
+ Field              |   valdodov    |   dronus              |
+-------------------------------------------------------------
+ modalias       	|  "ads7846"    |  "ads7846"            |
+ chip_select    	|  1            |  0                    |
+ bus_num        	|  0            |  0                    |
+ max_speed_hz   	|  5000 * 26    |  500000               |
+ platform_data  	|  &ads_info    |  &ads7846_config      |
+ irq            	|  -1           |  GPIO_IRQ_START+17    |
+</pre>
+
 ##### ads7846_platform_data
 <pre>
  Field              |   valdodov              |   dronus              |
