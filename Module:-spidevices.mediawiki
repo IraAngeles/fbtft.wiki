@@ -1,3 +1,5 @@
+Note: spidevices will also work with non-SPI devices like the ''itdb28fb'' (the name will hopefully change to ''fbtftdevice'' some day).
+
 Devices on the SPI bus must be explicit specified for the kernel to know about them. There is no enumeration protocol on this bus, as on other busses like PCI.
 This information is therefore given in the so called platform file.
 
