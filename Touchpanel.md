@@ -155,7 +155,7 @@ This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/in
 * **y_min** - Minimum value for y-axis (default: 0)
 * **y_max** - Maximum value for y-axis (default: MAX_12BIT == 4095)  
   ```input_set_abs_params(input_dev, ABS_Y, pdata->y_min ? : 0, pdata->y_max ? : MAX_12BIT, 0, 0);```
-* **pressure_min**, **pressure_max**  
+* **pressure_min**, **pressure_max** - (pressure_max default: ~0 == 0xFFFF)  
   ```input_set_abs_params(input_dev, ABS_PRESSURE, pdata->pressure_min, pdata->pressure_max, 0, 0);```
 * **debounce_max** - max number of additional readings per sample (0,1,2)  
   if filter is not defined and debounce_max is non-zero, filter will be ```ads7846_debounce_filter()```
@@ -342,8 +342,8 @@ static int ads7846_pendown_state(void)
 ```
 
 ##### ads7846_report_state() diff
+ads7846.h: ```#define	MAX_12BIT	((1<<12)-1)``` = 0x0fff = 4095  
 dronus  
-From ads7846.h: ```#define	MAX_12BIT	((1<<12)-1)``` = 0x0fff = 4095
 ```c
     if(ts->invert_x)
       x=MAX_12BIT-x;
