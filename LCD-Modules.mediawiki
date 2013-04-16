@@ -72,7 +72,7 @@ Product page: http://adafruit.com/products/797
 |-
 |BL
 | led
-|
+|GPIO23
 |
 |-
 |MISO
@@ -92,7 +92,7 @@ Product page: http://adafruit.com/products/797
 |-
 |CS
 |
-|CSn
+|CE0
 |Chip Select
 |-
 |SDCS
@@ -102,17 +102,17 @@ Product page: http://adafruit.com/products/797
 |-
 |RST
 | reset
-|
+|GPIO25
 |
 |-
 |VIN
 |
-|P1-01 or P1-17
 |3.3V
+|
 |-
 |GND
 |
-|P1-{6,9,14,20,25}
+|GND
 |
 |}
 
@@ -128,27 +128,27 @@ Product page: http://www.adafruit.com/products/358
 |-
 |LITE
 | led
-|P1-02, P1-17, or PWM?
+|GPIO23
 |Backlight PWM 
 |-
 |MISO
 |
-|GPIO9 MISO P1-21
+|
 |Used by SD-card
 |-
 |SCK
 |
-|GPIO11 SCLK P1-23
+|SCLK
 |
 |-
 |MOSI
 |
-|GPIO10 MOSI P1-19
+|MOSI
 |
 |-
 |TFT_CS
 |
-|GPIO8 CE0 P1-24
+|CE0
 |TFT Chip Select
 |-
 |CARD_CS
@@ -158,22 +158,22 @@ Product page: http://www.adafruit.com/products/358
 |-
 |D/C
 |dc
-|GPIO24 P1-18
+|GPIO24
 |
 |-
 |RESET
 |reset
-|GPIO25 P1-22
+|GPIO25
 |
 |-
 |VCC
 |
-|P1-01 or P1-17
 |3.3V
+|
 |-
 |GND
 |
-|P1-{6,9,14,20,25}
+|GND
 |
 |}
 
@@ -189,12 +189,12 @@ Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sai
 |-
 |GND
 |
-|
+|GND
 |
 |-
 |VCC
 |
-|
+|3.3V
 |
 |-
 |SCL
@@ -209,17 +209,17 @@ Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sai
 |-
 |RS/DC
 |dc
-|
+|GPIO24
 |Command/data
 |-
 |RES
 |reset
-|
+|GPIO25
 |
 |-
 |CS
 |
-|CSn
+|CE0
 |Chip Select
 |}
 
@@ -237,12 +237,12 @@ I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''
 |-
 |GND
 |
-|
+|GND
 |
 |-
 |VCC
 |
-|
+|3.3V
 |
 |-
 |CLK
@@ -257,22 +257,22 @@ I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''
 |-
 |D/C
 |dc
-|
+|GPIO24
 |Command/data
 |-
 |CS
 |
-|CSn
+|CE0
 |Chip Select
 |-
 |RST
 |reset
-|
+|GPIO25
 |
 |-
 |LED
 |led
-|
+|GPIO23
 |
 |}
 
@@ -323,12 +323,12 @@ To make it permanent, create a file /etc/modprobe.d/itdb28fb.conf with contents<
 |-
 |RS
 |dc
-|
+|GPIO1
 |
 |-
 |WR
 |wr
-|
+|GPIO0
 |
 |-
 |RD
@@ -336,23 +336,58 @@ To make it permanent, create a file /etc/modprobe.d/itdb28fb.conf with contents<
 |3.3V
 |
 |-
-|DB8-15
-|db0-7
+|DB8
+|db00
+|GPIO9
 |
+|-
+|DB9
+|db01
+|GPIO11
+|
+|-
+|DB10
+|db02
+|GPIO18
+|
+|-
+|DB11
+|db03
+|GPIO23
+|
+|-
+|DB12
+|db04
+|GPIO24
+|
+|-
+|DB13
+|db05
+|GPIO25
+|
+|-
+|DB14
+|db06
+|GPIO8
+|
+|-
+|DB15
+|db07
+|GPIO7
 |
 |-
 |CS
 |cs
-|
+|GPIO21
 |
 |-
 |RST
 |reset
-|
+|GPIO17
 |
 |-
 |LED
 |led
-|
+|GPIO4
 |Can't drive backlight directly. Use transistor (100mA)
 |}
