@@ -25,7 +25,7 @@ Raspberry Pi images with FBTFT support
   * nokia3310fb - 'led' is handled by core, use write_reg(), use backlight subsystem
   * sainsmart18fb - use fbtft defaults for bpp and fps
   * spidevices - add module argument: verbose
-* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/files/2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)  
+* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)  
   First image released
 * [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip)  
   Use this for the **Watterott** MI0283QT-9A display. ili9341fb is broken in the above images. See [issue](https://github.com/notro/fbtft/issues/5)
