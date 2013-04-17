@@ -114,7 +114,7 @@ To enable rotation support for the console:
 ## Build and install kernel/modules
 
     # build targets: vmlinux, modules, zImage. This takes between 8 and 9 hours. Overnight job?
-    time make
+    make
 
     # Install modules
     make modules_install
