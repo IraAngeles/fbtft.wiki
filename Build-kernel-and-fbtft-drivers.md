@@ -101,13 +101,15 @@ Enable fbtft in menuconfig
 
     make menuconfig
 
-* Device Drivers  --->  
-* Graphics support  --->
+* Device Drivers  ---> Graphics support  --->
 * < > Support for small TFT LCD display modules (NEW)  --->  
 m - compiles as a loadable module  
 y - copiles it into the kermel image (shown as a star *)
 * Choose driver(s)
 
+To enable rotation support for the console:
+* Device Drivers  ---> Graphics support  ---> Console display driver support  --->
+* [*]   Framebuffer Console Rotation 
 
 ## Build and install kernel/modules
 
