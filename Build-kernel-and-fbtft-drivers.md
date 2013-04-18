@@ -107,9 +107,27 @@ m - compiles as a loadable module
 y - copiles it into the kermel image (shown as a star *)
 * Choose driver(s)
 
+**Console options**  
+* Device Drivers  ---> Graphics support  ---> Console display driver support  --->  
 To enable rotation support for the console:
-* Device Drivers  ---> Graphics support  ---> Console display driver support  --->
-* [*]   Framebuffer Console Rotation 
+```text
+   [*]   Framebuffer Console Rotation 
+```
+By default two console fonts is available: VGA8x8 and VGA8x16  
+To enable more fonts:
+```text
+   [*] Select compiled-in fonts
+   [ ]   VGA 8x8 font (NEW)
+   -*-   VGA 8x16 font
+   [ ]   Mac console 6x11 font (not supported by all drivers) (NEW)
+   [ ]   console 7x14 font (not supported by all drivers) (NEW)
+   [ ]   Pearl (old m68k) console 8x8 font (NEW)
+   [ ]   Acorn console 8x8 font (NEW)
+   [ ]   Mini 4x6 font (NEW)
+   [ ] Sparc console 8x16 font (NEW)
+   [ ] Sparc console 12x22 font (not supported by all drivers) (NEW)
+   [ ] console 10x18 font (not supported by all drivers) (NEW)
+```
 
 ## Build and install kernel/modules
 
