@@ -98,6 +98,6 @@ Using the Adafruit 2.2" display as an example
 * **Console at boot**  
    Add kernel arguments to file ```/boot/cmdline.txt```
    ```text
-   fbcon=map:10 fbcon=font:ProFont6x11
+   fbcon=map:10 fbcon=font:VGA8x8
    ```
    For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
