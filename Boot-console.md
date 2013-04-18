@@ -12,11 +12,11 @@ Enable Console
 --------------
 To use the display as a console, add this to the end of the line in */boot/cmdline.txt*
 
-    fbcon=map:10 fbcon=font:ProFont6x11
+    fbcon=map:10 fbcon=font:VGA8x8
 
-*fbcon=rotate:1* can also be used. But support for it must be enabled in the kernel configuration:
+VGA8x16 is also available.
 
-    Device Drivers -> Graphics support -> Console display driver support -> Framebuffer Console Rotation
+*fbcon=rotate:1* can be used to rotate the console.
 
 [fbcon.txt](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
 has more info.
