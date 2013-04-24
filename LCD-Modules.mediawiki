@@ -7,6 +7,12 @@
 !Controller
 !Note
 |-
+|Generic driver
+|flexfb
+|
+|
+|More [https://github.com/notro/fbtft/wiki/flexfb info].
+|-
 |Adafruit 2.2
 |adafruit22fb
 |9/8-bit
