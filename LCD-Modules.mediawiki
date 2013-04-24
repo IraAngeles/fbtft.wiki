@@ -225,6 +225,16 @@ Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sai
 |Chip Select
 |}
 
+'''Module parameter: rotate''' (will be in the next image after 2013-04-11)
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+<code>modprobe sainsmart18fb rotate=3</code><br />
+
+
 === Nokia 5110/3310 ===
 Product page: http://adafruit.com/products/338
 
