@@ -20,6 +20,7 @@ Raspberry Pi images with FBTFT support
   * fbtft_device - **spidevices changed name to fbtft_device**
   * flexfb - added [flexfb](https://github.com/notro/fbtft/wiki/flexfb): Generic driver
   * sainsmart18fb - use register setting for BGR, add bgr module argument, added rotation support
+  * ads7846_test - modified test version of ads7846.c
 
 * [2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip)  
   Changes
