@@ -3,7 +3,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 ![Adafruit 2.2"](http://www.adafruit.com/images/ID797.jpg)
 
 * [Supported LCD modules](https://github.com/notro/fbtft/wiki/LCD-Modules)
-* [Using spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices)
+* [Using spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices) (now called fbtft_device)
 * [Testing](https://github.com/notro/fbtft/wiki/Testing)
 * [Debug](https://github.com/notro/fbtft/wiki/Debug)
 * [Backlight](https://github.com/notro/fbtft/wiki/Backlight)
@@ -43,7 +43,7 @@ Using the Adafruit 2.2" display as an example
 #### Enable driver
 1. **Register device**
     ```text
-    sudo modprobe spidevices name=adafruit22fb
+    sudo modprobe fbtft_device name=adafruit22fb
     ```
 
     Use _dmesg_ to show the default pin assignements, and wire according to this.
@@ -51,18 +51,18 @@ Using the Adafruit 2.2" display as an example
     * 'led' = GPIO23
 
    ```text
-   spidevices:  SPI devices registered:
-   spidevices:      spidev spi0.0 500kHz 8 bits mode=0x00
-   spidevices:      spidev spi0.1 500kHz 8 bits mode=0x00
-   spidevices:  'fb' Platform devices registered:
-   spidevices:      bcm2708_fb id=-1 pdata? no
-   spidevices: Deleting spi0.0
-   spidevices:  GPIOS used by 'adafruit22fbfb':
-   spidevices:    'reset' = GPIO25
-   spidevices:    'led' = GPIO23
-   spidevices:  SPI devices registered:
-   spidevices:      spidev spi0.1 500kHz 8 bits mode=0x00
-   spidevices:      adafruit22fbfb spi0.0 32000kHz 8 bits mode=0x00
+   fbtft_device:  SPI devices registered:
+   fbtft_device:      spidev spi0.0 500kHz 8 bits mode=0x00
+   fbtft_device:      spidev spi0.1 500kHz 8 bits mode=0x00
+   fbtft_device:  'fb' Platform devices registered:
+   fbtft_device:      bcm2708_fb id=-1 pdata? no
+   fbtft_device: Deleting spi0.0
+   fbtft_device:  GPIOS used by 'adafruit22fbfb':
+   fbtft_device:    'reset' = GPIO25
+   fbtft_device:    'led' = GPIO23
+   fbtft_device:  SPI devices registered:
+   fbtft_device:      spidev spi0.1 500kHz 8 bits mode=0x00
+   fbtft_device:      adafruit22fbfb spi0.0 32000kHz 8 bits mode=0x00
    ```
 
 2. **Load driver**
@@ -86,7 +86,7 @@ Using the Adafruit 2.2" display as an example
 * **Driver**  
    Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
    ```text
-   spidevices name=adafruit22fb verbose=0
+   fbtft_device name=adafruit22fb verbose=0
    adafruit22fb
    ```
 
