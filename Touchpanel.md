@@ -11,8 +11,12 @@ But nevertheless touch support will be a part of **fbtft** in the future.
 Probably the driver will register a touch device that is setup with the characteristics of the touchpanel.  
 When the ads7846 driver is loaded, it finds a touch device that matches the one on the display.
 
-When I make my next image, I would line to add support for _ads7846_ in it.  
-What I'm unsure about is should I use dronus' patched version or the original. Is there a way around patching it?  
+ads7846_test
+------------
+The latest image contains a modified version of _ads7846_. This version registers it's own device and provides arguments for all config values.  
+To show arguments: ```modinfo -p ads7846_test```
+
+What I'm unsure about is should I use the inversion patching used by dronus and valdodov. Is there a way around patching it?  
 
 Info about inverting and swapping:
 * [Input Coordinate Transformation](https://wiki.ubuntu.com/X/InputCoordinateTransformation)
@@ -20,13 +24,6 @@ Info about inverting and swapping:
   Evdev Axis Inversion
 * [Touch screen relative coordinates](http://stackoverflow.com/questions/3710699/touch-screen-relative-coordinates)  
   Shows by example how to do it
-
-Tools:
-* evtest can be used to monitor input events ```apt-get install evtest```
-
-References:
-* ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
-* Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
 
 
 ADS784x
@@ -174,13 +171,7 @@ This an excerpt of [linux/spi/ads7846.h](http://lxr.free-electrons.com/source/in
 * **irq_flags** - (default: IRQF_TRIGGER_FALLING)
 
 
-## Watterott MI0283QT-9A
-This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controller.
-* [MI0283QT9A schematics + layout](https://github.com/watterott/MI0283QT-Adapter/blob/master/pcb/MI0283QT_v12.pdf?raw=true)
-* lallafa has written a [blogpost](http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/) about his experience using dronus' patch.
-* Forum search: [ads784*](http://www.raspberrypi.org/phpBB3/search.php?keywords=ads784*&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
-* Forum thread by dronus: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=45&t=23302&p=323265
-
+## Two solutions
 **dronus' approach**  
 Using his patched _ads7846.c_:
 
@@ -364,7 +355,22 @@ valdodov
 		y=pdata->y_max+280-y;
 ```
 
+## Watterott MI0283QT-9A
+This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controller.
+* [MI0283QT9A schematics + layout](https://github.com/watterott/MI0283QT-Adapter/blob/master/pcb/MI0283QT_v12.pdf?raw=true)
+* lallafa has written a [blogpost](http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/) about his experience using dronus' patch.
+* Forum search: [ads784*](http://www.raspberrypi.org/phpBB3/search.php?keywords=ads784*&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
+* Forum thread by dronus: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=45&t=23302&p=323265
+
 
 ## ITDB02-2.8
-This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controller.
+This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controller (supported by ads7846.c).
 * Forum search: [tsc2046](http://www.raspberrypi.org/phpBB3/search.php?keywords=tsc2046&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
+
+
+## References
+* ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
+* Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
+
+## Tools
+* evtest can be used to monitor input events ```apt-get install evtest```
