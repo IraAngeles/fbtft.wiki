@@ -3,7 +3,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 ![Adafruit 2.2"](http://www.adafruit.com/images/ID797.jpg)
 
 * [Supported LCD modules](https://github.com/notro/fbtft/wiki/LCD-Modules)
-* [Using spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices) (now called fbtft_device)
+* [Using fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device)
 * [Testing](https://github.com/notro/fbtft/wiki/Testing)
 * [Debug](https://github.com/notro/fbtft/wiki/Debug)
 * [Backlight](https://github.com/notro/fbtft/wiki/Backlight)
