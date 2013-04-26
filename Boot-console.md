@@ -14,7 +14,7 @@ To use the display as a console, add this to the end of the line in */boot/cmdli
 
     fbcon=map:10 fbcon=font:VGA8x8
 
-VGA8x16 is also available.
+Other fonts: MINI4x6, VGA8x8, Acorn8x8, PEARL8x8, ProFont6x11, 7x14, VGA8x16, SUN8x16, 10x18, SUN12x22
 
 *fbcon=rotate:1* can be used to rotate the console.
 
