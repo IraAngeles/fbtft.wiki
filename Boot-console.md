@@ -247,26 +247,26 @@ bcm2835 ALSA chip created!
 When the **fbtft** driver is compiled as a module, it will be loaded at this point:
 
 ```text
-spidevices:  SPI devices registered:
-spidevices:  'fb' Platform devices registered:
-spidevices:      bcm2708_fb id=-1 pdata? no
-spidevices:  GPIOS used by 'itdb28fb':
-spidevices:    'reset' = GPIO17
-spidevices:    'dc' = GPIO1
-spidevices:    'wr' = GPIO0
-spidevices:    'cs' = GPIO21
-spidevices:    'db00' = GPIO9
-spidevices:    'db01' = GPIO11
-spidevices:    'db02' = GPIO18
-spidevices:    'db03' = GPIO23
-spidevices:    'db04' = GPIO24
-spidevices:    'db05' = GPIO25
-spidevices:    'db06' = GPIO8
-spidevices:    'db07' = GPIO7
-spidevices:    'led' = GPIO4
-spidevices:  'fb' Platform devices registered:
-spidevices:      bcm2708_fb id=-1 pdata? no
-spidevices:      itdb28fb id=0 pdata? yes
+fbtft_device:  SPI devices registered:
+fbtft_device:  'fb' Platform devices registered:
+fbtft_device:      bcm2708_fb id=-1 pdata? no
+fbtft_device:  GPIOS used by 'itdb28fb':
+fbtft_device:    'reset' = GPIO17
+fbtft_device:    'dc' = GPIO1
+fbtft_device:    'wr' = GPIO0
+fbtft_device:    'cs' = GPIO21
+fbtft_device:    'db00' = GPIO9
+fbtft_device:    'db01' = GPIO11
+fbtft_device:    'db02' = GPIO18
+fbtft_device:    'db03' = GPIO23
+fbtft_device:    'db04' = GPIO24
+fbtft_device:    'db05' = GPIO25
+fbtft_device:    'db06' = GPIO8
+fbtft_device:    'db07' = GPIO7
+fbtft_device:    'led' = GPIO4
+fbtft_device:  'fb' Platform devices registered:
+fbtft_device:      bcm2708_fb id=-1 pdata? no
+fbtft_device:      itdb28fb id=0 pdata? yes
 graphics fb1: itdb28fb frame buffer, 150 KiB video memory, 4 KiB buffer memory, fps=20
 ```
 
