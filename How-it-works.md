@@ -27,7 +27,7 @@ A device entity can also hold specific information about the device, like GPIOs 
 Platform and SPI devices can not be determined by enumeration like on a PCI or USB bus. Linux has to be told explicitly about their presence. This is usally done in the so called board or platform file.
 For the Raspberry Pi this is ```arch/arm/mach-bcm2708/bcm2708.c```
 
-Another possibility is that a kernel module registers the needed device. [spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices) in the **fbtft** project can do this.
+Another possibility is that a kernel module registers the needed device. [fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device) in the **fbtft** project can do this.
 
 ##### Driver
 A [device driver](http://en.wikipedia.org/wiki/Device_driver) typically makes some hardware available to the operating system.
