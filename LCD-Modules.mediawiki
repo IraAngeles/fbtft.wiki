@@ -125,7 +125,7 @@ Product page: http://adafruit.com/products/797
 === Adafruit 1.8" ===
 Product page: http://www.adafruit.com/products/358
 
-This display has a level shifter that limits the speed. The default in ''spidevices'' is 4Mhz as reported by [http://www.whence.com/rpi/ Kamal]. But this [http://fabienroyer.wordpress.com/2011/05/29/driving-an-adafruit-st7735-tft-display-with-a-netduino/ article] indicates that 8MHz should be possible (modprobe spidevices name=adafruit18fb speed=8000000). I don't have this display myself, so I can't test it.
+This display has a level shifter that limits the speed. The default in ''fbtft_device'' is 4Mhz as reported by [http://www.whence.com/rpi/ Kamal]. But this [http://fabienroyer.wordpress.com/2011/05/29/driving-an-adafruit-st7735-tft-display-with-a-netduino/ article] indicates that 8MHz should be possible (modprobe fbtft_device name=adafruit18fb speed=8000000). I don't have this display myself, so I can't test it.
 
 '''Wiring'''
 {|
