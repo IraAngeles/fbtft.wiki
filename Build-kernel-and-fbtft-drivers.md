@@ -23,7 +23,7 @@ SPI is disabled on this distro. Comment out blacklisting.
 
 
 ## Configure devices
-For most purposes, [spidevices](https://github.com/notro/fbtft/wiki/Module:-spidevices) can be used instead (ref: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)).  
+For most purposes, [fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device) can be used instead (ref: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)).  
 
 Make the kernel aware of the connected display.  
 This info is contained in *arch/arm/mach-bcm2708/bcm2708.c*  
