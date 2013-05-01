@@ -240,6 +240,11 @@ Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sai
 Usage:
 <code>modprobe sainsmart18fb rotate=3</code><br />
 
+'''Module parameter: bgr'''
+* Flips RED and BLUE colors.
+
+Usage:
+<code>modprobe sainsmart18fb bgr</code><br />
 
 === Nokia 5110/3310 ===
 Product page: http://adafruit.com/products/338
