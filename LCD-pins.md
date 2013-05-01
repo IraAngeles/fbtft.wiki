@@ -12,6 +12,7 @@ The reset in only done if 'reset' is set.
 What does the datasheets say:
 
 #### ILI9325
+Hard reset: not sure
 ```text
 4. Pin Descriptions 
 Pin Name    I/O   Type      Descriptions
@@ -32,6 +33,7 @@ Reset high-level width    tRES_H   ms    50    -     -
 Section **12.4. Power Supply Configuration** state the need for : _Power On Reset_. But it doesn't say if it's hard or soft. I couldn't find a soft one amongs the registers.
 
 #### ILI9341
+Hard reset: depends...
 ```text
 4. Pin Descriptions
 Pin Name  I/O  Type          Descriptions
