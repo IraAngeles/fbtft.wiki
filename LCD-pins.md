@@ -1,4 +1,3 @@
-
 **Note: This is work in progress**
 
 This addresses all pins to see if some don't need a GPIO. The Raspberry Pi has a short supply those.
@@ -7,7 +6,7 @@ Hardware Reset
 --------------
 Many LCD Controller's say they need a hardware reset. 
 Reset has a one time duty, and that is to reset the display before software initialization.
-**FBTFT** Call chainis : driver_probe() -> fbtft_register_framebuffer() -> driver_init_display() -> fbtftops.reset()
+**FBTFT** function call chain : driver_probe() -> fbtft_register_framebuffer() -> driver_init_display() -> fbtftops.reset()
 The reset in only done if 'reset' is set.
 
 What does the datasheets say:
