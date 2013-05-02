@@ -374,3 +374,5 @@ This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controlle
 
 ## Tools
 * evtest can be used to monitor input events ```apt-get install evtest```
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Touchpanel)
