@@ -109,3 +109,5 @@ Using the Adafruit 2.2" display as an example
    fbcon=map:10 fbcon=font:VGA8x8
    ```
    For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1)
