@@ -2,8 +2,8 @@
 
 This addresses all pins to see if some don't need a GPIO. The Raspberry Pi has a short supply those.
 
-Hardware Reset
---------------
+reset
+-----
 Many LCD Controller's say they need a hardware reset. 
 Reset has a one time duty, and that is to reset the display before software initialization.
 **FBTFT** call chain is: _driver_probe()_ -> _fbtft_register_framebuffer()_ -> _driver_init_display()_ -> _fbtftops.reset()_  
@@ -12,7 +12,7 @@ The reset in only done if 'reset' is set.
 So, what does the datasheets say:
 
 #### ILI9325
-Hard reset: not sure
+Hard reset: says so
 ```text
 4. Pin Descriptions 
 Pin Name    I/O   Type      Descriptions
@@ -43,11 +43,13 @@ RESX       I    MCU           This signal will reset the device and must be appl
 External Reset Signal
 
 8.2.2. Software Reset (01h)
-When the Software Reset command is written, it causes a software reset. It resets the commands and parameters to their S/W Reset default values. (See default tables in each command description.) 
+When the Software Reset command is written, it causes a software reset. It resets the commands and parameters  
+to their S/W Reset default values. (See default tables in each command description.) 
 Note: The Frame Memory contents are unaffected by this command
 
 12. Power ON/OFF Sequence
-Note 4: If RESX line is not held stable by host during Power On Sequence as defined in Sections 12.1 and 12.2, then it will be necessary to apply a Hardware Reset (RESX) after Host Power On Sequence is complete 
+Note 4: If RESX line is not held stable by host during Power On Sequence as defined in Sections 12.1 and 12.2,  
+then it will be necessary to apply a Hardware Reset (RESX) after Host Power On Sequence is complete 
 to ensure correct operation. Otherwise function is not guaranteed. 
 [There is more details]
 
@@ -58,11 +60,11 @@ Signal  Symbol   Parameter                   Min  Max  Unit
          tRT       Reset cancel                  5/120  mS  (note 1, 5, 6, 7)
 ```
 
-D/C or RC
----------
-Always needed. Provides info about the next word: Data or Command.
+dc
+--
+Always needed. Provides info about the word: Data or Command.
 
-Led
+led
 ---
 Can be hardwired to Vcc
 
@@ -78,16 +80,18 @@ LEDPWM     O                  Output pin for PWM (Pulse Width Modulation) signal
 Some register deal with backlight
 ```
 
+Parallel bus
+------------
 
-CS
---
+### cs
+
 Can it be tied LOW?
 
-WR
---
+### wr
+
 Needed to pulse in the data.
 
-RD
---
+### rd
+
 Currently not in use. **fbtft** has no read functions.
 
