@@ -278,3 +278,5 @@ Adding 102396k swap on /var/swap.  Priority:-1 extents:1 across:102396k SS
 ```
 The boot scripts is now run.  
 Login is presented on the console.
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=BootConsole)
