@@ -7,3 +7,5 @@ Update: The connector has the pins closer than usual. I will probably never get 
 If you find bugs or problems, please submit an [issue](https://github.com/notro/fbtft/issues)
 
 Last update: 29 mar 2013
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Status)
