@@ -1,4 +1,4 @@
-**Note: This is work in progress**
+**Note: Have just begun to harvest information**
 
 This addresses all pins to see if some don't need a GPIO. The Raspberry Pi has a short supply those.
 
