@@ -1,4 +1,3 @@
-
 Unlike PCI or USB devices, SPI and GPIO devices are not enumerated at the hardware
 level.  
 Instead, Linux must be told explicitly about these devices.
@@ -120,3 +119,5 @@ A driver can support more than one device.
 * [spi-summary](http://www.mjmwired.net/kernel/Documentation/spi/spi-summary)
 * [platform.txt](http://www.mjmwired.net/kernel/Documentation/driver-model/platform.txt)
 * [binding.txt](http://www.mjmwired.net/kernel/Documentation/driver-model/binding.txt)
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=fbtft_device)
