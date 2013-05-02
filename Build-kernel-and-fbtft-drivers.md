@@ -143,3 +143,5 @@ To enable more fonts:
 
     # Reboot into the new kernel
     shutdown -r now
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Build_drivers)
