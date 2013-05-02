@@ -55,7 +55,7 @@
 |[http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf ILI9341]
 |'''Broken: See [https://github.com/notro/fbtft/issues/5 issue].'''
 |-
-|ITDB02-28
+|ITDB02-2.8
 |itdb28fb
 | -
 |[ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf ILI9325]
@@ -308,7 +308,7 @@ Datasheet: http://www.watterott.com/media/files_public/hluoxsmptl/MI0283QT-2_Dat
 Product page: http://www.watterott.com/en/MI0283QT-2-Adapter<br />
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
 
-=== ITDB02-28 ===
+=== ITDB02-2.8 ===
 Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html<br />
 Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf<br />
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf<br />
