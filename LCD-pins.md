@@ -30,7 +30,7 @@ Reset low-level width     tRES_L   ms     1    -     -
 Reset rise time           trRES    µs     -    -     10 
 Reset high-level width    tRES_H   ms    50    -     -
 ```
-Section **12.4. Power Supply Configuration** state the need for : _Power On Reset_. But it doesn't say if it's hard or soft. I couldn't find a soft one amongs the registers.
+Section **12.4. Power Supply Configuration** state the need for : _Power On Reset_. But it doesn't say if it's hard or soft. I couldn't find a soft one amongst the registers.
 
 #### ILI9341
 Hard reset: depends...
