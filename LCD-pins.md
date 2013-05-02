@@ -12,7 +12,7 @@ The reset in only done if 'reset' is set.
 So, what does the datasheets say:
 
 #### ILI9325
-Hard reset: says so
+Hard reset: needed
 ```text
 4. Pin Descriptions 
 Pin Name    I/O   Type      Descriptions
