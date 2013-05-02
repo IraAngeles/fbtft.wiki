@@ -6,10 +6,10 @@ Hardware Reset
 --------------
 Many LCD Controller's say they need a hardware reset. 
 Reset has a one time duty, and that is to reset the display before software initialization.
-**FBTFT** function call chain : driver_probe() -> fbtft_register_framebuffer() -> driver_init_display() -> fbtftops.reset()
+**FBTFT** call chain is: _driver_probe()_ -> _fbtft_register_framebuffer()_ -> _driver_init_display()_ -> _fbtftops.reset()_  
 The reset in only done if 'reset' is set.
 
-What does the datasheets say:
+So, what does the datasheets say:
 
 #### ILI9325
 Hard reset: not sure
