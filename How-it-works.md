@@ -1168,3 +1168,5 @@ MODULE_DESCRIPTION("FB driver for the Easy LCD display");
 MODULE_AUTHOR("Noralf Tronnes");
 MODULE_LICENSE("GPL");
 ```
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=HowItWorks)
