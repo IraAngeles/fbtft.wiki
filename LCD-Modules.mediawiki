@@ -122,6 +122,21 @@ Product page: http://adafruit.com/products/797
 |
 |}
 
+'''Module parameter: rotate (will be in the next image)'''
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+<code>modprobe adafruit22fb rotate=3</code><br />
+
+'''Module parameter: bgr'''
+* Swap RED and BLUE color.
+
+Usage:
+<code>modprobe adafruit22fb bgr</code><br />
+
 === Adafruit 1.8" ===
 Product page: http://www.adafruit.com/products/358
 
@@ -241,7 +256,7 @@ Usage:
 <code>modprobe sainsmart18fb rotate=3</code><br />
 
 '''Module parameter: bgr'''
-* Flips RED and BLUE colors.
+* Swap RED and BLUE color.
 
 Usage:
 <code>modprobe sainsmart18fb bgr</code><br />
