@@ -139,3 +139,5 @@ ILI9341
 Watterott MI0283QT-9A uses this, but the driver is broken (See [issue](https://github.com/notro/fbtft/issues/5)).  
 Datasheet: http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf  
 Application notes: http://focuslcd.com/wp/wp-content/uploads/2012/10/ILI9341_AN_V0.9.pdf
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=flexfb)
