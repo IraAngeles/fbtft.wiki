@@ -93,5 +93,5 @@ Needed to pulse in the data.
 
 ### rd
 
-Currently not in use. **fbtft** has no read functions.
+Currently not in use. **fbtft** has no read functions. Tied HIGH.
 
