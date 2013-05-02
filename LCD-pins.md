@@ -87,6 +87,11 @@ Parallel bus
 
 Can it be tied LOW?
 
+**FBTFT** call chain is:  
+_driver_probe()_ -> _fbtft_register_framebuffer()_:  
+-> _fbtft_request_gpios()_ : 'cs' is set HIGH if present.  
+-> _driver_init_display()_ : 'cs' is set LOW if present.
+
 ### wr
 
 Needed to pulse in the data.
@@ -94,4 +99,3 @@ Needed to pulse in the data.
 ### rd
 
 Currently not in use. **fbtft** has no read functions. Tied HIGH.
-
