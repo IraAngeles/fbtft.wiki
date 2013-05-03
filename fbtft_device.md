@@ -1,4 +1,4 @@
-**fbtft_device**: a kernel module for registering FBTFT devices.
+**fbtft_device** is a kernel module for registering FBTFT devices.
 
 Background
 ----------
