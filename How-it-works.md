@@ -34,7 +34,68 @@ A [device driver](http://en.wikipedia.org/wiki/Device_driver) typically makes so
 This is done by providing functions that makes a link between an [API](http://www.mjmwired.net/kernel/Documentation/fb/api.txt) and the hardware functions/registers.
 All Linux drivers are kernel modules, but not all modules are drivers.
 
+Overview
+--------
+```text
+    |=====================================================================================================|
+    |  Filesystem                                                                                         |
+    |                                        /dev/fb1                                                     |
+    |                                            |                                                        |
+    |=====================================================================================================|
+    |  Framebuffer subsystem                     |                                                        |
+    |                                    write, read, ioctl                                               |
+    |                                            |                                                        |
+    | FBTFT ==============================================================================================|
+    |    fb_read    fb_write    fb_fillrect    fb_copyarea    fb_imageblit    fb_setcolreg    fb_blank    |
+    |                  |              |            |              |                                       |
+    |                  --------------------------------------------                                       |
+    |                                            |                                                        |
+    |                                    fbtftops.mkdirty                                                 |
+    |                                            |                                                        |
+    |                                    fbtftops.deferred_io                                             |
+    |                                            |                                                        |
+    |                                    fbtftops.update_display                                          |
+    |                                            |                                                        |
+    |                                            |--- fbtftops.set_addr_win                               |
+    |                                            |                                                        |
+    |=====================================================================================================|
+    |  Bus                                       |                                                        |
+    |                                    fbtftops.write_vmem                                              |
+    |                                            |                                                        |
+    |=====================================================================================================|
+    |  I/O                                       |                                                        |
+    |                                    fbtftops.write                                                   |
+    |                                                                                                     |
+    |=====================================================================================================|
 
+
+    |=====================================================================================================|
+    |  Driver                                                                                             |   
+    |                                          probe                                                      |
+    |                                            |                                                        |   
+    |                                fbtft_register_framebuffer                                           | 
+    |                                            |                                                        |    
+    |                                            |---- fbtftops.request_gpios                             |
+    |                                            |             |                                          |
+    |                                            |     fbtftops.request_gpios_match                       |
+    |                                            |                                                        |
+    |                                            |                                                        |  
+    |                                    fbtftops.init_display                                            |
+    |                                            |                                                        | 
+    |                                            |---- fbtftops.reset                                     |  
+    |                                            |                                                        |    
+    |                                            |                                                        |  
+    |=====================================================================================================|
+    |  Bus                                       |                                                        |
+    |                                    fbtftops.write_reg                                               |
+    |                                    fbtftops.write_data_command                                      |
+    |                                            |                                                        |
+    |=====================================================================================================|
+    |  I/O                                       |                                                        |
+    |                                    fbtftops.write                                                   |
+    |                                                                                                     |
+    |=====================================================================================================|
+```
 
 Easy LCD
 --------
