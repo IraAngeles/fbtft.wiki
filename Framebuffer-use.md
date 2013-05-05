@@ -54,21 +54,6 @@ If a keyboard is plugged in after power on, a reboot may be necessary.
     # Revert
     con2fbmap 1 0
 
-# fbtest
-Framebuffer Test suite by Geert Uytterhoeven
-
-    apt-get install libnetpbm10-dev
-    git clone https://git.kernel.org/pub/scm/linux/kernel/git/geert/fbtest.git
-    cd fbtest
-    # fb.c - remove #include <asm/page.h>
-    make
-    ./fbtest --fbdev /dev/fb1
-
-The benchmarking numbers are not valid. They only report video memory writing speed. The drivers update the display at a fixed rate (deferred_io).
-
-# fbtft_test
-This project has some tests: https://github.com/notro/fbtft_test
-
 # Debug
 To get debug output, add to the top of sourcefile: _#define DEBUG_  
 For drivers supporting dynamic debug see [Debug](https://github.com/notro/fbtft/wiki/Debug)
