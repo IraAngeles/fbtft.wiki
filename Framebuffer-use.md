@@ -54,7 +54,4 @@ If a keyboard is plugged in after power on, a reboot may be necessary.
     # Revert
     con2fbmap 1 0
 
-# Debug
-For drivers supporting dynamic debug see [Debug](https://github.com/notro/fbtft/wiki/Debug)
-
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Framebuffer_use)
