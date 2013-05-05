@@ -1,4 +1,4 @@
-This page list some ways to test the framebuffer drivers.
+This page list some ways to use the framebuffer drivers.
 All commands are issued from a SSH session.
 
 
