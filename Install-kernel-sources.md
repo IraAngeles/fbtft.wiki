@@ -1,10 +1,5 @@
 This step by step guide is for installing on the Raspberry Pi using the Raspian "wheesy" distro.
 
-The kernel used for this guide:
-
-    uname -a
-    Linux raspberrypi 3.2.27+ #250 PREEMPT Thu Oct 18 19:03:02 BST 2012 armv6l GNU/Linux
-
 This guide assumes everything is done as root
 
     sudo -i
