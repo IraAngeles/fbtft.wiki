@@ -4,8 +4,6 @@ This guide assumes everything is done as root
 
     sudo -i
 
-Long running commands are timed with the ''time'' command.
-
 ## make zinstall preperation
 ''make zinstall'' won't work out of the box. One piece is missing.  
 */sbin/installkernel* needs to find a script.
@@ -49,5 +47,4 @@ It is also possible to override /sbin/installkernel with INSTALLKERNEL. See [kbu
 We don't download the complete git history (--depth 1) to speed things up.
 
     cd /usr/src
-    time git clone --depth 1 git://github.com/raspberrypi/linux.git
-    9 minutes
+    git clone --depth 1 git://github.com/raspberrypi/linux.git
