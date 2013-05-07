@@ -4,6 +4,8 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 " target="_blank"><img src="http://www.adafruit.com/images/ID797.jpg" title="Video: Raspberry Pi boots with Adafruit 2.2" LCD display" border="10" /></a>
 
 * [Supported LCD modules](https://github.com/notro/fbtft/wiki/LCD-Modules)
+* [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki/_preview#step-by-step-using-fbtft)
+* [Downloads](https://github.com/notro/fbtft/wiki/_preview#downloads)
 * [Using fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device) (formerly spidevices)
 * [Framebuffer use](https://github.com/notro/fbtft/wiki/Framebuffer-use)
 * [Debug](https://github.com/notro/fbtft/wiki/Debug)
@@ -110,5 +112,9 @@ Using the Adafruit 2.2" display as an example
    fbcon=map:10 fbcon=font:VGA8x8
    ```
    For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
+
+If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
+The Raspberry Pi [Screens and displays](http://www.raspberrypi.org/phpBB3/viewforum.php?f=64) forum can be used to discuss these kinds of displays.
+
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Home)
