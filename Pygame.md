@@ -22,3 +22,5 @@ For pygame to use the display, two evironment variables must be set:
     print "Framebuffer size: %d x %d" % (size[0], size[1])
 
 Ref: http://learn.adafruit.com/pi-video-output-using-pygame/pointing-pygame-to-the-framebuffer
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Pygame)
