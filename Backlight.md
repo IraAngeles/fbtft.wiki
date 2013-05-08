@@ -14,3 +14,5 @@ Reference:
 http://www.mjmwired.net/kernel/Documentation/ABI/stable/sysfs-class-backlight
 
 Note: The old _fbtft_ way of controlling backlight was using fbtftops.blank()
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Backlight)
