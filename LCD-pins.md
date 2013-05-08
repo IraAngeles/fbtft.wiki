@@ -99,3 +99,5 @@ Needed to pulse in the data.
 ### rd
 
 Currently not in use. **fbtft** has no read functions. Tied HIGH.
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_pins)
