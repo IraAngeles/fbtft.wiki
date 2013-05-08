@@ -17,7 +17,7 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi images with FBTFT support
-* [2013-02-09-wheezy-raspbian-2013-04-25-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-2013-04-25-fbtft.zip)  
+* [2013-02-09-wheezy-raspbian-2013-04-25-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * Kernel config: added all console fonts
   * fbtft_device - **spidevices changed name to fbtft_device**
@@ -25,7 +25,7 @@ Raspberry Pi images with FBTFT support
   * sainsmart18fb - use register setting for BGR, add bgr module argument, added rotation support
   * ads7846_test - modified test version of ads7846.c
 
-* [2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip)  
+* [2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * fbtft - backlight did not respond to blanking, add defaults: bpp=16, fps=20, only show dirty_lines warning while debugging,  
     remove unneeded gpio_free()
@@ -36,9 +36,9 @@ Raspberry Pi images with FBTFT support
   * nokia3310fb - 'led' is handled by core, use write_reg(), use backlight subsystem
   * sainsmart18fb - use fbtft defaults for bpp and fps
   * spidevices - add module argument: verbose
-* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip)  
+* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   First image released
-* [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](http://tronnes.org/download.php?file=2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip)  
+* [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Use this for the **Watterott** MI0283QT-9A display. ili9341fb is broken in the above images. See [issue](https://github.com/notro/fbtft/issues/5)
 
 Step-by-step using FBTFT
