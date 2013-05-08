@@ -37,3 +37,5 @@ Add configuration options. [global] at the top and shares at the bottom of the f
 ## Apply
 
     service samba restart
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Setup_Samba)
