@@ -31,3 +31,5 @@ Make file _/etc/rsyslog.d/kern_pi.conf_ with contents:
 This will show kernel error messages and worse when user _pi_ is logged in.
 
     service rsyslog restart
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Development)
