@@ -63,3 +63,5 @@ When the value is set through sysfs, _fbtft_deferred_io_ has to run for the chan
 ```text
 echo "0" > /dev/fb1
 ```
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Debug)
