@@ -92,3 +92,5 @@ When loading a driver, it's ''init()'' function is called and the device(s) it s
 If the device it supports is registered in the kernel, the drivers ''probe()'' function is called with the device as an argument.<br />
 So, loading a driver when the device is not present, will just sit there. It is loaded, but it won't do anything before the supported device is present.<br />
 A driver can support more than one device.
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Module_spidevices)
