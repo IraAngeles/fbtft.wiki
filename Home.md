@@ -16,7 +16,7 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 
 Downloads
 ---------
-Raspberry Pi images with FBTFT support
+Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 * [2013-02-09-wheezy-raspbian-2013-05-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * Added Module.symvers to image - FBTFT driver [development](https://github.com/notro/fbtft/wiki/Development) is made easy.
