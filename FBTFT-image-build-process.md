@@ -37,7 +37,7 @@ This is a simple solution with the caveat that ''make install'' will actually do
 
 Create directory
 ```text
-mkdir -p /etc/kernel/postinst.d/
+sudo mkdir -p /etc/kernel/postinst.d/
 ```
 
 Create file ```/etc/kernel/postinst.d/kernel_img```
@@ -64,7 +64,7 @@ sudo chmod +x /etc/kernel/postinst.d/kernel_img
 #### Enable SPI
 SPI is disabled on this distro. Comment out blacklisting.
 
-/etc/modprobe.d/raspi-blacklist.conf
+Edit file ```/etc/modprobe.d/raspi-blacklist.conf```
 ```text
 #blacklist spi-bcm2708
 ```
