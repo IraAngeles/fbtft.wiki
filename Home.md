@@ -17,6 +17,11 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi images with FBTFT support
+* [2013-02-09-wheezy-raspbian-2013-05-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+  Changes
+  * Added Module.symvers to image - FBTFT driver [development](https://github.com/notro/fbtft/wiki/Development) is made easy.
+  * adafruit22fb - added rotation support and bgr module argument
+  * flexfb - fix rotation code, fix width/height check, add rotation parameter description
 * [2013-02-09-wheezy-raspbian-2013-04-25-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * Kernel config: added all console fonts
