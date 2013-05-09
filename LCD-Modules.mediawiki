@@ -362,12 +362,12 @@ To make it permanent, create a file /etc/modprobe.d/itdb28fb.conf with contents<
 |RS
 |dc
 |GPIO1
-|
+|GPIO3 if model B rev 2
 |-
 |WR
 |wr
 |GPIO0
-|
+|GPIO2 if model B rev 2
 |-
 |RD
 |
@@ -417,7 +417,7 @@ To make it permanent, create a file /etc/modprobe.d/itdb28fb.conf with contents<
 |CS
 |cs
 |GPIO21
-|
+|GPIO27 if model B rev 2
 |-
 |RST
 |reset
