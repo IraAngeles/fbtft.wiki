@@ -122,7 +122,7 @@ Product page: http://adafruit.com/products/797
 |
 |}
 
-'''Module parameter: rotate (will be in the next image)'''
+'''Module parameter: rotate'''
 * 0=Normal
 * 1=Rotate clockwise
 * 2=Upside down
