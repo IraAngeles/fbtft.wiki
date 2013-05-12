@@ -36,10 +36,10 @@ _scale_ is used because the movie is larger than most small displays. -3 means k
 
 # Image viewer
 
-    apt-get -y install fim
-    wget http://www.olsug.org/wiki/images/9/95/Tux-small.png
+    apt-get -y install fbi
+    wget http://art110.wikispaces.com/file/view/Mystery-100x100.jpg/30649064/Mystery-100x100.jpg
 
-    FRAMEBUFFER=/dev/fb1 fim Tux-small.png
+    fbi -d /dev/fb1 -T 1 -noverbose -a Mystery-100x100.jpg
 
 # Console
 Use display as the primary console.  
