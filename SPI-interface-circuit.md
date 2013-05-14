@@ -73,7 +73,7 @@ There is 5 inverters left in the 74HC04 Hex Inverter IC. These can be used to dr
 
 ITDB02-2.8
 ----------
-The circuit is tested with this display.  
+The circuit is tested with this display. I get ~17fps at 32MHz (parallel ~25 fps).  
 I haven't updated the itdb28fb driver to support SPI yet, so I use flexfb for now
 ```text
 modprobe fbtft_device name=flexfb gpios=reset:25,dc:24,led:18
