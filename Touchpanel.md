@@ -8,7 +8,7 @@ Remember to add a link to the information source.
 This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controller (supported by ads7846.c).
 
 Using the [SPI interface circuit](https://github.com/notro/fbtft/wiki/SPI-interface-circuit), I have been able to hook it up.  
-This is how I have done initial testing:
+This is how I have done initial testing, trying all _rotate_ values:
 ```text
 modprobe fbtft_device name=flexfb gpios=reset:25,dc:24,led:18
 
