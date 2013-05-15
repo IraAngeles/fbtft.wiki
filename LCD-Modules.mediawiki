@@ -329,6 +329,10 @@ Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITD
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf<br />
 ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.pdf
 
+Work in progress
+* [https://github.com/notro/fbtft/wiki/SPI-interface-circuit SPI interface circuit]
+* [https://github.com/notro/fbtft/wiki/Touchpanel Touchpanel]
+
 '''Module parameter: rotate'''
 * 0=Normal
 * 1=Rotate clockwise
@@ -337,10 +341,6 @@ ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.
 
 Usage:
 <code>modprobe itdb28fb rotate=3</code><br />
-
-To make it permanent, create a file /etc/modprobe.d/itdb28fb.conf with contents<br />
-<code>options itdb28fb rotate=3</code>
-
 
 '''Wiring'''
 {|
