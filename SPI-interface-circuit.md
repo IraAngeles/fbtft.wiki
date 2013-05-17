@@ -48,14 +48,83 @@ The circuit is based on SpriteMods [circuit](http://spritesmods.com/?art=spitft&
 
 ```
 
-#### Timing
-The circuit seem to work fine at 32MHz on a breadboard.
+### Timing analysis
+This is an analysis of the circuits timing constraints.
 
-I need to look into these timing constraints
-* the time from the shift register data is stable to the time WR goes HIGH has to be long enough.
-* clock signal delay through the 4040. It has to pull STR LOW before the clock rises again.
+Constraints is examined for a SPI speed of 32 MHz.
 
-#### Backlight
+See [appendix](#appendix) for details about the 3.3 V values.
+
+
+#### Clock (SPI)
+These are connected to the SPI clock:
+```text
+IC          Symbol         Parameter                        Conditions                 Min  Typ  Max  Unit
+-----------------------------------------------------------------------------------------------------------
+RPi                         SPI speed                        VCC = 3.3 V                     32        MHz
+74HC4040     fmax           maximum operating frequency      VCC = 3.3 V                20   55   -    MHz
+74HC4094     fmax           maximum frequency                VCC = 3.3 V                20   58   -    MHz
+```
+32 MHz falls within the typical values, but fails the minimum values.
+
+#### STR (74HC4094)
+The 74HC4094 clocks in data on the rising edge of the clock.  
+The 74HC4040 counts on the falling edge of the clock.
+
+On the 4th clock cycle: SCLK goes LOW -> 74HC4040 Q2 goes HIGH -> 74HC4094 STR goes HIGH -> shift register data goes to the outputs.  
+On the 8th clock cycle: SCLK goes LOW -> 74HC4040 Q2 goes LOW -> 74HC4094 STR goes LOW -> outputs are locked (latched).  
+If STR is HIGH, QPn changes when CP goes HIGH.
+```text
+IC          Symbol         Parameter                        Conditions                 Min  Typ  Max  Unit
+----------------------------------------------------------------------------------------------------------
+RPi          twl            pulse width LOW                  32 MHz                          16        ns
+74HC4094     tpd            propagation delay CP to QPn      VCC = 3.3 V                -    34   58   ns
+74HC4040     tPHL, tPLH     propagation delay CP to Q0       VCC = 3.3 V                -    25   45   ns
+```
+**Constraint**  
+STR must go LOW before new data enters into the shift register: RPi twl + 74HC4094 tpd > 74HC4040 ttPHL  
+Typ: 16 + 34 > 25  
+Worst case: 16 + 34 > 45
+
+
+#### WR (LCD)
+Data is latched in on the rising edge of /WR.
+
+After 4 clock cycles: STR goes HIGH -> 74HC04 nA goes HIGH -> 74HC04 nY goes LOW -> /WR goes LOW  
+After 8 clock cycles: STR goes LOW -> 74HC04 nA goes LOW -> 74HC04 nY goes HIGH -> /WR goes HIGH -> data latches in
+```text
+SSD1289
+-------
+Symbol   Parameter                               Min  Typ  Max  Unit
+---------------------------------------------------------------------------------------
+ tcycle   Clock Cycle Time (write cycle)         100   -    -    ns
+ PWL      Pulse Width low (write cycle)           50   -    -    ns
+ PWH      Pulse Width high (write cycle)          50   -    -    ns
+ tDSW     Data Setup Time                          5   -    -    ns
+ tDHW     Data Hold Time                           5   -    -    ns
+
+ILI9325
+-------
+  18.3.1 Display Parallel 18/16/9/8-bit Interface Timing Characteristics (8080-I system)
+Symbol   Parameter                               Min  Typ  Max  Unit
+---------------------------------------------------------------------------------------
+ twc      Write cycle                             66        -    ns
+ twrl     Write Control pulse L duration          15        -    ns
+ twrh     Write Control pulse H duration          15        -    ns
+ tdst     Write data setup time                   10        -    ns
+ tdht     Write data hold time                    10        -    ns
+
+IC          Symbol         Parameter                        Conditions                 Min  Typ  Max  Unit
+----------------------------------------------------------------------------------------------------------
+74HC04       tpd            propagation delay                VCC = 3.3 V                -    13   25   ns
+```
+**Constraints**  
+_Pulse Width Low_ and _Pulse Width High_ is both 4 clock cycles long: 4 x SPI speed > 50 ns => SPI speed < 80 MHz  
+_Data Setup Time_ is the time from the last bit is clocked in and available on the outputs, and to /WR goes HIGH: the 74HC04 inverter propagation delay is enough to satisify this.  
+_Data Hold Time_ is the time from /WR is HIGH to data can change on the bus: this is 4 clock cycles since STR is LOW for so long: 4x32 > 10ns
+
+
+### Backlight
 There is 5 inverters left in the 74HC04 Hex Inverter IC. These can be used to drive a LCD backlight.  
 * Backlight pulled to +3.3V. It can deliver 4x25mA = 100mA
 * Backlight pulled to GND. Remove the first inverter and put it in parallel. It can sink 5x20mA = 100mA
@@ -82,8 +151,63 @@ modprobe flexfb debug=3 rotate=0 width=240 height=320 regwidth=16 setaddrwin=1 i
 
 ```
 
-Test script
+Appendix
 -----------
+### Dynamic charateristics
+The datasheets doesn't mention values with a 3.3V supply voltage.  
+In the [74HC User guide](http://ics.nxp.com/support/documents/logic/pdf/user.guide.hcmos.pdf) theres is a graph: _Fig. 7 Propagation delay as a function of supply voltage; Tamb = 25 °C; CL = 50 pF_  
+From this we can find that:  VCC = 3.3V gives a factor of ~1.5 relative to 4.5V which is 1
+
+Excerpts
+```text
+74HC4040
+--------
+Symbol  Parameter                      Conditions                 Min  Typ  Max  Unit
+ fmax    maximum operating frequency    VCC = 2.0 V; CL= 50 pF      6   27   -    MHz
+                                        VCC = 4.5 V; CL= 50 pF     30   82   -    MHz
+                    Using factor 1.5    VCC = 3.3 V;               20   55   -    MHz
+
+
+
+Symbol        Parameter                      Conditions                 Min  Typ  Max  Unit
+ tPHL, tPLH    propagation delay CP to Q0     VCC = 2.0 V; CL = 50 pF    -    47  150   ns
+                                              VCC = 4.5 V; CL = 50 pF    -    17   30   ns
+                          using factor 1.5    VCC = 3.3 V                -    25   45   ns
+
+               propagation delay Qn to Qn+1   VCC = 2.0 V; CL = 50 pF    -    28  100   ns
+                                              VCC = 4.5 V; CL = 50 pF    -    10   20   ns
+                          using factor 1.5    VCC = 3.3 V                -    15   30   ns
+
+
+
+74HC4094
+--------
+Symbol  Parameter                      Conditions                 Min  Typ  Max  Unit
+ tpd     propagation delay CP to QPn    VCC = 2.0 V                -    63  195   ns
+                                        VCC = 4.5 V                -    23   39   ns
+                   using factor 1.5     VCC = 3.3 V                -    34   58   ns
+
+ fmax    maximum frequency              CP
+                                        VCC = 2.0 V                 6   28   -    MHz
+                                        VCC = 4.5 V                30   87   -    MHz
+                   using factor 1.5     VCC = 3.3 V                20   58   -    MHz
+
+74HC04
+------
+Symbol  Parameter                      Conditions                 Min  Typ  Max  Unit
+ tpd     propagation delay nA to nY     VCC = 2.0 V                -   25    85   ns
+                                        VCC = 4.5 V                -    9    17   ns
+                   using factor 1.5     VCC = 3.3 V                -   13    25   ns
+
+```
+
+**Datasheets**
+* [74HC4040 12-stage binary ripple counter](http://www.nxp.com/documents/data_sheet/74HC_HCT4040.pdf)
+* [74HC4094 8-stage shift-and-store bus register](http://www.nxp.com/documents/data_sheet/74HC_HCT4094.pdf)
+* [74HC04   Hex inverter](http://www.nxp.com/documents/data_sheet/74HC_HCT04.pdf)
+
+
+### Test script
 I used this script to sort out some miswiring. Must be run as root.
 ```python
 import os
