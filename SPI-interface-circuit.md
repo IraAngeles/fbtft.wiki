@@ -53,7 +53,7 @@ This is an analysis of the circuits timing constraints.
 
 Constraints is examined for a SPI speed of 32 MHz.
 
-See [appendix](#appendix) for details about the 3.3 V values.
+See [appendix](SPI-interface-circuit#appendix) for details about the 3.3 V values.
 
 
 #### Clock (SPI)
