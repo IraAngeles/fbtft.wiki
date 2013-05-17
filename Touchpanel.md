@@ -33,6 +33,31 @@ DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 0
 
 ```
 
+ ADS7846 driver calibration
+----------------------------
+Use both finger and stylus when calibrating.
+
+**Pressure**  
+_x_plate_ohms_ controls pressure.  
+Load driver with _x_plate_ohms=400_.  
+Tip: Hook up a LED to IRQ to see when the controller detects something.  
+
+Monitor pressure events
+```text
+evtest /dev/input/eventX | egrep ABS_PRESSURE
+```
+If no event is detected, lower the value by half and reload the driver until a satisfying value is found.
+
+**x_min, x_max, y_min, y_max**  
+Load driver with the _x_plate_ohm_ value, and without x_ and y_ values.
+
+Monitor positioning events
+```text
+evtest /dev/input/eventX | egrep "ABS_X|ABS_Y"
+```
+Press a stylus at the outher edges of the display to record the min/max x and y value.
+
+
 ads7846_test
 ------------
 The latest image contains a modified version of _ads7846_. This version registers it's own device and provides arguments for all config values.  
@@ -41,9 +66,15 @@ To show arguments: ```modinfo -p ads7846_test```
 What I'm unsure about is should I use the inversion patching used by dronus and valdodov. Is there a way around patching it?  
 
 Info about inverting and swapping:
-* [Input Coordinate Transformation](https://wiki.ubuntu.com/X/InputCoordinateTransformation)
+* [xinput](http://linux.die.net/man/1/xinput) can do axis inversion, but it only affects X.
+```text
+apt-get y install xinput
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' x y
+```
+* [evdev](http://lxr.free-electrons.com/source/drivers/input/evdev.c) is a Linux driver
 * [evdev](http://linux.die.net/man/4/evdev) is an Xorg input driver for Linux's generic event devices  
   Evdev Axis Inversion
+* [Input Coordinate Transformation](https://wiki.ubuntu.com/X/InputCoordinateTransformation)
 * [Touch screen relative coordinates](http://stackoverflow.com/questions/3710699/touch-screen-relative-coordinates)  
   Shows by example how to do it
 
