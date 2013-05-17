@@ -66,7 +66,8 @@ Always needed. Provides info about the word: Data or Command.
 
 led
 ---
-Can be hardwired to Vcc
+Optional
+Backlight can be hardwired to Vcc or GND depending on how the LEDs are wired.
 
 #### ILI9341
 ```text
@@ -86,6 +87,8 @@ Parallel bus
 ### cs
 
 Can it be tied LOW?
+
+Short testing on the ILI9325 worked fine with CS tied LOW.
 
 **FBTFT** call chain is:  
 _driver_probe()_ -> _fbtft_register_framebuffer()_:  
