@@ -93,7 +93,7 @@ DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' x y
 Programs relaing only on /dev/input/eventX can't benefit from xinput _Axis Inversion_. They must handle this themselves. PyGame is one of those I guess. This could be a case for axis inversion in the driver.  
 There is resisitence to having pathced versions of drivers. It's maintenance headache. Pushing them upstream is the solution, but not always easy.
 
-Is tslib somethig to consider in these?
+Is tslib somethig to consider here?
 
 ADS784x
 -------
