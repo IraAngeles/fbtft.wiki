@@ -7,7 +7,7 @@ Remember to add a link to the information source.
 ## ITDB02-2.8
 This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controller (supported by ads7846.c).
 
-Using the [SPI interface circuit](https://github.com/notro/fbtft/wiki/SPI-interface-circuit), I have been able to hook it up.  
+Using the [SPI interface circuit](https://github.com/notro/fbtft/wiki/SPI-interface-circuit), I have been able to hook up the Touch controller.  
 This is how I have done initial testing, trying all _rotate_ values:
 ```text
 modprobe fbtft_device name=flexfb gpios=reset:25,dc:24,led:18
@@ -57,6 +57,18 @@ evtest /dev/input/eventX | egrep "ABS_X|ABS_Y"
 ```
 Press a stylus at the outher edges of the display to record the min/max x and y value.
 
+**swap_xy**  
+Swaps the X and Y axis. Used in landscape mode.
+
+### X calibration
+* http://www.freedesktop.org/wiki/Software/xinput_calibrator
+* http://www.thefanclub.co.za/how-to/how-ubuntu-1204-touchscreen-calibration
+* https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
+
+### Other Inversion pathces
+* http://git.openembedded.org/openembedded/plain/recipes/linux/linux-omap-2.6.29/omap3-touchbook/touchscreen-ads7846-rotation-support.patch
+* http://git.openembedded.org/openembedded/plain/recipes/linux/linux-omap-pm-2.6.29/omap3-touchbook/touchscreen-ads7846-rotation-fixed.patch
+
 
 ads7846_test
 ------------
@@ -78,6 +90,10 @@ DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' x y
 * [Touch screen relative coordinates](http://stackoverflow.com/questions/3710699/touch-screen-relative-coordinates)  
   Shows by example how to do it
 
+Programs relaing only on /dev/input/eventX can't benefit from xinput _Axis Inversion_. They must handle this themselves. PyGame is one of those I guess. This could be a case for axis inversion in the driver.  
+There is resisitence to having pathced versions of drivers. It's maintenance headache. Pushing them upstream is the solution, but not always easy.
+
+Is tslib somethig to consider in these?
 
 ADS784x
 -------
@@ -419,6 +435,8 @@ This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controlle
 ## References
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
 * Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
+* [X rotation daemon](https://github.com/pieleric/AutoRotateDisplay/blob/master/auto-rotate-display.py)
+
 
 ## Tools
 * evtest can be used to monitor input events ```apt-get install evtest```
