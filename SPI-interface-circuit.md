@@ -245,31 +245,46 @@ Symbol  Parameter                      Conditions                 Min  Typ  Max 
 
 
 ### Test script
-I used this script to sort out some miswiring. Must be run as root.
+I used this script to sort out some miswiring. Must be run as root.  
+Bug:  
+The script uses the SPI bus lines as GPIOs. The SPI controller driver ```spi-bcm2708``` stops working because of this.  
+A reload of the driver doesn't solve it. A reboot is required.
 ```python
 import os
 import time
 import subprocess
+import array
+import sys
 
-# put a backslash before 007. Markdown messes it up.
-def beep():
-	if subprocess.call(["echo", "-ne", "007"]) != 0:
-		raise OSError
+PROBE_GPIO = 22
+
+SCLK_GPIO = 11
+MOSI_GPIO = 10
+CE0_GPIO = 8
+
 
 def writef(file, val):
 #	print "%s <- %s" % (file, val)
 	with open(file, 'w') as f: f.write(val)
 
+def readf(file):
+#	print "%s <- %s" % (file, val)
+	with open(file, 'r') as f: ret = f.read()
+	return ret
+
 class GPIO:
-	def __init__(self, num):
+	def __init__(self, num, dir='out'):
 		self.num = num
 		self.val = 0
 		writef("/sys/class/gpio/export", "%s" % num)
-		writef("/sys/class/gpio/gpio%s/direction" % num, "out")
+		writef("/sys/class/gpio/gpio%s/direction" % num, dir)
 
 	def close(self):
 		writef("/sys/class/gpio/gpio%s/direction" % self.num, "in")
 		writef("/sys/class/gpio/unexport", "%s" % self.num)
+
+	def get(self):
+		return int(readf("/sys/class/gpio/gpio%s/value" % self.num))
 
 	def set(self, val=1):
 		if val == 0:
@@ -283,7 +298,6 @@ class GPIO:
 		self.set(0)
 
 	def pulse(self):
-		beep()
 		if (self.val):
 			self.set(0)
 			time.sleep(1)
@@ -293,19 +307,28 @@ class GPIO:
 			time.sleep(1)
 			self.set(0)
 
+
 class SPI:
-	def __init__(self, sclk_gpio, mosi_gpio, ce_gpio):
+	def __init__(self, sclk_gpio, mosi_gpio, ce_gpio, probe_gpio):
 		self.sclk = GPIO(sclk_gpio)
 		self.mosi = GPIO(mosi_gpio)
 		self.ce = GPIO(ce_gpio)
+		self.probe = GPIO(probe_gpio, 'in')
 		self.ce.set(1)
 		self.sclk.set(0)
 		self.mosi.set(0)
+
+	def __enter__(self):
+		return self
+
+	def __exit__(self, type, value, trace):
+		self.close()
 
 	def close(self):
 		self.sclk.close()
 		self.mosi.close()
 		self.ce.close()
+		self.probe.close()
 
 	def start(self):
 		self.ce.set(0)
@@ -323,77 +346,209 @@ class SPI:
 		return ret
 
 	def write(self, byte):
+#		print "spi.write %s" % bin(byte).ljust(10, '0')
 		for i in range(8):
-			spi.clock( (byte << i) & 0b10000000 )
+			self.clock( (byte << i) & 0b10000000 )
 
-# echo "11" > /sys/class/gpio/unexport; echo "10" > /sys/class/gpio/unexport; echo "8" > /sys/class/gpio/unexport
+	def write_buf(self, buf):
+#		sys.stdout.write("spi.write_buf: ")
+		for byte in buf:
+#			sys.stdout.write("%s " % bin(byte).split('b')[1].rjust(8, '0'))
+			for i in range(8):
+				self.clock( (byte << i) & 0b10000000 )
+#		print("")
+
+def test_db(spi, bits):
+	found = 0
+	first_bit_set = -1
+	for i in range(bits):
+		val = (1 << i)
+		if bits == 16:
+			# Write Big Endian
+			spi.write_buf( [(val >> 8) & 0xFF, val & 0xFF] )
+		else:
+			spi.write_buf( [val & 0xFF] )
+		if spi.probe.get():
+			if first_bit_set == -1:
+				first_bit_set = i
+#			print "D%i\n" % i
+			found += 1
+	if found == 0:
+		print "No signal found\n"
+	elif found > 1:
+		print "Multiple bits set\n"
+
+	return first_bit_set
+
+def databus_test():
+	global db_width
+
+	print "\nDatabus test"
+	print "------------\n"
+
+	with SPI(SCLK_GPIO, MOSI_GPIO, CE0_GPIO, PROBE_GPIO) as spi:
+		spi.start()
+		for i in range(db_width):
+			raw_input("D%i" % i)
+			bit = test_db(spi, db_width)
+			if bit != i:
+				print "Error: Signal is found on D%i\n" % bit
+
+		spi.end()
+
+def rd_test():
+	print "\nRD test"
+	print "-------\n"
+
+	with SPI(SCLK_GPIO, MOSI_GPIO, CE0_GPIO, PROBE_GPIO) as spi:
+		raw_input("RD")
+		if not spi.probe.get():
+			print("Error: RD should be 1\n")
+
+def clock_pulse_test_wr(spi, wanted_value, start, pulses):
+	for i in range(start, start+pulses):
+		spi.clock(0)
+		if not (spi.probe.get() == wanted_value):
+			print("Error: WR should be %i after clockpulse %i\n" % (wanted_value, i))
+
+def wr_test():
+	global db_width
+
+	print "\nWR test"
+	print "-------\n"
+
+	with SPI(SCLK_GPIO, MOSI_GPIO, CE0_GPIO, PROBE_GPIO) as spi:
+		raw_input("WR")
+		if not spi.probe.get():
+			print("Error: WR should be 1\n")
+		spi.start()
+		if db_width == 16:
+			clock_pulse_test_wr(spi, wanted_value=1, start=0, pulses=7)
+			clock_pulse_test_wr(spi, wanted_value=0, start=8, pulses=8)
+			clock_pulse_test_wr(spi, wanted_value=1, start=16, pulses=1)
+		else:
+			clock_pulse_test_wr(spi, wanted_value=1, start=0, pulses=3)
+			clock_pulse_test_wr(spi, wanted_value=0, start=4, pulses=4)
+			clock_pulse_test_wr(spi, wanted_value=1, start=8, pulses=1)
+		spi.end()
+		# Aborted transfer
+		spi.start()
+		for i in range(db_width//2):
+			spi.clock(0)
+		if spi.probe.get():
+			print("Error: WR should be 0 after clockpulse %i\n" % (db_width//2))
+		spi.end()
+		if not spi.probe.get():
+			print("Error: WR should be 1 after aborted transfer\n")
+
+def cs_test():
+	print "\nCS test"
+	print "-------\n"
+
+	with SPI(SCLK_GPIO, MOSI_GPIO, CE0_GPIO, PROBE_GPIO) as spi:
+		raw_input("CS")
+		if not spi.probe.get():
+			print("Error: CS should be HIGH before transfer\n")
+		spi.start()
+		if spi.probe.get():
+			print("Error: CS should be LOW during transfer\n")
+		spi.end()
+
+def signal_test(spi, name, gpio):
+	raw_input(name)
+	gpio.set(0)
+	if spi.probe.get():
+		print("Error: %s can't be set LOW\n" % name)
+	gpio.set(1)
+	if not spi.probe.get():
+		print("Error: %s can't be set HIGH\n" % name)
+
+def spi_test():
+	print "\nSPI test"
+	print "-------\n"
+
+	with SPI(SCLK_GPIO, MOSI_GPIO, CE0_GPIO, PROBE_GPIO) as spi:
+		signal_test(spi, "SCLK", spi.sclk)
+		signal_test(spi, "MOSI", spi.mosi)
+		signal_test(spi, "CE", spi.ce)
 
 
-SCLK = 11
-MOSI = 10
-CE0 = 8
 
-value = 0b11001101
+def menu():
+	print("  0. Run all interface tests")
+	print("  1.   Databus test")
+	print("  2.   WR test")
+	print("  3.   RD test")
+	print("  4.   CS test")
+	print("  5. SPI test")
+	print("  x. Quit")
+	print("")
+	t = raw_input("  Choice [0] ")
 
-count = 0
+	if t== "x":
+		return -1
+	if t== "":
+		return 0
+	else:
+		try:
+			t = int(t)
+		except ValueError:
+			print("%r is not known" % t)
+			return -1
+	return t
 
-# Setup
-value &= 0xFF
-spi = SPI(SCLK, MOSI, CE0)
 
-# Clear contents of shift register
-spi.write(0)
+def main(argv):
+	global db_width
+	value = 0b11001101
+	
+	count = 0
 
-print("\nPress ENTER on each step to proceed\nOnly changing signals is shown")
+	print("\nTests for SPI to LCD interface circuit https://github.com/notro/fbtft/wiki/SPI-interface-circuit\n")
 
-print("\nByte to transfer: %s" % bin(value))
+	print "Probe gpio: %i" % PROBE_GPIO
+	print "Move probe to the specified signal pin and press Enter\n\n"
 
-# Start Transmit
-print("\n  => SCLK = 0, MOSI = 0, CS=1")
-print("\n  => 74HC4040 Q2 = 0\n")
-raw_input("Initiate transfer by lowering CE(CS)")
-spi.start()
-print("\n  => CS=0\n")
+	input = raw_input("Databus width [16] ")
+	if input == "":
+		input = "16"
+	try:
+		db_width = int(input)
+	except ValueError:
+		db_width = 0
 
-raw_input("Set MOSI=1 and take SCLK HIGH")
-bit = (value << count) & 0b10000000
-spi.mosi.set(bit)
-count += 1
-spi.sclk.set(1)
-print("\n  => SCLK=1, MOSI=1\n")
+	if not db_width in [8,16]:
+		print("Error: Only 8 and 16 supported")
+		return
 
-raw_input("Take SCLK LOW")
-spi.sclk.set(0)
-print("\n  => SCLK=0\n")
+	t = menu()
+	if t == -1:
+		quit()
+	if t == 0:
+		databus_test()
+		wr_test()
+		rd_test()
+		cs_test()
+	elif t == 1:
+		databus_test()
+	elif t == 2:
+		wr_test()
+	elif t == 3:
+		rd_test()
+	elif t == 4:
+		cs_test()
+	elif t == 5:
+		spi_test()
+	else:
+		print("No such test")
 
-for i in range(3):
-	bit = (value << count) & 0b10000000
-	if bit: bit = 1
-	count += 1
-	raw_input("Clock out bit: %i" % bit)
-	spi.clock(bit)
+	
 
-print("\n  => 74HC4040 Q2 = 1  =>  74HC4094 STR = 1  =>  Shift register content is available on the outputs")
-print("                      =>  74HC04 1A = 1     =>  WR = 0  =>  Display ready to receive data\n")
-
-for i in range(4):
-	bit = (value << count) & 0b10000000
-	if bit: bit = 1
-	count += 1
-	raw_input("Clock out bit: %i" % bit)
-	spi.clock(bit)
-
-print("\n  => 74HC4040 Q2 = 0  =>  74HC4094 STR = 0  =>  Shift register outputs is frozen (latched)")
-print("                      =>  74HC04 1A = 0     =>  WR = 1  =>  Data latched in\n")
-
-raw_input("Stop transfer by raising CE")
-spi.end()
-print("\n  => CS=1\n")
-
-raw_input("Release GPIOs")
-spi.close()
-
-print("\n  => All pins floating\n")
+if __name__ == '__main__':
+	try:
+		main(sys.argv[1:])
+	except KeyboardInterrupt:
+		print("")
 
 ```
 
