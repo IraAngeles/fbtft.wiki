@@ -158,7 +158,7 @@ struct fbtft_display hellofb_display = {
 	.height = HEIGHT,
 };
 
-static int __devinit hellofb_probe(struct spi_device *spi)
+static int hellofb_probe(struct spi_device *spi)
 {
 	struct fb_info *info;
 	struct fbtft_par *par;
@@ -187,7 +187,7 @@ out_release:
 	return ret;
 }
 
-static int __devexit hellofb_remove(struct spi_device *spi)
+static int hellofb_remove(struct spi_device *spi)
 {
 	struct fb_info *info = spi_get_drvdata(spi);
 
@@ -207,7 +207,7 @@ static struct spi_driver hellofb_driver = {
 		.owner  = THIS_MODULE,
 	},
 	.probe  = hellofb_probe,
-	.remove = __devexit_p(hellofb_remove),
+	.remove = hellofb_remove,
 };
 
 static int __init hellofb_init(void)
