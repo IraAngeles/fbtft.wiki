@@ -17,6 +17,10 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
+* Upcoming image  
+  Changes
+  * sainsmart32fb - _will be added soon_
+  * flexfb - added ssd1289 support (see [flexfb](flexfb#sainsmart-32-ssd1289))
 * [2013-02-09-wheezy-raspbian-2013-05-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * Added Module.symvers to image - FBTFT driver [development](https://github.com/notro/fbtft/wiki/Development) is made easy.
