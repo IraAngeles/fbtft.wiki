@@ -42,7 +42,7 @@ Register 0x36 controls rotation and rgb/bgr.
 
 Sainsmart 3.2" (SSD1289)
 ------------------------
-flexfb support will be added in upcoming image.  
+Support for ssd1289 will be added in the upcoming image.  
 Use [SPI interface circuit](SPI-interface-circuit)
 ```text
 modprobe fbtft_device name=flexfb speed=16000000 gpios=reset:25,dc:24
