@@ -35,11 +35,6 @@ sudo apt-get -y install git libncurses5-dev zip kpartx
 
 This is a simple solution with the caveat that ''make install'' will actually do ''zinstall''
 
-Create directory
-```text
-sudo mkdir -p /etc/kernel/postinst.d/
-```
-
 Create file ```/etc/kernel/postinst.d/kernel_img```
 ```text
 #!/bin/sh
