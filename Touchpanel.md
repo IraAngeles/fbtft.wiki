@@ -33,6 +33,35 @@ DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 0
 
 ```
 
+## Sainsmart 3.2
+These x/y min/max values isn't working very well on my display. The x values changes a lot from top to bottom, as the stylus is moved up and down. The y values behaves more reasonable.  
+Edit this if you find good values or other info.
+```text
+modprobe fbtft_device name=sainsmart32spifb
+
+
+modprobe sainsmart32fb
+modprobe ads7846_test debug=2 cs=1 speed=2000000 model=7846 x_min=300 x_max=3800 y_min=700 y_max=3400 x_plate_ohms=60 pressure_max=255 gpio_pendown=23 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 0 1
+
+modprobe sainsmart32fb rotate=1
+modprobe ads7846_test debug=2 cs=1 speed=2000000 model=7846 swap_xy=1 x_min=300 x_max=3800 y_min=700 y_max=3400 x_plate_ohms=60 pressure_max=255 gpio_pendown=23 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 1
+
+modprobe sainsmart32fb rotate=2
+modprobe ads7846_test debug=2 cs=1 speed=2000000 model=7846 x_min=300 x_max=3800 y_min=700 y_max=3400 x_plate_ohms=60 pressure_max=255 gpio_pendown=23 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 0
+
+modprobe sainsmart32fb rotate=3
+modprobe ads7846_test debug=2 cs=1 speed=2000000 model=7846 swap_xy=1 x_min=300 x_max=3800 y_min=700 y_max=3400 x_plate_ohms=60 pressure_max=255 gpio_pendown=23 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+
+```
+
+
  ADS7846 driver calibration
 ----------------------------
 Use both finger and stylus when calibrating.
@@ -53,7 +82,8 @@ Load driver with the _x_plate_ohm_ value, and without x_ and y_ values.
 
 Monitor positioning events
 ```text
-evtest /dev/input/eventX | egrep "ABS_X|ABS_Y"
+evtest /dev/input/eventX | grep ABS_X
+evtest /dev/input/eventX | grep ABS_Y
 ```
 Press a stylus at the outher edges of the display to record the min/max x and y value.
 
