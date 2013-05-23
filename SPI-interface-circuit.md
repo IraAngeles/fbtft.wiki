@@ -165,6 +165,8 @@ There is 5 inverters left in the 74HC04 Hex Inverter IC. These can be used to dr
                    +--|>o--+
 
 ```
+I tried this on the ITDB02-2.8 display, and it seemed to work fine (I really didn't try to connect it directly to +3.3V).  
+But on the Sainsmart 3.2 display, this circuit gave a rather dim backlight, compared to +3.3V wired. The backlight draws 46mA, so I don't know why it's so dim.
 
 ITDB02-2.8
 ----------
