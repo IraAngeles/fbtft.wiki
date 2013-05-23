@@ -19,10 +19,10 @@ Downloads
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 * Upcoming image  
   Changes
-  * sainsmart32fb - _will be added soon_
+  * sainsmart32fb - added support for Sainsmart 3.2
   * flexfb - added ssd1289 support (see [flexfb](flexfb#sainsmart-32-ssd1289))
   * itdb28fb - itdb28fb add SPI support
-  * fbtft_device - itdb28fb add SPI support
+  * fbtft_device - itdb28fb add SPI support, added support for Sainsmart 3.2
   * fbtft - unregister_backlight on failure
 * [2013-02-09-wheezy-raspbian-2013-05-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
