@@ -87,6 +87,37 @@ ln fbtft/fbtft.h ../../include/linux/fbtft.h
 ```
 
 
+SPI speed
+---------
+The SPI controller driver ```spi-bcm2708``` puts a restriction on the available speed choices ([more](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=44&t=43442)).
+
+Edit ```~/linux/drivers/spi/spi-bcm2708.c```
+* Enable debug output
+* Remove _roundup_pow_of_two()_
+
+```diff
+diff --git a/drivers/spi/spi-bcm2708.c b/drivers/spi/spi-bcm2708.c
+index 1744c1e..5a81b15 100644
+--- a/drivers/spi/spi-bcm2708.c
++++ b/drivers/spi/spi-bcm2708.c
+@@ -1,3 +1,4 @@
++#define DEBUG
+ /*
+  * Driver for Broadcom BCM2708 SPI Controllers
+  *
+@@ -235,9 +236,6 @@ static int bcm2708_setup_state(struct spi_master *master,
+        } else if (hz) {
+                cdiv = DIV_ROUND_UP(bus_hz, hz);
+
+-               /* CDIV must be a power of 2, so round up */
+-               cdiv = roundup_pow_of_two(cdiv);
+-
+                if (cdiv > 65536) {
+                        dev_dbg(dev,
+                                "setup: %d Hz too slow, cdiv %u; min %ld Hz\n",
+```
+
+
 Configuration
 -------------
 
