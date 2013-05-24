@@ -1,1 +1,227 @@
-**use markdown**
+Module                 | Device            | Driver        | SPI    | Controller   | Note
+-----------------------|-------------------|---------------|--------|--------------|------------
+Generic driver         | flexfb            | flexfb        | 8-bit  | multiple     | More [info](flexfb).
+Generic driver         | flexpfb           | flexfb        | -      | multiple     | Parallel bus
+Adafruit 1.8           | adafruit18fb      | adafruit18fb  | 8-bit  | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  |
+Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb  | 8-bit  | ST7735R      | 
+Adafruit 2.2           | adafruit22fb      | adafruit22fb  |9/8-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  | Can emulate 9-bit using 8-bit if [needed](rPi:-9-bit-SPI-support).
+Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb | 8-bit  | ST7735R      | No backlight control, always on
+Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb | 8-bit  | [SSD1289](SSD1289)  | Use [interface circuit](SPI-interface-circuit)
+Nokia 5110/3310        | nokia3310fb       | nokia3310fb   | 8-bit  | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Display is 48x84.
+Watterott MI0283QT-2   | r61505ufb         | r61505ufb     | 8-bit  | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  | Not tested
+Watterott MI0283QT-9A  | ili9341fb         | ili9341fb     |9/8-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  | **Broken: See [issue](https://github.com/notro/fbtft/issues/5).**
+ITDB02-2.8             | itdb28fb          | itdb28fb      | -      | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  | 8 bit parallel databus
+ITDB02-2.8             | itdb28spifb       | itdb28fb      | 8-bit  | ILI9325      | Use [interface circuit](SPI-interface-circuit)
+
+Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
+
+
+Adafruit 1.8"
+-------------
+Product page: http://www.adafruit.com/products/358
+
+This display has a level shifter that limits the speed. The default in ''fbtft_device'' is 4Mhz as reported by [Kamal](http://www.whence.com/rpi/). But this [article](http://fabienroyer.wordpress.com/2011/05/29/driving-an-adafruit-st7735-tft-display-with-a-netduino/) indicates that 8MHz should be possible (modprobe fbtft_device name=adafruit18fb speed=8000000). I don't have this display myself, so I can't test it.
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+LITE    | led              | GPIO23       | Backlight 
+MISO    |                  |              | Used by SD-card
+SCK     |                  | SCLK         |
+MOSI    |                  | MOSI         |
+TFT_CS  |                  | CE0          | TFT Chip Select
+CARD_CS |                  |              | microSD Chip Select
+D/C     | dc               | GPIO24       |
+RESET   | reset            | GPIO25       |
+VCC     |                  | 3.3V         |
+GND     |                  | GND          |
+
+
+Adafruit 2.2"
+-------------
+Product page: http://adafruit.com/products/797
+
+**Driver argument: rotate**
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+```modprobe adafruit22fb rotate=3```
+
+**Driver argument: bgr**
+* Swap RED and BLUE color.
+
+Usage:
+```modprobe adafruit22fb bgr```
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+BL      | led              | GPIO23       |
+MISO    |                  |              | Used by SD-card
+SCK     |                  | SCLK         |
+MOSI    |                  | MOSI         |
+CS      |                  | CE0          | Chip Select
+SDCS    |                  |              | SC-card Chip Select
+RST     | reset            | GPIO25       |
+VIN     |                  | 3.3V         |
+GND     |                  | GND          |
+
+
+Sainsmart 1.8"
+--------------
+Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
+
+**Driver argument: rotate**
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+```modprobe sainsmart18fb rotate=3```
+
+**Driver argument: bgr**
+* Swap RED and BLUE color.
+
+Usage:
+```modprobe sainsmart18fb bgr```
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+GND     |                  | GND          |
+VCC     |                  | 3.3V         |
+SCL     |                  | SCLK         |
+SDA     |                  | MOSI         |
+RS/DC   | dc               | GPIO24       | Command/data
+RES     | reset            | GPIO25       |
+CS      |                  | CE0          | Chip Select
+
+
+Sainsmart 3.2"
+--------------
+Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
+
+Use [SPI interface circuit](SPI-interface-circuit)
+
+[Touchpanel](Touchpanel)
+
+**Driver argument: rotate**
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+```modprobe sainsmart32fb rotate=3```
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+GND     |                  | GND          |
+VCC     |                  | 3.3V         |
+RS      | dc               | GPIO24       | Command/data
+RESET   | reset            | GPIO25       |
+LED-A   | led              | 3.3V         | Backlight draws ~50mA
+D_CLK   |                  | SCLK         | Touch controller
+D_CS    |                  | CE1          |
+D_DIN   |                  | MOSI         |
+D_OUT   |                  | MISO         |
+D_Penirq|                  | GPIOxx       |
+
+
+Nokia 5110/3310
+---------------
+Product page: http://adafruit.com/products/338
+
+I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''fim''. Probably because it is 1 bit per pixel.
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+GND     |                  | GND          |
+VCC     |                  | 3.3V         |
+CLK     |                  | SCLK         |
+DIN     |                  | MOSI         |
+D/C     | dc               | GPIO24       | Command/data
+CS      |                  | CE0          | Chip Select
+RST     | reset            | GPIO25       |
+LED     | led              | GPIO23       |
+
+
+Watterott MI0283QT-2
+--------------------
+Blog post: http://lallafa.de/blog/2013/03/watterott-display-on-raspberry-pi/  
+Datasheet: http://www.watterott.com/media/files_public/hluoxsmptl/MI0283QT-2_Datasheet.pdf
+
+
+Watterott MI0283QT-9A
+---------------------
+Product page: http://www.watterott.com/en/MI0283QT-2-Adapter  
+Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
+
+
+ITDB02-2.8
+----------
+Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html  
+Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf  
+Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf  
+ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.pdf
+
+**Driver argument: rotate**
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+```modprobe itdb28fb rotate=3```
+
+[Touchpanel](Touchpanel)
+
+#### Parallel databus
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+VCC     |                  | 5V           | can use 3.3V if R3 is shorted. See schematic
+GND     |                  | GND          |
+RS      | dc               | GPIO1        | GPIO3 if model B rev 2
+WR      | wr               | GPIO0        | GPIO2 if model B rev 2
+RD      |                  | 3.3V         |
+DB8     | db00             | GPIO9        |
+DB9     | db01             | GPIO11       |
+DB10    | db02             | GPIO18       |
+DB11    | db03             | GPIO23       |
+DB12    | db04             | GPIO24       |
+DB13    | db05             | GPIO25       |
+DB14    | db06             | GPIO8        |
+DB15    | db07             | GPIO7        |
+CS      | cs               | GPIO21       | GPIO27 if model B rev 2
+RST     | reset            | GPIO17       |
+LED     | led              | GPIO4        | Can't drive backlight directly. Use transistor (100mA)
+
+#### SPI
+[SPI interface circuit](SPI-interface-circuit)
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+VCC     |                  | 5V           | can use 3.3V if R3 is shorted. See schematic
+GND     |                  | GND          |
+RS      | dc               | GPIO24       |
+RST     | reset            | GPIO17       |
+LED     | led              | 3.3V         |
+
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
