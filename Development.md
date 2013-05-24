@@ -1,4 +1,5 @@
-This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.
+This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.  
+First check if [flexfb](flexfb) can be used.
 
 Boot with latest FBTFT image.
 
