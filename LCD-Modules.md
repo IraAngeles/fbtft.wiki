@@ -4,7 +4,7 @@ Generic driver         | flexfb            | flexfb        | 8-bit  | multiple  
 Generic driver         | flexpfb           | flexfb        | -      | multiple     | Parallel bus
 Adafruit 1.8           | adafruit18fb      | adafruit18fb  | 8-bit  | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  |
 Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb  | 8-bit  | ST7735R      | 
-Adafruit 2.2           | adafruit22fb      | adafruit22fb  |9/8-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  | Can emulate 9-bit using 8-bit if [needed](rPi:-9-bit-SPI-support).
+Adafruit 2.2           | adafruit22fb      | adafruit22fb  |9/8-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  | Can emulate 9-bit using 8-bit if [needed](https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support).
 Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb | 8-bit  | ST7735R      | No backlight control, always on
 Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb | 8-bit  | [SSD1289](SSD1289)  | Use [interface circuit](SPI-interface-circuit)
 Nokia 5110/3310        | nokia3310fb       | nokia3310fb   | 8-bit  | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Display is 48x84.
