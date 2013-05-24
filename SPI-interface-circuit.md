@@ -1,5 +1,3 @@
-Work in progress...
-
 This is an interface circuit for connecting a parallel interface LCD display with SPI.
 
 The circuit is based on SpriteMods [circuit](http://spritesmods.com/?art=spitft&page=2).
