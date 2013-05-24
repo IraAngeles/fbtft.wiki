@@ -183,8 +183,7 @@ Image
 Set variables
 ```text
 IMAGE=2013-02-09-wheezy-raspbian
-FBTFT=2013-05-07-fbtft
-KVER=3.6.11+
+FBTFT=2013-05-24-fbtft
 ```
 
 Copy $IMAGE.zip to working dir ([Tunnelier](http://www.bitvise.com/tunnelier) is free for Windows)
@@ -212,8 +211,8 @@ sudo mount /dev/mapper/loop0p2 /media/rootfs
 Copy kernel and modules into image
 ```text
 sudo cp /boot/kernel.img /media/bootfs/
-sudo rm -R /media/rootfs/lib/modules/$KVER
-sudo cp -R /lib/modules/3.6.11+ /media/rootfs/lib/modules/
+sudo rm -R /media/rootfs/lib/modules/$(uname -r)
+sudo cp -R /lib/modules/$(uname -r) /media/rootfs/lib/modules/
 ```
 
 Copy files needed for development
