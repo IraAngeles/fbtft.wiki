@@ -17,8 +17,10 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
-* Upcoming image  
+* [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
+  * spi-bcm2708 - remove speed restrictions ([more](FBTFT-image-build-process))
+  * all drivers - remove __dev* markings
   * sainsmart32fb - added support for Sainsmart 3.2
   * flexfb - added ssd1289 support (see [flexfb](flexfb#sainsmart-32-ssd1289))
   * itdb28fb - itdb28fb add SPI support
