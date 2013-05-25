@@ -7,6 +7,7 @@ Update: The connector has the pins closer than usual. I will probably never get 
 If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues)
 
 **Download statistics**  
+
 Image                                             | Downloads
 --------------------------------------------------|----------
 2013-02-09-wheezy-raspbian-2013-05-07-fbtft       | 26
