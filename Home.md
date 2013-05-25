@@ -122,9 +122,9 @@ Using the Adafruit 2.2" display as an example
    Ref: http://elinux.org/RPi_Debian_Auto_Login
 
 * **Console at boot**  
-   Add kernel arguments to file ```/boot/cmdline.txt```
+   Add kernel argument to file ```/boot/cmdline.txt```
    ```text
-   fbcon=map:10 fbcon=font:VGA8x8
+   fbcon=map:10
    ```
    For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
 
