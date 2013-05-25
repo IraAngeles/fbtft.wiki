@@ -1,6 +1,6 @@
 For those who want a boot [console](http://en.wikipedia.org/wiki/Linux_console) on their display, there are two options:
 
-1. Compile the driver into the kernel and provide device info in the platform file
+1. Compile the driver into the kernel and provide device info in the [platform file](https://github.com/notro/fbtft/wiki/Build-kernel-and-fbtft-drivers#configure-devices)
    * displays kernel messages on an early stage in the boot process
    * requires kernel compilation
    * with SPI displays the _BCM2708 SPI controller driver_ must be compiled into the kernel
