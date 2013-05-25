@@ -32,27 +32,6 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   * Added Module.symvers to image - FBTFT driver [development](https://github.com/notro/fbtft/wiki/Development) is made easy.
   * adafruit22fb - added rotation support and bgr module argument
   * flexfb - fix rotation code, fix width/height check, add rotation parameter description
-* [2013-02-09-wheezy-raspbian-2013-04-25-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  Changes
-  * Kernel config: added all console fonts
-  * fbtft_device - **spidevices changed name to fbtft_device**
-  * flexfb - added [flexfb](https://github.com/notro/fbtft/wiki/flexfb): Generic driver
-  * sainsmart18fb - use register setting for BGR, add bgr module argument, added rotation support
-  * ads7846_test - modified test version of ads7846.c
-
-* [2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  Changes
-  * fbtft - backlight did not respond to blanking, add defaults: bpp=16, fps=20, only show dirty_lines warning while debugging,  
-    remove unneeded gpio_free()
-  * all drivers - remove unneeded #include's
-  * adafruit18fb - 'led' is handled by core, use backlight subsystem, use fbtft defaults for bpp and fps
-  * adafruit22fb - use fbtft defaults for bpp and fps
-  * itdb28fb - use backlight subsystem
-  * nokia3310fb - 'led' is handled by core, use write_reg(), use backlight subsystem
-  * sainsmart18fb - use fbtft defaults for bpp and fps
-  * spidevices - add module argument: verbose
-* [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  First image released
 * [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Use this for the **Watterott** MI0283QT-9A display. ili9341fb is broken in the above images. See [issue](https://github.com/notro/fbtft/issues/5)
 
