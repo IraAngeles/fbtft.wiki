@@ -18,6 +18,7 @@ Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 * [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+  To update the firmware: ```sudo apt-get install rpi-update; sudo SKIP_KERNEL=1 rpi-update```  
   Changes
   * spi-bcm2708 - remove speed restrictions ([more](FBTFT-image-build-process))
   * all drivers - remove __dev* markings
