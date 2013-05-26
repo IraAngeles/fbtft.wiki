@@ -1,1 +1,0 @@
-spidevices has changed name. See [https://github.com/notro/fbtft/wiki/fbtft_device fbtft_device]
