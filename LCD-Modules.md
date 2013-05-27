@@ -106,7 +106,7 @@ CS      |                  | CE0          | Chip Select
 
 Sainsmart 3.2"
 --------------
-Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
+Product page: http://www.sainsmart.com/sainsmart-3-2-tft-lcd-display-touch-panel-pcb-adapter-sd-slot-for-arduino-2560.html
 
 Use [SPI interface circuit](SPI-interface-circuit)
 
