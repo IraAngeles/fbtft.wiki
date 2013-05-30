@@ -249,7 +249,9 @@ I used this script to sort out some miswiring. Must be run as root.
 Connect a probe wire to GPIO22. This will be used to test the different signals.  
 Bug:  
 The script uses the SPI bus lines as GPIOs. The SPI controller driver ```spi-bcm2708``` stops working because of this.  
-A reload of the driver doesn't solve it. A reboot is required.
+A reload of the driver didn't solve it for me. A reboot was required.
+
+It is also possible to test with: ```echo -ne "\xff\x00" > /dev/spidev0.0```
 ```python
 import os
 import time
