@@ -63,7 +63,7 @@ FRAMEBUFFER=/dev/fb1 startx
 
 Watterott MI0283QT-9A
 ---------------------
-The LCD speed has to lowered to 16MHz for the display to work together with the touch controller. The same as lallafa [discovered](http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/).
+The LCD speed has to be lowered to 16MHz for the display to work together with the touch controller. The same as lallafa [discovered](http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/).
 ```text
 modprobe ili9341fb
 
