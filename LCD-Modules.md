@@ -208,7 +208,7 @@ DB14    | db06             | GPIO8        |
 DB15    | db07             | GPIO7        |
 CS      | cs               | GPIO21       | GPIO27 if model B rev 2
 RST     | reset            | GPIO17       |
-LED     | led              | GPIO4        | Can't drive backlight directly. Use transistor (100mA)
+LED     | led              | GPIO4        | Can't drive backlight directly. Use transistor (50mA)
 
 #### SPI
 [SPI interface circuit](SPI-interface-circuit)
@@ -220,7 +220,7 @@ Display | Driver gpio name | Raspberry Pi | Remark
 VCC     |                  | 5V           | can use 3.3V if R3 is shorted. See schematic
 GND     |                  | GND          |
 RS      | dc               | GPIO24       |
-RST     | reset            | GPIO17       |
+RST     | reset            | GPIO25       |
 LED     | led              | 3.3V         |
 
 
