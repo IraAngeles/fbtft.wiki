@@ -18,6 +18,11 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
+* Upcoming image  
+  Changes
+  * fbtft - added device support for 'rotate' and 'bgr'
+  * fbtft_device - added rotate and bgr arguments
+  * ili9341fb - added rotation support
 * [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
   Changes
@@ -33,8 +38,6 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   * Added Module.symvers to image - FBTFT driver [development](https://github.com/notro/fbtft/wiki/Development) is made easy.
   * adafruit22fb - added rotation support and bgr module argument
   * flexfb - fix rotation code, fix width/height check, add rotation parameter description
-* [2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  Use this for the **Watterott** MI0283QT-9A display. ili9341fb is broken in the above images. See [issue](https://github.com/notro/fbtft/issues/5)
 
 Step-by-step using FBTFT
 ------------------------
