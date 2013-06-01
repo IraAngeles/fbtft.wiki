@@ -61,6 +61,32 @@ FRAMEBUFFER=/dev/fb1 startx
 
 ```
 
+Watterott MI0283QT-9A
+---------------------
+The LCD speed has to lowered to 16MHz for the display to work together with the touch controller. The same as lallafa [discovered](http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/).
+```text
+modprobe ili9341fb
+
+modprobe fbtft_device name=ili9341fb gpios=reset:25,led:18 rotate=0 speed=16000000
+modprobe ads7846_test cs=1 speed=2000000 model=7846 pressure_max=255 x_min=250 x_max=3780 y_min=160 y_max=3930 x_plate_ohms=60 gpio_pendown=17 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+
+modprobe fbtft_device name=ili9341fb gpios=reset:25,led:18 rotate=1 speed=16000000
+modprobe ads7846_test cs=1 speed=2000000 model=7846 swap_xy=1 pressure_max=255 x_min=250 x_max=3780 y_min=160 y_max=3930 x_plate_ohms=60 gpio_pendown=17 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 0 1
+
+modprobe fbtft_device name=ili9341fb gpios=reset:25,led:18 rotate=2 speed=16000000
+modprobe ads7846_test cs=1 speed=2000000 model=7846 pressure_max=255 x_min=250 x_max=3780 y_min=160 y_max=3930 x_plate_ohms=60 gpio_pendown=17 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 1
+
+modprobe fbtft_device name=ili9341fb gpios=reset:25,led:18 rotate=3 speed=16000000
+modprobe ads7846_test cs=1 speed=2000000 model=7846 swap_xy=1 pressure_max=255 x_min=250 x_max=3780 y_min=160 y_max=3930 x_plate_ohms=60 gpio_pendown=17 keep_vref_on=1
+FRAMEBUFFER=/dev/fb1 startx
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 0
+```
+
 
  ADS7846 driver calibration
 ----------------------------
