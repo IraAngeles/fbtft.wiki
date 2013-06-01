@@ -8,8 +8,8 @@ Adafruit 2.2           | adafruit22fb      | adafruit22fb  |9/8-bit | [HX8340bn]
 Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb | 8-bit  | ST7735R      | No backlight control, always on
 Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb | 8-bit  | [SSD1289](SSD1289)  | Use [interface circuit](SPI-interface-circuit)
 Nokia 5110/3310        | nokia3310fb       | nokia3310fb   | 8-bit  | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Display is 48x84.
-Watterott MI0283QT-2   | r61505ufb         | r61505ufb     | 8-bit  | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  | Not tested
-Watterott MI0283QT-9A  | ili9341fb         | ili9341fb     |9/8-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  | **Broken: See [issue](https://github.com/notro/fbtft/issues/5).**
+Watterott MI0283QT-2   | r61505ufb         | r61505ufb     | 8-bit  | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
+Watterott MI0283QT-9A  | ili9341fb         | ili9341fb     |9/8-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  |
 ITDB02-2.8             | itdb28fb          | itdb28fb      | -      | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  | 8 bit parallel databus
 ITDB02-2.8             | itdb28spifb       | itdb28fb      | 8-bit  | ILI9325      | Use [interface circuit](SPI-interface-circuit)
 
@@ -168,6 +168,20 @@ Watterott MI0283QT-9A
 Product page: http://www.watterott.com/en/MI0283QT-2-Adapter  
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
 
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+VCC     |                  | 5V           |
+GND     |                  | GND          |
+SCL     |                  | SCLK         |
+SDI     |                  | MOSI         |
+SDO     |                  | MISO         |
+LCD_CS  |                  | CE0          | LCD controller Chip Select
+RST     | reset            | GPIO23       |
+LED     | led              | GPIO24       | Backlight
+ADS_CS  |                  | CE1          | Touch controller Chip Select
+ADS_IRQ |                  | GPIOn        | Touch controller IRQ
 
 ITDB02-2.8
 ----------
