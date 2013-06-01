@@ -168,6 +168,10 @@ Watterott MI0283QT-9A
 Product page: http://www.watterott.com/en/MI0283QT-2-Adapter  
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
 
+Frames per second: 32MHz ~12fps, 16MHz ~7fps
+
+[Touchpanel](Touchpanel)
+
 **Wiring**
 
 Display | Driver gpio name | Raspberry Pi | Remark
