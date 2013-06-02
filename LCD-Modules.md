@@ -165,6 +165,8 @@ Datasheet: http://www.watterott.com/media/files_public/hluoxsmptl/MI0283QT-2_Dat
 
 Watterott MI0283QT-9A
 ---------------------
+![MI0283QT-9A](http://static2.watterott.com/mi0283qt-2_adapter.JPG)
+
 Product page: http://www.watterott.com/en/MI0283QT-2-Adapter  
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
 
