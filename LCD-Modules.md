@@ -18,6 +18,8 @@ Video: [Raspberry Pi boots on a small display and shows a movie simultaneously o
 
 Adafruit 1.8"
 -------------
+![Adafruit 1.8](http://adafruit.com/images/18tftbob.jpg)
+
 Product page: http://www.adafruit.com/products/358
 
 This display has a level shifter that limits the speed. The default in ''fbtft_device'' is 4Mhz as reported by [Kamal](http://www.whence.com/rpi/). But this [article](http://fabienroyer.wordpress.com/2011/05/29/driving-an-adafruit-st7735-tft-display-with-a-netduino/) indicates that 8MHz should be possible (modprobe fbtft_device name=adafruit18fb speed=8000000). I don't have this display myself, so I can't test it.
@@ -40,6 +42,8 @@ GND     |                  | GND          |
 
 Adafruit 2.2"
 -------------
+![Adafruit 2.2](http://www.adafruit.com/images/ID797.jpg)
+
 Product page: http://adafruit.com/products/797
 
 **Driver argument: rotate**
@@ -74,6 +78,8 @@ GND     |                  | GND          |
 
 Sainsmart 1.8"
 --------------
+![Sainsmart 1.8](http://www.sainsmart.com/media/catalog/product/cache/1/small_image/125x/9df78eab33525d08d6e5fb8d27136e95/0/4/04_8_4.jpg)
+
 Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
 
 **Driver argument: rotate**
@@ -106,6 +112,8 @@ CS      |                  | CE0          | Chip Select
 
 Sainsmart 3.2"
 --------------
+![Sainsmart 3.2](http://www.sainsmart.com/media/catalog/product/cache/1/small_image/125x/9df78eab33525d08d6e5fb8d27136e95/0/1/01_1_14.jpg)
+
 Product page: http://www.sainsmart.com/sainsmart-3-2-tft-lcd-display-touch-panel-pcb-adapter-sd-slot-for-arduino-2560.html
 
 Use [SPI interface circuit](SPI-interface-circuit)
@@ -139,6 +147,8 @@ D_Penirq|                  | GPIOxx       |
 
 Nokia 5110/3310
 ---------------
+![Nokia 3310](http://www.adafruit.com/images/nokia5110.jpg)
+
 Product page: http://adafruit.com/products/338
 
 I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''fim''. Probably because it is 1 bit per pixel.
@@ -191,6 +201,8 @@ ADS_IRQ |                  | GPIOn        | Touch controller IRQ
 
 ITDB02-2.8
 ----------
+![ITDB02-2.8](http://imall.iteadstudio.com/media/catalog/product/cache/1/small_image/170x/9df78eab33525d08d6e5fb8d27136e95/i/m/im120419009_3.jpg)
+
 Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html  
 Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf  
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf  
