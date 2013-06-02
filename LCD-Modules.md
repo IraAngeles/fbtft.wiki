@@ -23,7 +23,7 @@ Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb   | SPI 8-bit  |  60 
 Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb   | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Nokia 5110/3310        | nokia3310fb       | nokia3310fb     | SPI 8-bit  |     |      |
 Watterott MI0283QT-2   | r61505ufb         | r61505ufb       | SPI 8-bit  |     |      |
-Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | 7fps with touch
 ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  25 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  17 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 
