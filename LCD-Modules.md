@@ -1,17 +1,33 @@
-Module                 | Device            | Driver        | SPI    | Controller   | Note
------------------------|-------------------|---------------|--------|--------------|------------
-Generic driver         | flexfb            | flexfb        | 8-bit  | multiple     | More [info](flexfb).
-Generic driver         | flexpfb           | flexfb        | -      | multiple     | Parallel bus
-Adafruit 1.8           | adafruit18fb      | adafruit18fb  | 8-bit  | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  |
-Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb  | 8-bit  | ST7735R      | 
-Adafruit 2.2           | adafruit22fb      | adafruit22fb  |9/8-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  | Can emulate 9-bit using 8-bit if [needed](https://github.com/notro/fbtft/wiki/rPi:-9-bit-SPI-support).
-Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb | 8-bit  | ST7735R      | No backlight control, always on
-Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb | 8-bit  | [SSD1289](SSD1289)  | Use [interface circuit](SPI-interface-circuit)
-Nokia 5110/3310        | nokia3310fb       | nokia3310fb   | 8-bit  | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Display is 48x84.
-Watterott MI0283QT-2   | r61505ufb         | r61505ufb     | 8-bit  | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
-Watterott MI0283QT-9A  | ili9341fb         | ili9341fb     |9/8-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  |
-ITDB02-2.8             | itdb28fb          | itdb28fb      | -      | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  | 8 bit parallel databus
-ITDB02-2.8             | itdb28spifb       | itdb28fb      | 8-bit  | ILI9325      | Use [interface circuit](SPI-interface-circuit)
+Module                 | Size |  Res.   |  Touch  | Interface | Controller   | Note
+-----------------------|------|---------|---------|-----------|--------------|------------
+[Adafruit 1.8](#adafruit-18)           | 1.8" | 128x160 |         | SPI 8-bit | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  |
+Adafruit 2.2           | 2.2" | 220x176 |         | SPI 9-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  |
+Sainsmart 1.8          | 1.8" | 128x160 |         | SPI 8-bit | ST7735R      | No backlight control, always on
+Sainsmart 3.2          | 3.2" | 240x320 | ADS7843 | Par.16-bit| [SSD1289](SSD1289)  |
+Nokia 5110/3310        | 1.5" |  48x84  |         | SPI 8-bit | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Monochrome
+Watterott MI0283QT-2   | 2.8" | 240x320 |    ?    | SPI 8-bit | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
+Watterott MI0283QT-9A  | 2.8" | 240x320 | ADS7846 | SPI 9-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  |
+ITDB02-2.8             | 2.8" | 240x320 | TSC2046 | Par.8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  |
+
+
+#### FBTFT drivers
+
+Module                 | Device            | Driver          | Interface  | FPS | Test*| Note
+-----------------------|-------------------|-----------------|------------|-----|------|------------
+Generic driver         | flexfb            | [flexfb](flexfb)| SPI 8-bit  |     |      |
+Generic driver         | flexpfb           | flexfb          | Parallel   |     |      |
+Adafruit 1.8           | adafruit18fb      | adafruit18fb    | SPI 8-bit  |     |      |
+Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb    | SPI 8-bit  |     |      | 
+Adafruit 2.2           | adafruit22fb      | adafruit22fb    | SPI 9/8-bit|  22 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb   | SPI 8-bit  |  60 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb   | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+Nokia 5110/3310        | nokia3310fb       | nokia3310fb     | SPI 8-bit  |     |      |
+Watterott MI0283QT-2   | r61505ufb         | r61505ufb       | SPI 8-bit  |     |      |
+Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  25 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  17 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+
+*- I have these displays and the drivers are tested on each release.
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
 
