@@ -233,8 +233,6 @@ ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.
 Usage:
 ```modprobe itdb28fb rotate=3```
 
-[Touchpanel](Touchpanel)
-
 #### Parallel databus
 
 **Wiring**
@@ -271,5 +269,17 @@ RS      | dc               | GPIO24       |
 RST     | reset            | GPIO25       |
 LED     | led              | 3.3V         |
 
+#### Touch
+[Touchpanel](Touchpanel)
+
+**Wiring**
+
+Display | Raspberry Pi | Note
+--------|--------------|-----------------------
+T_CLK   | SCLK         |
+T_DIN   | MOSI         |
+T_DOUT  | MISO         |
+T_CS    | CE1          |
+T_IRQ   | GPIOn        | must be matched with _ads7846_ parameter _gpio_pendown_
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
