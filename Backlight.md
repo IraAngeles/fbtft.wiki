@@ -16,7 +16,7 @@ http://www.mjmwired.net/kernel/Documentation/ABI/stable/sysfs-class-backlight
 Note: The old _fbtft_ way of controlling backlight was using fbtftops.blank()
 
 #### Backlight control outside of FBTFT
-It should be possible to use [Wiring Pi](http://wiringpi.com/) for backlight PWM. Not tested.
+[Wiring Pi](http://wiringpi.com/) can be used to dim the backlight.
 ```text
 gpio -g mode 18 pwm 
 gpio -g pwm 18 1023
