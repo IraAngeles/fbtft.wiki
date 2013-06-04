@@ -20,7 +20,7 @@ Downloads
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 * Upcoming image  
   Changes
-  * fbtft - added device support for 'rotate' and 'bgr'
+  * fbtft - added device support for 'rotate' and 'bgr', fixes fbtft_set_addr_win() for values > 255. Thanks cnvogelg.
   * fbtft_device - added rotate and bgr arguments
   * ili9341fb - added rotation support
 * [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
