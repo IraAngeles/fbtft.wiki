@@ -6,6 +6,8 @@ echo "5" > /sys/module/itdb28fb/parameters/debug
 
 Debug output can be turned on for individual functions setting bits. There is 7 shorthand debug levels 1-7.
 
+The debug ouput goes to the kernel log. Can be viewed with ```dmesg```
+
 Here is the macros from _fbtft.h_
 ```text
 /* shorthand debug levels */
