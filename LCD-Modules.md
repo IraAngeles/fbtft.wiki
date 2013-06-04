@@ -27,7 +27,9 @@ Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 
 ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  25 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  17 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 
-*- I have these displays and the drivers are tested on each release.
+*- I have these displays and the drivers are tested on each release.  
+
+FPS is measured using [debug](Debug) output ```modprobe DRIVER debug=$((2**5))```. Run a few seconds of a full screen movie, then ```dmesg```
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
 
