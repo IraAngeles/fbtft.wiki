@@ -78,6 +78,7 @@ modprobe flexfb rotate=1 width=320 height=240 regwidth=16 setaddrwin=1 init=-1,0
 
 Watterott MI0283QT-9
 --------------------
+Emulating [ili9341fb.c](https://github.com/notro/fbtft/blob/master/ili9341fb.c)  
 Blog post: http://lallafa.de/blog/2013/06/watterott-mi0283qt-9-display-with-generic-flexfb-driver/
 ```text
 modprobe fbtft_device name=flexfb gpios=reset:25,led:18
