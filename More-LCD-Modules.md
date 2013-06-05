@@ -5,7 +5,7 @@ sainsmart18fb
 -------------
 
 ### HY-1.8 SPI
-Source: https://github.com/rm-hull/st7735fb
+Product page: http://www.ebay.com/itm/130906317995 ($5.95)
 
 Wiring is not verified.
 
@@ -22,3 +22,5 @@ SCK     |                  | SCLK         |
 CS      |                  | CE0          | Chip Select
 LED+    | led (optional)   | 3.3V         |
 LED-    |                  | GND          |
+
+Ref: https://github.com/rm-hull/st7735fb
