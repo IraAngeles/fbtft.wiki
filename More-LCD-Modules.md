@@ -5,7 +5,8 @@ sainsmart18fb
 -------------
 
 ### HY-1.8 SPI
-Product page: http://www.ebay.com/itm/130906317995 ($5.95)
+Product page: http://www.ebay.com/itm/130906317995 ($5.95)  
+LCD Shield: http://www.raspberrypi.org/phpBB3/viewtopic.php?p=336320#p336320
 
 Wiring is not verified.
 
