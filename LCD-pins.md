@@ -9,6 +9,8 @@ Reset has a one time duty, and that is to reset the display before software init
 **FBTFT** call chain is: _driver_probe()_ -> _fbtft_register_framebuffer()_ -> _driver_init_display()_ -> _fbtftops.reset()_  
 The reset in only done if 'reset' is set.
 
+Hardware reset circuit using capacitor and resistor: http://www.raspberrypi.org/phpBB3/viewtopic.php?p=366602#p366602
+
 So, what does the datasheets say:
 
 #### ILI9325
