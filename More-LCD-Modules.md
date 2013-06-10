@@ -8,9 +8,10 @@ sainsmart18fb
 Product page: http://www.ebay.com/itm/130906317995 ($5.95)  
 LCD Shield: http://www.raspberrypi.org/phpBB3/viewtopic.php?p=336320#p336320
 
-The _bgr_ driver argument has to used.
-
-
+```text
+sudo modprobe fbtft_device name=sainsmart18fb
+sudo modprobe sainsmart18fb bgr
+```
 **Wiring**
 
 Display | Driver gpio name | Raspberry Pi | Remark
