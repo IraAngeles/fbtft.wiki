@@ -1,6 +1,8 @@
 This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.  
 First check if [flexfb](flexfb) can be used.
 
+This guide can also be used to get the latest driver update, if a new image hasn't been released yet. Follow the guide and skip the example driver. If a new driver has been added, it must be added in the kernel config for it to be built (make menuconfig).
+
 Boot with latest FBTFT image.
 
 Expand root file system size.
