@@ -94,20 +94,24 @@ HY28A
 modprobe fbtft_device name=hy28afb gpios=reset:25,led:18 rotate=0
 modprobe hy28afb
 modprobe ads7846_test pressure_max=255 y_min=190 x_min=230 keep_vref_on=1 x_max=3850 cs=1 speed=2000000 y_max=3850 gpio_pendown=17 debug=0 model=7846 x_plate_ohms=60
+FRAMEBUFFER=/dev/fb1 startx
 
 modprobe fbtft_device name=hy28afb gpios=reset:25,led:18 rotate=1
 modprobe hy28afb
 modprobe ads7846_test pressure_max=255 y_min=190 x_min=230 keep_vref_on=1 x_max=3850 cs=1 speed=2000000 swap_xy=1 y_max=3850 gpio_pendown=17 debug=0 model=7846 x_plate_ohms=60
+FRAMEBUFFER=/dev/fb1 startx
 DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 0 1
 
 modprobe fbtft_device name=hy28afb gpios=reset:25,led:18 rotate=2
 modprobe hy28afb
 modprobe ads7846_test pressure_max=255 y_min=190 x_min=230 keep_vref_on=1 x_max=3850 cs=1 speed=2000000 y_max=3850 gpio_pendown=17 debug=0 model=7846 x_plate_ohms=60
+FRAMEBUFFER=/dev/fb1 startx
 DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 1
 
 modprobe fbtft_device name=hy28afb gpios=reset:25,led:18 rotate=3
 modprobe hy28afb
 modprobe ads7846_test pressure_max=255 y_min=190 x_min=230 keep_vref_on=1 x_max=3850 cs=1 speed=2000000 swap_xy=1 y_max=3850 gpio_pendown=17 debug=0 model=7846 x_plate_ohms=60
+FRAMEBUFFER=/dev/fb1 startx
 DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 0
 
 ```
