@@ -117,6 +117,23 @@ DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 1 0
 ```
 
 
+ xinput - make it permanent
+----------------------------
+To make the axis inversion permanent, add it to ```/etc/X11/xinit/xinitrc```
+```text
+#!/bin/sh
+# /etc/X11/xinit/xinitrc
+#
+# global xinitrc file, used by all X sessions started by xinit (startx)
+
+# Touchpanel: Invert Y axis
+DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 0 1
+
+# invoke global X session script
+. /etc/X11/Xsession
+```
+
+
  ADS7846 driver calibration
 ----------------------------
 Use both finger and stylus when calibrating.
