@@ -285,4 +285,46 @@ T_DOUT  | MISO         |
 T_CS    | CE1          |
 T_IRQ   | GPIOn        | must be matched with _ads7846_ parameter _gpio_pendown_
 
+HY28A
+------
+![HY28A](http://www.hotmcu.com/bmz_cache/a/adfc3a1867742b84cc4ae09011bc9478.image.225x168.jpg)
+
+Product page: http://www.hotmcu.com/28-touch-screen-tft-lcd-with-spi-interface-p-42.html  
+Schematic: http://www.haoyuelectronics.com/ebay/NXP%20LPC1768-Mini-DK/HY28A_SCH.pdf
+
+**Device argument: rotate**
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+```modprobe fbtft_device name=hy28afb rotate=3```
+
+**Device argument: bgr**  
+BlueGreenRed instead of RedGreenBlue
+
+Usage:
+```modprobe fbtft_device name=hy28afb bgr```
+
+**Wiring**
+
+Display  | Driver gpio name | Raspberry Pi | Remark
+-------- |------------------|--------------|-----------------------
+3V3_in   |                  | 3.3          |
+GND      |                  | GND          |
+LCDB_SCK |                  | SCLK         |
+LCDB_SDO |                  | MISO         |
+LCDB_SDI |                  | MOSI         |
+LCDB_CS  |                  | CE0          |
+RST      | reset            | GPIO25       |
+TP_SCK   |                  | SCLK         |
+TP_SDO   |                  | MISO         |
+TP_SDI   |                  | MOSI         |
+TP_CS    |                  | CE1          |
+TP_IRQ   |                  | GPIO17       |
+BL_CTRL  | led              | GPIO18       |
+
+[Touchpanel](Touchpanel#hy28a)
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
