@@ -141,11 +141,10 @@ Enable all as modules
 
 ```
 
-ADS7846 test module
+ADS7846 device adder module
 ```text
 Device Drivers  ---> Graphics support  --->
-<M> ADS7846/TSC2046/AD7873 and AD(S)7843 based touchscreens, MODIFIED for testing
-
+<M> Module for adding an ads7846 device
 ```
 
 Framebuffer Console Config
