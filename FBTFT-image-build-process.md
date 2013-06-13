@@ -212,8 +212,8 @@ Image
 
 Set variables
 ```text
-IMAGE=2013-02-09-wheezy-raspbian
-FBTFT=2013-05-24-fbtft
+IMAGE=2013-05-25-wheezy-raspbian
+FBTFT=2013-06-14-fbtft
 ```
 
 Copy $IMAGE.zip to working dir ([Tunnelier](http://www.bitvise.com/tunnelier) is free for Windows)
