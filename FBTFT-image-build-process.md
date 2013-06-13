@@ -1,6 +1,6 @@
 This shows the steps used to make the prebuilt FBTFT images. All done on the Raspberry Pi itself.
 
-Starting with a fresh image.
+Start with a fresh image: [2013-05-25-wheezy-raspbian](http://downloads.raspberrypi.org/images/raspbian/2013-05-25-wheezy-raspbian/2013-05-25-wheezy-raspbian.zip)
 
 
 Preparation
