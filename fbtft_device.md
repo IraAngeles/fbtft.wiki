@@ -76,6 +76,15 @@ Example: spi0.1 @ 16 MHz
 modprobe fbtft_device name=sainsmart18fb cs=1 speed=16000000
 ```
 
+### rotate
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+### bgr
+BlueGreenRed instead of RedGreenBlue
+
 ### gpios
 Most displays needs GPIOs for signaling. To simplify configuration, pins with the same functionality has been given names:
 * reset - Hardware reset
