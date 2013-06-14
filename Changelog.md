@@ -1,3 +1,14 @@
+* [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+  Changes
+  * fbtft - added device support for 'rotate' and 'bgr', fixes fbtft_set_addr_win() for values > 255. Thanks cnvogelg., make it possible to disable tx buffer with txbuflen < -1, experimental 16-bit bus support, moved EXPORT_SYMBOL statements, add Start byte support, add fbtft_read_spi(), added fbtft_write_gpio16_wr_latched()
+  * fbtft_device - added rotate and bgr arguments, add buswidth=16 support
+  * flexfb: don't check 'dc' gpio when using startbyte
+  * ads7846_test: (removed)
+  * ads7846_device: added
+  * sainsmart18fb: add backlight support
+  * sainsmart32fb: use device 'rotate' argument, add 16-bit support
+  * ili9341fb - added rotation support
+  * hy28afb: added
 * [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * spi-bcm2708 - remove speed restrictions ([more](FBTFT-image-build-process))
