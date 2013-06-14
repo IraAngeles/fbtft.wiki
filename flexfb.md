@@ -26,10 +26,12 @@ Width of databus (default: 8)
 Width of controller register (default: 8)
 * **nobacklight**  
 Turn off backlight functionality.
-* **rotate** (broken in the current image)  
+* **rotate**  
 Rotate display (0=normal, 1=clockwise, 2=upside down, 3=counterclockwise)  
-This parameter applies only to _setaddrwin=1_  
-Remember to swap width and height in 1 and 3  
+Applies to some drivers  
+* **bgr**  
+BlueGreenRed instead of RedGreenBlue  
+Applies to some drivers  
 
 Sainsmart 1.8" (ST7735R)
 ------------------------
