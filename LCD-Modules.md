@@ -292,7 +292,8 @@ HY28A
 ![HY28A](http://www.hotmcu.com/bmz_cache/a/adfc3a1867742b84cc4ae09011bc9478.image.225x168.jpg)
 
 Product page: http://www.hotmcu.com/28-touch-screen-tft-lcd-with-spi-interface-p-42.html  
-Schematic: http://www.haoyuelectronics.com/ebay/NXP%20LPC1768-Mini-DK/HY28A_SCH.pdf
+Schematic: http://www.haoyuelectronics.com/ebay/NXP%20LPC1768-Mini-DK/HY28A_SCH.pdf  
+ILI9320 Application Notes: http://www.densitron.com/uploadedFiles/Displays/Support/ILI9320AN_V0.92.pdf  
 
 **Device argument: rotate**
 * 0=Normal
