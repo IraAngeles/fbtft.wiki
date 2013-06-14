@@ -141,14 +141,14 @@ Use [SPI interface circuit](SPI-interface-circuit)
 
 [Touchpanel](Touchpanel)
 
-**Driver argument: rotate**
+**Device argument: rotate**
 * 0=Normal
 * 1=Rotate clockwise
 * 2=Upside down
 * 3=Rotate counterclockwise
 
 Usage:
-```modprobe sainsmart32fb rotate=3```
+```modprobe fbtft_device=sainsmart32fb rotate=3```
 
 **Wiring**
 
@@ -202,6 +202,15 @@ Product page: http://www.watterott.com/en/MI0283QT-2-Adapter
 Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
 
 Frames per second: 32MHz ~12fps, 16MHz ~7fps
+
+**Device argument: rotate**
+* 0=Normal
+* 1=Rotate clockwise
+* 2=Upside down
+* 3=Rotate counterclockwise
+
+Usage:
+```modprobe fbtft_device=ili9341fb rotate=3```
 
 [Touchpanel](Touchpanel)
 
