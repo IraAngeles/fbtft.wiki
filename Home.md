@@ -32,7 +32,7 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   * sainsmart18fb: add backlight support
   * sainsmart32fb: use device 'rotate' argument, add 16-bit support
   * ili9341fb - added rotation support
-  * hy28a: added
+  * hy28afb: added
 * [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
   Changes
