@@ -315,7 +315,7 @@ sudo cp /lib/modules/$(uname -r)/build/drivers/video/fbtft/fbtft_device.ko /lib/
 sudo cp /lib/modules/$(uname -r)/build/drivers/video/fbtft/hellofb.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
 sudo depmod
 
-# update all drivers
+# update all drivers/modules
 sudo cp -v /lib/modules/$(uname -r)/build/drivers/video/fbtft/*.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
 sudo depmod
 ```
