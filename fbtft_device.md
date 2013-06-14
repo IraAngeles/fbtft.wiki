@@ -120,7 +120,7 @@ When FBTFT is compiled on Little Endian, it used a default buffer of 4096 bytes.
 _txbuflen_ has a special value -1 which makes the buffer the same size as video memory.
 
 ### startbyte
-Sets the Start byte used by some SPI displays. Usually 0x70 (01110000) or 0x74 (01110100).
+Sets the Start byte used by some SPI displays. Usually 0x70 (01110000) or 0x74 (01110100).  
 Format: 5 bit magic + 1 bit id + 1 bit RS + 1 bit RW. RS and RW is set by FBTFT.
 
 ### verbose
