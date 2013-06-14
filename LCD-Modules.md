@@ -8,6 +8,7 @@ Module                                                     | Size |  Res.   |  T
 [Watterott MI0283QT-2](LCD-Modules#watterott-mi0283qt-2)   | 2.8" | 240x320 |    ?    | SPI 8-bit | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
 [Watterott MI0283QT-9A](LCD-Modules#watterott-mi0283qt-9a) | 2.8" | 240x320 | ADS7846 | SPI 9-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  |
 [ITDB02-2.8](LCD-Modules#itdb02-28)                        | 2.8" | 240x320 | TSC2046 | Par.8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  |
+[HY28A](LCD-Modules#hy28a)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9320](http://www.techtoys.com.hk/Displays/TY240240320/ILI9320.pdf)          |
 
 [More LCD Modules](More-LCD-Modules)
 
@@ -27,6 +28,7 @@ Watterott MI0283QT-2   | r61505ufb         | r61505ufb       | SPI 8-bit  |     
 Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | 7fps with touch
 ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  25 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  17 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+HY28A                  | hy28afb           | hy28afb         | SPI 8-bit  |  20 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 
 *- I have these displays and the drivers are tested on each release.  
 
