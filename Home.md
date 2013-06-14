@@ -22,6 +22,7 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   * Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
   * 16-bit databus support is not tested (incl. latched). Post you're results in this [thread](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603)  
   * _ads7846_test_ is now _ads7846_device_ (no driver included). It's the same arguments, but _ads7846_ also has to be loaded.  
+  * Documentation can be misleading until I have had the time to update it.  
   **Changes**
   * fbtft - added device support for 'rotate' and 'bgr', fixes fbtft_set_addr_win() for values > 255. Thanks cnvogelg., make it possible to disable tx buffer with txbuflen < -1, experimental 16-bit bus support, moved EXPORT_SYMBOL statements, add Start byte support, add fbtft_read_spi(), added fbtft_write_gpio16_wr_latched()
   * fbtft_device - added rotate and bgr arguments, add buswidth=16 support
