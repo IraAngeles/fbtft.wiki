@@ -2,6 +2,15 @@ People with a github account can edit these pages.
 Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading.  
 Remember to add a link to the information source.
 
+**Update**: _ads7846_test_ is removed. _ads7846_device_ is used instead together with _ads7846_  
+It has the same arguments, except for _debug_ which is now _verbose_.  
+I will update this page later.
+```text
+sudo modprobe ads7846
+sudo modprobe ads7846_device (use the same arguments as in the examples, except for debug=>verbose)
+```
+
+
 ![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
 
 ## ITDB02-2.8
