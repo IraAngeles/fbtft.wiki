@@ -310,6 +310,11 @@ Install
 
 
 ```text
+# install the new driver
+sudo cp /lib/modules/$(uname -r)/build/drivers/video/fbtft/fbtft_device.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
+sudo cp /lib/modules/$(uname -r)/build/drivers/video/fbtft/hellofb.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
+
+# update all drivers
 sudo cp -v /lib/modules/$(uname -r)/build/drivers/video/fbtft/*.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
 sudo depmod
 ```
