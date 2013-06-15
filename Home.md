@@ -18,6 +18,9 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
+* (next image)  
+  Changes
+  * nokia3310fb: added console support
 * [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
   * 16-bit databus support is not tested (incl. latched). Post you're results in this [thread](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603)  
