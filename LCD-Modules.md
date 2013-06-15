@@ -170,9 +170,10 @@ Nokia 5110/3310
 ---------------
 ![Nokia 3310](http://www.adafruit.com/images/nokia5110.jpg)
 
-Product page: http://adafruit.com/products/338
+Product page: http://adafruit.com/products/338  
+Video: http://youtu.be/ldhWLv2DLx0
 
-I haven't been able to get this driver to work with ''mplayer'', ''fbcon'' or ''fim''. Probably because it is 1 bit per pixel.
+The display can be used as a console. With the MINI4x6 font, it displays 21x8 characters (available in the next image)  
 
 **Wiring**
 
