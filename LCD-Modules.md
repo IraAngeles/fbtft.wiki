@@ -173,7 +173,7 @@ Nokia 5110/3310
 Product page: http://adafruit.com/products/338  
 Video: http://youtu.be/ldhWLv2DLx0
 
-The display can be used as a console. With the MINI4x6 font, it displays 21x8 characters (available in the next image)  
+The display can be used as a mini console. With the MINI4x6 font, it displays 21x8 characters. Will be available on the next image.  
 
 **Wiring**
 
