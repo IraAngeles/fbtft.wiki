@@ -13,6 +13,13 @@ sudo modprobe ads7846_device (use the same arguments as in the examples, except 
 
 ![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
 
+ xinput and evtest
+------------------
+inxput and evtest is not installed by default
+```text
+sudo apt-get install xinput evtest
+```
+
 ## ITDB02-2.8
 This panel uses the [TSC2046](http://www.ti.com/lit/gpn/tsc2046) touch controller (supported by ads7846.c).
 
@@ -543,21 +550,10 @@ valdodov
 		y=pdata->y_max+280-y;
 ```
 
-## Watterott MI0283QT-9A
-This panel uses the [ADS7846](http://www.ti.com/lit/gpn/ads7846) touch controller.
-* [MI0283QT9A schematics + layout](https://github.com/watterott/MI0283QT-Adapter/blob/master/pcb/MI0283QT_v12.pdf?raw=true)
-* lallafa has written a [blogpost](http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/) about his experience using dronus' patch.
-* Forum search: [ads784*](http://www.raspberrypi.org/phpBB3/search.php?keywords=ads784*&terms=all&author=&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search)
-* Forum thread by dronus: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=45&t=23302&p=323265
-
-
 ## References
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
 * Toucscreen calibration: https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
 * [X rotation daemon](https://github.com/pieleric/AutoRotateDisplay/blob/master/auto-rotate-display.py)
 
-
-## Tools
-* evtest can be used to monitor input events ```apt-get install evtest```
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Touchpanel)
