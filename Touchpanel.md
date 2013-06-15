@@ -158,6 +158,48 @@ DISPLAY=:0 xinput --set-prop 'ADS7846 Touchscreen' 'Evdev Axis Inversion' 0 1
 ```
 
 
+tslib
+-----
+[Tslib](http://tslib.berlios.de/) is an abstraction layer for touchscreen panel events, as well as a filter stack for the manipulation of those events. It was created by Russell King, of arm.linux.org.uk. Examples of implemented filters include jitter smoothing and the calibration transform.
+
+Tslib is generally used on embedded devices to provide a common user space interface to touchscreen functionality. It is supported by Kdrive (aka TinyX) and OPIE as well as being used on a number of commercial Linux devices including the Nokia 770.
+
+Tslib downloads and source code are now being hosted at [github](http://github.com/kergoth/tslib).
+
+Testing on the Raspberri Py
+
+```text
+sudo apt-get install libts-bin
+
+# Moving/Drawing test
+sudo TSLIB_FBDEVICE=/dev/fb1 TSLIB_TSDEVICE=/dev/input/event3 ts_test
+
+# 5 crosshairs calibration
+sudo TSLIB_FBDEVICE=/dev/fb1 TSLIB_TSDEVICE=/dev/input/event3 ts_calibrate
+xres = 240, yres = 320
+Took 38 samples...
+Top left : X =  993 Y =  783
+Took 29 samples...
+Top right : X = 3135 Y =  799
+Took 36 samples...
+Bot right : X = 3135 Y = 3207
+Took 46 samples...
+Bot left : X = 1024 Y = 3231
+Took 42 samples...
+Center : X = 2091 Y = 2015
+-15.777374 0.065827 -0.000425
+-22.170654 0.000161 0.090601
+Calibration constants: -1033986 4314 -27 -1452976 10 5937 65536
+```
+For some reason it didn't work when I exported the TSLIB_FBDEVICE and TSLIB_TSDEVICE env. variables.
+
+This seem to be coupling between tslib and pygame. Not tested.
+```text
+export SDL_MOUSEDRV=TSLIB
+export SDL_MOUSEDEV=$TSLIB_TSDEVICE
+```
+
+
  ADS7846 driver calibration
 ----------------------------
 Use both finger and stylus when calibrating.
