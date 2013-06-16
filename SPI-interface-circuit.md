@@ -190,6 +190,8 @@ modprobe flexfb debug=3 width=240 height=320 rotate=0 regwidth=16 setaddrwin=2 i
 
 Appendix
 -----------
+* Raspberry Pi [SPI info](http://elinux.org/index.php?title=RPi_SPI)
+
 ### Dynamic charateristics
 The datasheets doesn't mention values with a 3.3V supply voltage.  
 In the [74HC User guide](http://ics.nxp.com/support/documents/logic/pdf/user.guide.hcmos.pdf) theres is a graph: _Fig. 7 Propagation delay as a function of supply voltage; Tamb = 25 °C; CL = 50 pF_  
