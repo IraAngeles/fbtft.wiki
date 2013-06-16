@@ -1,7 +1,7 @@
-This is **Work In Progress**. Only init and exit is currently covered.
+This is **Work In Progress**.
 
 
-This is a complete walkthrough of the inner workings of the **fbtft** module and driver.
+This is (going to be) a complete walkthrough of the inner workings of the **fbtft** module and driver.
 
 [Chapter 1](http://lwn.net/images/pdf/LDD3/ch01.pdf) in _Linux Device Drivers_ ([online](http://lwn.net/Kernel/LDD3/)) is recommended reading if you don't know anything about device drivers.
 
@@ -1154,7 +1154,7 @@ struct fbtft_display easyfb_display = {
 	.height = HEIGHT,
 };
 
-static int __devinit easyfb_probe(struct spi_device *spi)
+static int easyfb_probe(struct spi_device *spi)
 {
 	struct fb_info *info;
 	struct fbtft_par *par;
@@ -1185,7 +1185,7 @@ out_release:
 	return ret;
 }
 
-static int __devexit easyfb_remove(struct spi_device *spi)
+static int easyfb_remove(struct spi_device *spi)
 {
 	struct fb_info *info = spi_get_drvdata(spi);
 
@@ -1205,7 +1205,7 @@ static struct spi_driver easyfb_driver = {
 		.owner  = THIS_MODULE,
 	},
 	.probe  = easyfb_probe,
-	.remove = __devexit_p(easyfb_remove),
+	.remove = easyfb_remove,
 };
 
 static int __init easyfb_init(void)
