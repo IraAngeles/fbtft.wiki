@@ -1,5 +1,6 @@
-
 ```python
+# Source: http://inventwithpython.com/drawing.py
+
 import pygame, sys, os
 from pygame.locals import *
 os.environ["SDL_FBDEV"] = "/dev/fb1"
