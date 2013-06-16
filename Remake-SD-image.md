@@ -1,3 +1,5 @@
+**Note:** Superceded by [FBTFT-image-build-process](FBTFT-image-build-process)
+
 This shows the steps used to make a SD image with FBTFT support. All done on the Raspberry Pi itself.
 
 Make sure we have enough disk space, 2.5 GB is needed:
