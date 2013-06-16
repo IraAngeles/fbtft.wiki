@@ -88,7 +88,7 @@ BlueGreenRed instead of RedGreenBlue
 ### gpios
 Most displays needs GPIOs for signaling. To simplify configuration, pins with the same functionality has been given names:
 * reset - Hardware reset
-* dc - Data/Command (sometimes called RC)
+* dc - Data/Command (sometimes called RS)
 * led - Backlight
 
 GPIO only displays
