@@ -66,4 +66,13 @@ When the value is set through sysfs, _fbtft_deferred_io_ has to run for the chan
 echo -ne "\x00\x00" > /dev/fb1
 ```
 
+### Driver in kernel
+If the driver is compiled into the kernel, the debug argument is set on the kernel command line
+
+Add to ```/boot/cmdline.txt```  
+```text
+itdb28fb.debug=1
+```
+
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Debug)
