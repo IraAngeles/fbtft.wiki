@@ -116,7 +116,7 @@ See [Debug](https://github.com/notro/fbtft/wiki/Debug) for a way to show how lon
 ### txbuflen
 Length of the FBTFT transmit buffer.  
 This buffer is used on Little Endian architectures like on the Raspberry Pi. The 2 bytes in the 16-bit pixel value has to be swapped before transfer.  
-When FBTFT is compiled on Little Endian, it used a default buffer of 4096 bytes. _txbuflen_ can be used to change this.  
+When FBTFT is compiled on Little Endian, it uses a default buffer of 4096 bytes. _txbuflen_ can be used to change this.  
 _txbuflen_ has a special value -1 which makes the buffer the same size as video memory.
 
 ### startbyte
