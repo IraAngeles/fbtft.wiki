@@ -1,4 +1,5 @@
-Most drivers use the _fbtft_ backlight support to control backlight.
+Most drivers use the _fbtft_ backlight support to control backlight.  
+This is enabled if there is a 'led' gpio present.
 
 These drivers will have backlight power control exposed in the sysfs filesystem.
 
