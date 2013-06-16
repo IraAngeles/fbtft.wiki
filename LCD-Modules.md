@@ -32,7 +32,7 @@ HY28A                  | hy28afb           | hy28afb         | SPI 8-bit  |  20 
 
 *- I have these displays and the drivers are tested on each release.  
 
-FPS is measured using [debug](Debug) output ```modprobe DRIVER debug=$((2**5))```. Run a few seconds of a full screen movie, then ```dmesg```
+FPS is measured using [debug](Debug) output ```modprobe DRIVER debug=$((1<<5))```. Run a few seconds of a full screen movie, then ```dmesg```
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
 
