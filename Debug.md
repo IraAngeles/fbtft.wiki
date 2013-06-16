@@ -36,7 +36,7 @@ Here is the macros from _fbtft.h_
 
 /* fbtftops */
 #define DEBUG_BACKLIGHT             (1<<17)
-#define DEBUG_READ                  (1<<18)  /* not in use */
+#define DEBUG_READ                  (1<<18)
 #define DEBUG_WRITE                 (1<<19)
 #define DEBUG_WRITE_VMEM            (1<<20)
 #define DEBUG_WRITE_DATA_COMMAND    (1<<21)
@@ -55,15 +55,15 @@ Here is the macros from _fbtft.h_
 With Bash shell it's easy to set the individual bits:
 ```text
 # DEBUG_LEVEL_1, DEBUG_FB_BLANK, DEBUG_BLANK
-modprobe itdb28fb debug=$((1 | 2**14 | 2**27))
+modprobe itdb28fb debug=$((1 | 1<<14 | 1<<27))
 
 # DEBUG_FB_SETCOLREG
-echo $((2**13)) > /sys/module/itdb28fb/parameters/debug
+echo $((1<<13)) > /sys/module/itdb28fb/parameters/debug
 ```
 
 When the value is set through sysfs, _fbtft_deferred_io_ has to run for the change to take effect in the _fbtft_ module. This happens when video memory is updated. Can be triggered with:
 ```text
-echo "0" > /dev/fb1
+echo -ne "\x00\x00" > /dev/fb1
 ```
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Debug)
