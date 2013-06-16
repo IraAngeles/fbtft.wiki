@@ -68,7 +68,7 @@ Always needed. Provides info about the word: Data or Command.
 
 led
 ---
-Optional
+Optional  
 Backlight can be hardwired to Vcc or GND depending on how the LEDs are wired.
 
 #### ILI9341
