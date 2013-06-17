@@ -62,3 +62,5 @@ Because of 'sticky keys', I'm unable to play with either of my two Logitech keyb
 * http://www.mame.net/
 * [man advmame](http://rpm.pbone.net/index.php3/stat/45/idpl/5885733/numer/1/nazwa/advmame)
 * [man advv](http://rpm.pbone.net/index.php3/stat/45/idpl/11079359/numer/1/nazwa/advv)
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=MAME)
