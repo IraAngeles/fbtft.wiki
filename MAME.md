@@ -28,7 +28,7 @@ device_video_clock 0-100/0-100/0-100
 
 **Set display mode for LCD**
 ```text
-advv
+FRAMEBUFFER=/dev/fb1 advv
 ```
 
 Create new modeline: Press [F5]
