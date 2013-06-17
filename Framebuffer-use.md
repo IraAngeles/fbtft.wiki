@@ -1,6 +1,7 @@
 This page list some ways to use the framebuffer drivers.
 All commands are issued from a SSH session.
-
+* [Multiple Arcade Machine Emulator](MAME)
+* [Pygame](Pygame)
 
 # X server
 Install framebuffer driver
