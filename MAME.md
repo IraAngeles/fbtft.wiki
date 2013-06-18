@@ -53,7 +53,8 @@ ESC   - Exit
 ARROW - Move
 ```
 
-Because of 'sticky keys', I'm unable to play with either of my two Logitech keyboards: http://www.raspberrypi.org/phpBB3/viewtopic.php?t=45851&p=362382
+Because of 'sticky keys', I'm unable to play with either of my two Logitech keyboards: http://www.raspberrypi.org/phpBB3/viewtopic.php?t=45851&p=362382  
+I also tried a Logitech Gamepad, but the same problem exists there.
 
 **Links**  
 * http://marks-space.com/2012/11/23/raspberrypi-tft/comment-page-1/#comment-452
