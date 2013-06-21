@@ -346,7 +346,8 @@ ILSoft OLED
 -----------
 ![OLED](https://s3.amazonaws.com/ksr/assets/000/518/917/b1ac40e557331aaf274c16c64cf5e5db_large.png?1366111779)
 
-Product page: http://www.kickstarter.com/projects/ilsoftltd/colour-oled-breakout-board  
+Kickstarter Page: http://www.kickstarter.com/projects/ilsoftltd/colour-oled-breakout-board  
+Product page: http://electronics.ilsoft.co.uk/ColourOLED.aspx
 
 **Wiring**
 
