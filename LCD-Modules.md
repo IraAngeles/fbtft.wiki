@@ -30,7 +30,7 @@ Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 
 ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  25 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  17 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 HY28A                  | hy28afb           | hy28afb         | SPI 8-bit  |  20 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-ILSoft OLED            | ssd1351fb         | ssd1351fb       | SPI 8-bit  |     |      |
+ILSoft OLED            | ssd1351fb         | ssd1351fb       | SPI 8-bit  |  60 |      |
 
 *- I have these displays and the drivers are tested on each release.  
 
