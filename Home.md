@@ -22,6 +22,7 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   Changes
   * nokia3310fb: added console support
 * [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+  * **Issue:** [Sticky keys](https://github.com/notro/fbtft/issues/21)
   * Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
   * 16-bit databus support is not tested (incl. latched). Post you're results in this [thread](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603)  
   * _ads7846_test_ is now _ads7846_device_ (no driver included). It's the same arguments, but _ads7846_ also has to be loaded.  
