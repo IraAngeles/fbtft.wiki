@@ -28,5 +28,19 @@ LED-    |                  | GND          |
 
 Ref: https://github.com/rm-hull/st7735fb
 
+sainsmart32fb
+-------------
+
+### ITDB02-3.2S
+Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419005.html  
+Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=47460
+
+itdb28fb
+--------
+
+### HY-TFT240
+Forum posts
+* http://www.raspberrypi.org/phpBB3/viewtopic.php?p=366602#p366602
+* http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=46501
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=More_LCD_Modules)
