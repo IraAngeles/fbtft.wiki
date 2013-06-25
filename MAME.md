@@ -45,7 +45,7 @@ wget http://www.mamedev.org/roms/circus/circus.zip
 FRAMEBUFFER=/dev/fb1 advmame circus
 ```
 
-**Some Keys** (more in [man advv](http://rpm.pbone.net/index.php3/stat/45/idpl/11079359/numer/1/nazwa/advv))
+**Some Keys** (more in [man advmame](http://rpm.pbone.net/index.php3/stat/45/idpl/5885733/numer/1/nazwa/advmame))
 ```text
 ESC   - Exit
 5     - Insert coin
