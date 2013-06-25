@@ -355,10 +355,10 @@ Display | Driver gpio name | Raspberry Pi | Remark
 --------|------------------|--------------|-----------------------
 GND     |                  | GND          |
 VCC     |                  | 3.3V         |
-D\C     | dc               | GPIO24       | Command/data
+D\C     | dc               | GPIO25       | Command/data
 SDI     |                  | MOSI         |
 SCK     |                  | SCLK         |
 CS      |                  | CE0          | Chip Select
-RES     | reset            | GPIO25       |
+RES     | reset            | GPIO24       |
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
