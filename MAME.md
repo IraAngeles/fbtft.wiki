@@ -45,7 +45,7 @@ wget http://www.mamedev.org/roms/circus/circus.zip
 FRAMEBUFFER=/dev/fb1 advmame circus
 ```
 
-**Some Keys** (more in [man advmame](http://rpm.pbone.net/index.php3/stat/45/idpl/5885733/numer/1/nazwa/advmame))
+**Some Keys** (more in [man advmame](http://advancemame.sourceforge.net/doc-advmame.html))
 ```text
 ESC   - Exit
 5     - Insert coin
@@ -61,7 +61,7 @@ I also tried a Logitech Gamepad, but the same problem exists there.
 * http://blog.sheasilverman.com/tag/advancemame/
 * http://advancemame.sourceforge.net/index.html
 * http://www.mame.net/
-* [man advmame](http://rpm.pbone.net/index.php3/stat/45/idpl/5885733/numer/1/nazwa/advmame)
-* [man advv](http://rpm.pbone.net/index.php3/stat/45/idpl/11079359/numer/1/nazwa/advv)
+* [man advmame](http://advancemame.sourceforge.net/doc-advmame.html)
+* [man advv](http://advancemame.sourceforge.net/doc-advv.html)
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=MAME)
