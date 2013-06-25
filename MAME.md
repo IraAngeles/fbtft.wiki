@@ -10,12 +10,6 @@ wget http://sheasilverman.com/rpi/raspbian/debs/advancemame-raspberrypi_1-1_armh
 sudo dpkg --force-overwrite -i advancemame-raspberrypi_1-1_armhf.deb
 ```
 
-**Install game**
-```text
-cd ~/.advance/rom
-wget http://www.mamedev.org/roms/circus/circus.zip
-```
-
 **Generate config file**
 ```text
 advmame
@@ -39,6 +33,12 @@ Create new modeline: Press [F5]
 Save: Press [F2]  
 Quit: Press [Esc]  
 
+
+**Install game**
+```text
+cd ~/.advance/rom
+wget http://www.mamedev.org/roms/circus/circus.zip
+```
 
 **Start game**
 ```text
