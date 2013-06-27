@@ -1,0 +1,34 @@
+### 1.8" TFT LCD Shield board
+Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
+
+### ITEAD Raspberry PI LCD Adapter Kit
+Product page: http://imall.iteadstudio.com/im130425001.html  
+Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
+
+It's not possible to use the touch panel as a Linux mouse with this adapter. The Touch IC is not wired to the Raspberry Pi SPI bus.
+
+### PiOLED
+Product page: http://electronics.ilsoft.co.uk/PiShield.aspx
+
+With the next image, the following will be possible:
+
+This shield has a joyswitch, and it can be used as a mouse or as a "keyboard".
+Since the shield doesn't have pullup resistors, we use the internal ones.
+
+**Mouse**
+```text
+sudo modprobe gpio_mouse
+sudo modprobe gpio_mouse_device verbose=1 pullup polarity=1 up=23 down=17 left=18 right=21 bleft=22
+FRAMEBUFFER=/dev/fb1 startx
+```
+
+**Keyboard**, arrow keys and Enter key
+```text
+sudo modprobe gpio_keys
+sudo modprobe gpio_keys_device verbose=1 pullup active_low keys=23:103,17:108,18:105,21:106,22:28
+```
+This keyboard can be used with AdvanceMAME.
+Set in advance.rc
+```text
+device_keyboard raw
+```
