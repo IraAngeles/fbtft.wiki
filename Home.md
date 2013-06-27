@@ -91,11 +91,11 @@ Using the Adafruit 2.2" display as an example
 #### Test
 * **X Windows**
   ```text
-   sudo FRAMEBUFFER=/dev/fb1 startx
+   FRAMEBUFFER=/dev/fb1 startx
   ```
 * **Console**
   ```text
-   sudo con2fbmap 1 1
+   con2fbmap 1 1
   ```
 
 #### Make it permanent
