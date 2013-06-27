@@ -21,6 +21,7 @@ sudo modprobe gpio_mouse
 sudo modprobe gpio_mouse_device verbose=1 pullup polarity=1 up=23 down=17 left=18 right=21 bleft=22
 FRAMEBUFFER=/dev/fb1 startx
 ```
+Ref: https://github.com/notro/fbtft_tools/wiki/gpio_mouse_device
 
 **Keyboard**, arrow keys and Enter key
 ```text
@@ -32,5 +33,6 @@ Set in advance.rc
 ```text
 device_keyboard raw
 ```
+Ref: https://github.com/notro/fbtft_tools/wiki/gpio_keys_device
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
