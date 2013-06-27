@@ -12,7 +12,6 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [Debug](wiki/Debug)
 * [Backlight](wiki/Backlight)
 * [Touchpanel](wiki/Touchpanel)
-* [Where do you want to see FBTFT go next?](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603) (forum post)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
