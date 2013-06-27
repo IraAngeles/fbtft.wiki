@@ -32,3 +32,5 @@ Set in advance.rc
 ```text
 device_keyboard raw
 ```
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
