@@ -37,4 +37,5 @@ device_keyboard raw
 ```
 Ref: [MAME](MAME)
 
+Add to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en) to make it permanent.
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
