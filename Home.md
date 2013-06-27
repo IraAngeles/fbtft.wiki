@@ -3,14 +3,15 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=0vfDifIU7gw
 " target="_blank"><img src="http://www.adafruit.com/images/ID797.jpg" title="Video: Raspberry Pi boots with Adafruit 2.2" LCD display" border="10" /></a>
 
-* [Supported LCD modules](https://github.com/notro/fbtft/wiki/LCD-Modules)
-* [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki/_preview#step-by-step-using-fbtft)
-* [Downloads](https://github.com/notro/fbtft/wiki/_preview#downloads)
-* [Using fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device) (formerly spidevices)
-* [Framebuffer use](https://github.com/notro/fbtft/wiki/Framebuffer-use)
-* [Debug](https://github.com/notro/fbtft/wiki/Debug)
-* [Backlight](https://github.com/notro/fbtft/wiki/Backlight)
-* [Touchpanel](https://github.com/notro/fbtft/wiki/Touchpanel)
+* [Supported LCD modules](LCD-Modules)
+* [LCD Shields](LCD-Shields)
+* [Step-by-step using FBTFT](#step-by-step-using-fbtft)
+* [Downloads](#downloads)
+* [Using fbtft_device](fbtft_device) (formerly spidevices)
+* [Framebuffer use](Framebuffer-use)
+* [Debug](Debug)
+* [Backlight](Backlight)
+* [Touchpanel](Touchpanel)
 * [Where do you want to see FBTFT go next?](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603) (forum post)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
