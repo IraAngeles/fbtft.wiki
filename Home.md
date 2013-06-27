@@ -4,14 +4,14 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 " target="_blank"><img src="http://www.adafruit.com/images/ID797.jpg" title="Video: Raspberry Pi boots with Adafruit 2.2" LCD display" border="10" /></a>
 
 * [Supported LCD modules](wiki/LCD-Modules)
-* [LCD Shields](LCD-Shields)
+* [LCD Shields](wiki/LCD-Shields)
 * [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki#step-by-step-using-fbtft)
 * [Downloads](https://github.com/notro/fbtft/wiki#downloads)
-* [Using fbtft_device](fbtft_device) (formerly spidevices)
-* [Framebuffer use](Framebuffer-use)
-* [Debug](Debug)
-* [Backlight](Backlight)
-* [Touchpanel](Touchpanel)
+* [Using fbtft_device](wiki/fbtft_device) (formerly spidevices)
+* [Framebuffer use](wiki/Framebuffer-use)
+* [Debug](wiki/Debug)
+* [Backlight](wiki/Backlight)
+* [Touchpanel](wiki/Touchpanel)
 * [Where do you want to see FBTFT go next?](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603) (forum post)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
