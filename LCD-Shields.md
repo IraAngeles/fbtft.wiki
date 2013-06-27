@@ -18,7 +18,7 @@ Since the shield doesn't have pullup resistors, we use the internal ones.
 **Mouse**
 ```text
 sudo modprobe gpio_mouse
-sudo modprobe gpio_mouse_device verbose=1 pullup polarity=1 up=23 down=17 left=18 right=21 bleft=22
+sudo modprobe gpio_mouse_device pullup polarity=1 up=23 down=17 left=18 right=21 bleft=22
 FRAMEBUFFER=/dev/fb1 startx
 ```
 Ref: [gpio_mouse_device](https://github.com/notro/fbtft_tools/wiki/gpio_mouse_device)
@@ -26,7 +26,7 @@ Ref: [gpio_mouse_device](https://github.com/notro/fbtft_tools/wiki/gpio_mouse_de
 **Keyboard**, arrow keys and Enter key
 ```text
 sudo modprobe gpio_keys
-sudo modprobe gpio_keys_device verbose=1 pullup active_low keys=23:103,17:108,18:105,21:106,22:28
+sudo modprobe gpio_keys_device pullup active_low keys=23:103,17:108,18:105,21:106,22:28
 ```
 Ref: [gpio_keys_device](https://github.com/notro/fbtft_tools/wiki/gpio_keys_device)
 
