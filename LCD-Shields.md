@@ -21,18 +21,20 @@ sudo modprobe gpio_mouse
 sudo modprobe gpio_mouse_device verbose=1 pullup polarity=1 up=23 down=17 left=18 right=21 bleft=22
 FRAMEBUFFER=/dev/fb1 startx
 ```
-Ref: https://github.com/notro/fbtft_tools/wiki/gpio_mouse_device
+Ref: [gpio_mouse_device](https://github.com/notro/fbtft_tools/wiki/gpio_mouse_device)
 
 **Keyboard**, arrow keys and Enter key
 ```text
 sudo modprobe gpio_keys
 sudo modprobe gpio_keys_device verbose=1 pullup active_low keys=23:103,17:108,18:105,21:106,22:28
 ```
+Ref: [gpio_keys_device](https://github.com/notro/fbtft_tools/wiki/gpio_keys_device)
+
 This keyboard can be used with AdvanceMAME.
 Set in advance.rc
 ```text
 device_keyboard raw
 ```
-Ref: https://github.com/notro/fbtft_tools/wiki/gpio_keys_device
+Ref: [MAME](MAME)
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
