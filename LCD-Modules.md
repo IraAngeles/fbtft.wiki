@@ -354,7 +354,7 @@ Product page: http://electronics.ilsoft.co.uk/ColourOLED.aspx
 Display | Driver gpio name | Raspberry Pi | Remark
 --------|------------------|--------------|-----------------------
 GND     |                  | GND          |
-VCC     |                  | 3.3V         |
+VCC     |                  | 5V           |
 D\C     | dc               | GPIO25       | Command/data
 SDI     |                  | MOSI         |
 SCK     |                  | SCLK         |
