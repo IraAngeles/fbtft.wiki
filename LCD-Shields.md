@@ -1,6 +1,9 @@
 ### 1.8" TFT LCD Shield board
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
 
+### 2.8" TFT + Touch Shield Board
+Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=48956
+
 ### ITEAD Raspberry PI LCD Adapter Kit
 Product page: http://imall.iteadstudio.com/im130425001.html  
 Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
