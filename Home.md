@@ -7,11 +7,12 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [LCD Shields](wiki/LCD-Shields)
 * [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki#step-by-step-using-fbtft)
 * [Downloads](https://github.com/notro/fbtft/wiki#downloads)
-* [Using fbtft_device](wiki/fbtft_device) (formerly spidevices)
+* [Using fbtft_device](wiki/fbtft_device)
 * [Framebuffer use](wiki/Framebuffer-use)
 * [Debug](wiki/Debug)
 * [Backlight](wiki/Backlight)
 * [Touchpanel](wiki/Touchpanel)
+* [Source code](https://github.com/notro/fbtft)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
@@ -20,7 +21,10 @@ Downloads
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 * (next image)  
   Changes
+  * fbtft: [gamma](Gamma) correction support
+  * itdb28fb: gamma support
   * nokia3310fb: added console support
+  * ssd1351fb: added
 * [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * **Issue:** [Sticky keys](https://github.com/notro/fbtft/issues/21)
   * Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
