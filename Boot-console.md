@@ -21,6 +21,18 @@ Other fonts: MINI4x6, VGA8x8, Acorn8x8, PEARL8x8, ProFont6x11, 7x14, VGA8x16, SU
 [fbcon.txt](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
 has more info.
 
+Console blanking
+----------------
+By default the console goes blank after 30 minutes (on the Raspberry Pi).  
+The default is set in _/etc/kbd/config_:
+```text
+BLANK_TIME=30
+```
+
+Change temporarily:
+ * From console: ```setterm -blank 1```
+ * From SSH: ```sudo sh -c "TERM=linux setterm -blank 1 >/dev/tty0"```
+
 Kernel messages
 ---------------
 Following is the kernel messages produced with the two options.  
