@@ -149,3 +149,5 @@ lrwxrwxrwx 1 root root    0 Jul  2 23:15 subsystem -> ../../../../../../../../cl
 -rw-r--r-- 1 root root 4096 Jul  2 23:15 uevent
 -rw-r--r-- 1 root root 4096 Jul  2 23:15 virtual_size
 ```
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=SYSFS)
