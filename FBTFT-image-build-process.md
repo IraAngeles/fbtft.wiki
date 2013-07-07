@@ -257,9 +257,7 @@ Copy $IMAGE.zip to working dir ([Tunnelier](http://www.bitvise.com/tunnelier) is
 
 Unzip
 ```text
-cd
 unzip $IMAGE.zip
-
 ```
 
 Rename image
