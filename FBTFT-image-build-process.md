@@ -179,6 +179,32 @@ Device Drivers  ---> Input device support  --->
 
 ```
 
+gpio_mouse
+```text
+Device Drivers  ---> Input device support  --->
+[*]   Mice  --->
+
+ --- Mice
+< >   PS/2 mouse (NEW)
+< >   Serial mouse (NEW)
+< >   Apple USB Touchpad support (NEW)
+< >   Apple USB BCM5974 Multitouch trackpad support (NEW)
+< >   DEC VSXXX-AA/GA mouse and VSXXX-AB tablet (NEW)
+<M>   GPIO mouse (NEW)
+< >   Synaptics I2C Touchpad support (NEW)
+< >   Synaptics USB device support (NEW)
+```
+
+gpio_keys & gpio_keys_polled
+```text
+Device Drivers  ---> Input device support  --->
+[*]   Keyboards  --->
+
+--- Keyboards
+<M>   GPIO Buttons
+<M>   Polled GPIO buttons
+```
+
 
 Build
 -----
