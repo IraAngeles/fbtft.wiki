@@ -20,10 +20,13 @@ Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 * (next image)  
-  Changes
-  * fbtft: [gamma](Gamma) correction support
+  * 'rotate' is now a device argument for all drivers  
+  **Changes**
+  * fbtft: [gamma](Gamma) correction support, fix 16-bit databus write function
+  * fbtft_device: added 'chip' argument
   * itdb28fb: gamma support
   * nokia3310fb: added console support
+  * sainsmart32fb: fix 16-bit databus support
   * ssd1351fb: added
 * [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * **Issue:** [Sticky keys](https://github.com/notro/fbtft/issues/21)
