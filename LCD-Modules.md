@@ -177,7 +177,7 @@ D_Penirq|                  | GPIOxx       |
 
 I couldn't get the display to work reliably with 150mm (6") jumper wires (```speed=1```). Random glitches and ultimately the display goes white.
 The biggest putoff is that the driver uses 50% of the cpu to keep up with a fullscreen movie (using ```top``` it shows as a kworker thread).  
-For this to be workable solution, we have to use DMA to drive the GPIOs.
+It is possible to offload the cpu by using DMA to drive the GPIOs.
 
 
 
