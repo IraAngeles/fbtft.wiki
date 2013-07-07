@@ -232,6 +232,17 @@ sudo shutdown -r now
 
 ```
 
+Install helper modules
+----------------------
+
+```text
+cd
+git clone https://github.com/notro/fbtft_tools.git
+cd ~/fbtft_tools/gpio_keys_device; make && sudo make install
+cd ~/fbtft_tools/gpio_mouse_device; make && sudo make install
+
+```
+
 
 Image
 -----
@@ -239,13 +250,14 @@ Image
 Set variables
 ```text
 IMAGE=2013-05-25-wheezy-raspbian
-FBTFT=2013-06-14-fbtft
+FBTFT=2013-07-07-fbtft
 ```
 
 Copy $IMAGE.zip to working dir ([Tunnelier](http://www.bitvise.com/tunnelier) is free for Windows)
 
 Unzip
 ```text
+cd
 unzip $IMAGE.zip
 
 ```
@@ -262,6 +274,11 @@ sudo losetup /dev/loop0 $IMAGE-$FBTFT.img
 sudo kpartx -a /dev/loop0
 sudo mount /dev/mapper/loop0p1 /media/bootfs
 sudo mount /dev/mapper/loop0p2 /media/rootfs
+```
+
+Update firmware
+```text
+sudo ROOT_PATH=/media/rootfs BOOT_PATH=/media/bootfs SKIP_KERNEL=1 rpi-update
 ```
 
 Copy kernel and modules into image
