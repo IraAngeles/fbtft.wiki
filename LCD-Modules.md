@@ -24,6 +24,7 @@ Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb    | SPI 8-bit  |     
 Adafruit 2.2           | adafruit22fb      | adafruit22fb    | SPI 9/8-bit|  22 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb   | SPI 8-bit  |  60 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb   | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+Sainsmart 3.2          | sainsmart32fb     | sainsmart32fb   | Par. 16-bit|  22 | | Flaky, uses up to 50% of the cpu
 Nokia 5110/3310        | nokia3310fb       | nokia3310fb     | SPI 8-bit  |     |      |
 Watterott MI0283QT-2   | r61505ufb         | r61505ufb       | SPI 8-bit  |     |      |
 Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | 7fps with touch
@@ -139,10 +140,6 @@ Sainsmart 3.2"
 
 Product page: http://www.sainsmart.com/sainsmart-3-2-tft-lcd-display-touch-panel-pcb-adapter-sd-slot-for-arduino-2560.html
 
-Use [SPI interface circuit](SPI-interface-circuit)
-
-[Touchpanel](Touchpanel)
-
 **Device argument: rotate**
 * 0=Normal
 * 1=Rotate clockwise
@@ -151,6 +148,10 @@ Use [SPI interface circuit](SPI-interface-circuit)
 
 Usage:
 ```modprobe fbtft_device=sainsmart32fb rotate=3```
+
+#### SPI
+Use [SPI interface circuit](SPI-interface-circuit)  
+[Touchpanel](Touchpanel)
 
 **Wiring**
 
@@ -167,6 +168,17 @@ D_CS    |                  | CE1          |
 D_DIN   |                  | MOSI         |
 D_OUT   |                  | MISO         |
 D_Penirq|                  | GPIOxx       |
+
+#### Parallel databus
+
+**Driver argument: speed**
+* 0=Default, uses fbtft_write_gpio16_wr() (same as flexfb)
+* 1=Slower, uses gpio_set_value() only function
+
+I couldn't get the display to work reliably with 150mm (6") jumper wires (```speed=1```). Random glitches and ultimately the display goes white.
+The biggest putoff is that the driver uses 50% of the cpu to keep up with a fullscreen movie (using ```top``` it shows as a kworker thread).  
+For this to be workable solution, we have to use DMA to drive the GPIOs.
+
 
 
 Nokia 5110/3310
