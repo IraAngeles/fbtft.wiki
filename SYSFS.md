@@ -1,27 +1,29 @@
 The FBTFT drivers exposes some files in the sysfs filesystem.
 
-/sys/class/graphics/fb1
+Directory: ```/sys/class/graphics/fbX```
 
-FBTFT
------
-gamma
-Driver specific, see [Gamma](Gamma)  
+#### FBTFT
+
+Source code: https://github.com/notro/fbtft/blob/master/fbtft-sysfs.c
+
+##### gamma
+Supported by some drivers. Driver specific, see [Gamma](Gamma)  
+
 ```text
 0005 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0001 0002 0002 0001 0001 0001 0002 0002 0002 0002 0002 0003 0003 0003 0003 0003 0003 0003 0003 0003 0003 0003 0004 0004 0004 0004 0004 0004 0004 0004 0004 0004 0004 0004 0005 0005 0005 0005 0005 0005 0005 0005 0005 0005 0005 0005
 ```
 
 
-Framebuffer subsystem
----------------------
-http://lxr.free-electrons.com/source/drivers/video/fbsysfs.c
+#### Framebuffer subsystem
 
-bits_per_pixel
-Read: fb_info->var.bits_per_pixel
-```16```
+Source code: http://lxr.free-electrons.com/source/drivers/video/fbsysfs.c
+
+##### bits_per_pixel
+Read: fb_info->var.bits_per_pixel ```16```  
 Write: not supported by FBTFT
 
-blank
-Read: (can be read, but returns nothing)
+##### blank
+Read: (can be read, but returns nothing)  
 Write: Currently only supported by ssd1351fb
 ```text
 # blank display
@@ -31,80 +33,98 @@ echo "4" | sudo tee blank
 echo "0" | sudo tee blank
 ```
 
-bl_curve
+##### bl_curve
 Only works with drivers that have registered a backlight device.
 Not used by FBTFT, as it doesn't support PWM.
 
-console
+##### console
 (does nothing)
 
-cursor
+##### cursor
 (does nothing)
 
-mode
-Read: If set: fb_info->mode
-(nothing)
+##### mode
+Read: If set: fb_info->mode  
 Write: does not apply to FBTFT
 
-modes
-Read: fb_info->modelist
-```U:128x128p-0```
+##### modes
+Read: fb_info->modelist ```U:128x128p-0```  
 Write: does not apply to FBTFT
 
-name
-Read: fb_info->fix.id (driver name)
-```ssd1351fb```
+##### name
+Read: fb_info->fix.id (driver name) ```ssd1351fb```
 
-pan
-```0,0```
-
-rotate
-Read: fb_info->var.rotate
-```0```
+##### pan
+Read: fb_info->var.xoffset, fb_info->var.yoffset ```0,0```  
 Write: not supported by FBTFT
 
-state
-Read: fb_info->state
-```0```
-Write: don't know
-
-stride
-Read: fb_info->fix.line_length
-```256```
-
-virtual_size
-Read: fb_info->var.xres_virtual, fb_info->var.yres_virtual
-```128,128```
+##### rotate
+Read: fb_info->var.rotate ```0```  
 Write: not supported by FBTFT
 
-OTHER
+##### state
+Read: fb_info->state ```0```  
+Write: Calls _fb_set_suspend()_
 
-dev
-```29:1```
+##### stride
+Read: fb_info->fix.line_length ```256```  
 
-device -> ../../../spi0.0
+##### virtual_size
+Read: fb_info->var.xres_virtual, fb_info->var.yres_virtual ```128,128```  
+Write: not supported by FBTFT
 
-power/
+#### OTHER
+
+##### dev
+Read: ```29:1```
+
+##### device -> ../../../spi0.0
+
+##### power/
 (empty directory)
 
-subsystem -> ../../../../../../../../class/graphics
+##### subsystem -> ../../../../../../../../class/graphics
 
-uevent
+##### uevent
+Read: 
 ```text
 MAJOR=29
 MINOR=1
 DEVNAME=fb1
 ```
-
+Write: don't know
 
 Backlight
 ---------
 Many FBTFT drivers have backlight support
 
-/sys/backlight/<driver>/
+Directory: ```/sys/backlight/{driver}/```
 
-https://www.kernel.org/doc/Documentation/ABI/stable/sysfs-class-backlight
+Source code: http://lxr.free-electrons.com/source/drivers/video/backlight/backlight.c  
+Ref: https://www.kernel.org/doc/Documentation/ABI/stable/sysfs-class-backlight
 
+##### bl_power
+Turn backlight on/off
+```text
+# backlight off
+echo "1" | sudo tee bl_power
+
+# backlight on
+echo "0" | sudo tee bl_power
+```
+
+##### type
+Read: backlight_types[bd->props.type] ```raw```
+
+
+##### Brightness
+Does not apply to FBTFT
+* brightness
+* actual_brightness
+* max_brightness
+
+Appendix
+--------
 
 ```text
 pi@raspberrypi /sys/class/graphics/fb1 $ ls -l
