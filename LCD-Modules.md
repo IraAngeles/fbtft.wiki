@@ -161,6 +161,7 @@ VCC     |                  | 3.3V         |
 RS      | dc               | GPIO24       | Command/data
 RESET   | reset            | GPIO25       |
 LED-A   | led              | 3.3V         | Backlight draws ~50mA
+LED-A   |                  | 5.0V         | Backlight draws >200mA
 D_CLK   |                  | SCLK         | Touch controller
 D_CS    |                  | CE1          |
 D_DIN   |                  | MOSI         |
