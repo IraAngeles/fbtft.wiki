@@ -188,7 +188,8 @@ Nokia 5110/3310
 Product page: http://adafruit.com/products/338  
 Video: http://youtu.be/ldhWLv2DLx0
 
-The display is monochrome, but the driver is implemented as RGB565 so it can be used as a console. With the MINI4x6 font, it displays 21x8 characters.
+The display is monochrome, but the driver is implemented as RGB565 so it can be used as a console.  
+With the MINI4x6 font, it displays 21x8 characters.
 
 **Wiring**
 
