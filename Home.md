@@ -19,8 +19,12 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 Downloads
 ---------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
+
+Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
+
 * (next image)  
-  * 'rotate' is now a device argument for all drivers  
+  * 'rotate' is now a device argument for all drivers.  
+  * 16-bit latched is not tested.  
   **Changes**
   * fbtft: [gamma](Gamma) correction support, fix 16-bit databus write function
   * fbtft_device: added 'chip' argument
@@ -30,8 +34,7 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   * ssd1351fb: added
 * [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * **Issue:** [Sticky keys](https://github.com/notro/fbtft/issues/21)
-  * Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
-  * 16-bit databus support is not tested (incl. latched). Post you're results in this [thread](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=45603)  
+  * Issue: 16-bit databus support is not working.  
   * _ads7846_test_ is now _ads7846_device_ (no driver included). It's the same arguments, but _ads7846_ also has to be loaded.  
   **Changes**
   * fbtft - added device support for 'rotate' and 'bgr', fixes fbtft_set_addr_win() for values > 255. Thanks cnvogelg., make it possible to disable tx buffer with txbuflen < -1, experimental 16-bit bus support, moved EXPORT_SYMBOL statements, add Start byte support, add fbtft_read_spi(), added fbtft_write_gpio16_wr_latched()
@@ -44,7 +47,6 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
   * ili9341fb - added rotation support
   * hy28afb: added
 * [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
   Changes
   * spi-bcm2708 - remove speed restrictions ([more](FBTFT-image-build-process))
   * all drivers - remove __dev* markings
