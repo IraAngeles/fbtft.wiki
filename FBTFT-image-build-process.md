@@ -64,6 +64,15 @@ Edit file ```/etc/modprobe.d/raspi-blacklist.conf```
 #blacklist spi-bcm2708
 ```
 
+#### Customize rpi-update
+We will use rpi-update to update the firmware on the new image, but we want to store the repo locally.
+
+Edit ```/usr/bin/rpi-update```
+```text
+# Change this line
+-FW_REPOLOCAL="${ROOT_PATH}/root/.rpi-firmware"
++FW_REPOLOCAL=${FW_REPOLOCAL:-"${ROOT_PATH}/root/.rpi-firmware"}
+```
 
 Source
 ------
@@ -276,7 +285,7 @@ sudo mount /dev/mapper/loop0p2 /media/rootfs
 
 Update firmware
 ```text
-sudo ROOT_PATH=/media/rootfs BOOT_PATH=/media/bootfs SKIP_KERNEL=1 rpi-update
+sudo UPDATE_SELF=0 SKIP_KERNEL=1 ROOT_PATH=/media/rootfs BOOT_PATH=/media/bootfs FW_REPOLOCAL=/root/.rpi-firmware rpi-update
 ```
 
 Copy kernel and modules into image
