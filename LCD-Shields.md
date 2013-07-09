@@ -21,7 +21,7 @@ Since the shield doesn't have pullup resistors, we use the internal ones.
 **Mouse**
 ```text
 sudo modprobe gpio_mouse
-sudo modprobe gpio_mouse_device pullup polarity=1 up=23 down=17 left=18 right=21 bleft=22
+sudo modprobe gpio_mouse_device pullup polarity=1 up=23 down=17 left=18 right=27 bleft=22
 FRAMEBUFFER=/dev/fb1 startx
 ```
 Ref: [gpio_mouse_device](https://github.com/notro/fbtft_tools/wiki/gpio_mouse_device)
@@ -29,7 +29,7 @@ Ref: [gpio_mouse_device](https://github.com/notro/fbtft_tools/wiki/gpio_mouse_de
 **Keyboard**, arrow keys and Enter key
 ```text
 sudo modprobe gpio_keys
-sudo modprobe gpio_keys_device pullup active_low keys=23:103,17:108,18:105,21:106,22:28
+sudo modprobe gpio_keys_device pullup active_low keys=23:103,17:108,18:105,27:106,22:28
 ```
 Ref: [gpio_keys_device](https://github.com/notro/fbtft_tools/wiki/gpio_keys_device)
 
@@ -41,4 +41,7 @@ device_keyboard raw
 Ref: [MAME](MAME)
 
 Add to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en) to make it permanent.
+
+On Rev. 1 boards use GPIO 21 instead of 27.
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
