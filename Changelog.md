@@ -1,3 +1,14 @@
+* [2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+  * The Sticky keys [issue](https://github.com/notro/fbtft/issues/21) is resolved (for me at least).
+  * 'rotate' is now a device argument for all drivers.  
+  * 16-bit latched is not tested.  
+  **Changes**
+  * fbtft: [gamma](Gamma) correction support, fix 16-bit databus write function
+  * fbtft_device: added 'chip' argument
+  * itdb28fb: gamma support
+  * nokia3310fb: added console support
+  * sainsmart32fb: fix 16-bit databus support
+  * ssd1351fb: added
 * [2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   Changes
   * fbtft - added device support for 'rotate' and 'bgr', fixes fbtft_set_addr_win() for values > 255. Thanks cnvogelg., make it possible to disable tx buffer with txbuflen < -1, experimental 16-bit bus support, moved EXPORT_SYMBOL statements, add Start byte support, add fbtft_read_spi(), added fbtft_write_gpio16_wr_latched()
