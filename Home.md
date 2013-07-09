@@ -47,20 +47,7 @@ Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://gith
   * sainsmart32fb: use device 'rotate' argument, add 16-bit support
   * ili9341fb - added rotation support
   * hy28afb: added
-* [2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  Changes
-  * spi-bcm2708 - remove speed restrictions ([more](FBTFT-image-build-process))
-  * all drivers - remove __dev* markings
-  * sainsmart32fb - added support for Sainsmart 3.2
-  * flexfb - added ssd1289 support (see [flexfb](flexfb#sainsmart-32-ssd1289))
-  * itdb28fb - itdb28fb add SPI support
-  * fbtft_device - itdb28fb add SPI support, added support for Sainsmart 3.2
-  * fbtft - unregister_backlight on failure
-* [2013-02-09-wheezy-raspbian-2013-05-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  Changes
-  * Added Module.symvers to image - FBTFT driver [development](https://github.com/notro/fbtft/wiki/Development) is made easy.
-  * adafruit22fb - added rotation support and bgr module argument
-  * flexfb - fix rotation code, fix width/height check, add rotation parameter description
+* See [Changelog](wiki/Changelog) for previous images
 
 Step-by-step using FBTFT
 ------------------------
