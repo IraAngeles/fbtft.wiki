@@ -70,20 +70,20 @@ Adafruit 2.2"
 
 Product page: http://adafruit.com/products/797
 
-**Driver argument: rotate**
+**Device argument: rotate**
 * 0=Normal
 * 1=Rotate clockwise
 * 2=Upside down
 * 3=Rotate counterclockwise
 
 Usage:
-```modprobe adafruit22fb rotate=3```
+```modprobe fbtft_device name=adafruit22fb rotate=3```
 
-**Driver argument: bgr**
+**Device argument: bgr**
 * Swap RED and BLUE color.
 
 Usage:
-```modprobe adafruit22fb bgr```
+```modprobe fbtft_device name=adafruit22fb bgr```
 
 **Wiring**
 
@@ -106,20 +106,20 @@ Sainsmart 1.8"
 
 Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
 
-**Driver argument: rotate**
+**Device argument: rotate**
 * 0=Normal
 * 1=Rotate clockwise
 * 2=Upside down
 * 3=Rotate counterclockwise
 
 Usage:
-```modprobe sainsmart18fb rotate=3```
+```modprobe fbtft_device name=sainsmart18fb rotate=3```
 
-**Driver argument: bgr**
+**Device argument: bgr**
 * Swap RED and BLUE color.
 
 Usage:
-```modprobe sainsmart18fb bgr```
+```modprobe fbtft_device name=sainsmart18fb bgr```
 
 **Wiring**
 
@@ -255,14 +255,14 @@ Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITD
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf  
 ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.pdf
 
-**Driver argument: rotate**
+**Device argument: rotate**
 * 0=Normal
 * 1=Rotate clockwise
 * 2=Upside down
 * 3=Rotate counterclockwise
 
 Usage:
-```modprobe itdb28fb rotate=3```
+```modprobe fbtft_device name=itdb28fb rotate=3```
 
 #### Parallel databus
 
