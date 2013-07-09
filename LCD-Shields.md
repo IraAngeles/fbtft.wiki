@@ -13,8 +13,6 @@ It's not possible to use the touch panel as a Linux mouse with this adapter. The
 ### PiOLED
 Product page: http://electronics.ilsoft.co.uk/PiShield.aspx
 
-With the next image, the following will be possible:
-
 This shield has a joyswitch, and it can be used as a mouse or as a "keyboard".
 Since the shield doesn't have pullup resistors, we use the internal ones.
 
