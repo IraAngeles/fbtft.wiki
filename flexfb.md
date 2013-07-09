@@ -7,29 +7,33 @@ The driver supports both SPI devices: _flexfb_ and platform devices: _flexpfb_. 
 
 Parameters
 ----------
+* **chip**  
+Supported: st7735r, hx8340bn, ili9225, ili9320, ili9325, ili9341, ssd1289, ssd1351  
+Provides defaults for _height_, _width_, _regwidth_, _set_addr_win_, and _init_  
+See [source](https://github.com/notro/fbtft/blob/master/flexfb.c#L333) for details
 * **height**  
-Display height (required)
+Display height
 * **width**  
-Display width (required)
+Display width
 * **init**  
-Init sequence (required)  
+Init sequence
 Markers: -1: command begin, -2: millisecond delay, -3: end of init sequence  
 No spaces allowed
 * **setaddrwin**  
 Which set_addr_win() implementation to use  
 0 - st7735r, hx8340  
 1 - ili9320, ili9325  
-2 - ssd1289
+2 - ssd1289  
+3 - ssd1351  
 * **buswidth**  
 Width of databus (default: 8)
 * **regwidth**  
 Width of controller register (default: 8)
 * **nobacklight**  
 Turn off backlight functionality.
-* **rotate** (broken in the current image)  
+* **rotate**  
 Rotate display (0=normal, 1=clockwise, 2=upside down, 3=counterclockwise)  
-This parameter applies only to _setaddrwin=1_  
-Remember to swap width and height in 1 and 3  
+Not supported by all _set_addr_win_  
 
 Sainsmart 1.8" (ST7735R)
 ------------------------
