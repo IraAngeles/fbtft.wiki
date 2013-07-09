@@ -22,7 +22,8 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
 
 Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
 
-* (next image)  
+* [2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+  * The Sticky keys [issue](https://github.com/notro/fbtft/issues/21) is resolved for me at least.
   * 'rotate' is now a device argument for all drivers.  
   * 16-bit latched is not tested.  
   **Changes**
