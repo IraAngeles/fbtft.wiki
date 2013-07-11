@@ -32,6 +32,7 @@ I have to ponder this some more.
 
 Another issue is that above fps=20 we only have 4 distinct values: 25, 26, 34, 51 (explained further down).
 
+**Caveat**: This analysis is purely theoretical. I will be adding some code to FBTFT to verify that my understanding of this is correct.
 
 Detailed walkthrough
 --------------------
