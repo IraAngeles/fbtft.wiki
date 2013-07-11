@@ -24,13 +24,13 @@ When that time arrives, the list of changed pages is locked during the display u
 
 Thus we get: app's first write -> wait 1/20 s -> update display 1/20 s -> pending page faults comes in -> wait 1/20 s -> update display ...
 
-Showing a video will in reality give us half the *fps* I were expecting, because the Deferred IO system is locked during display_update.
+When showing a video we will in reality get half the *fps* I were expecting, because the Deferred IO system is locked during display_update.
 
 One solution to this problem could be to use a fixed display update schedule. Every 1/20 second the driver checks for changes, and writes if neccesary.
 
 I have to ponder this some more.
 
-Another issue, is that above fps=20 we only have 4 distinct values: 25, 26, 34, 51 (explained further down).
+Another issue is that above fps=20 we only have 4 distinct values: 25, 26, 34, 51 (explained further down).
 
 
 Detailed walkthrough
