@@ -16,7 +16,7 @@ The rest of this wiki page is an analysis of what happens in FBTFT during a disp
 
 FBTFT is based on st7735fb.c by Matt Porter. Both use [Framebuffer Deferred IO](https://www.kernel.org/doc/Documentation/fb/deferred_io.txt).  
 This means that when an application [mmap](http://en.wikipedia.org/wiki/Mmap)'s /dev/fb1 and starts writing to video memory, 
-this generates a page fault and schedules a display update to happen after a preset time. During this time, the application continues writing to memory.
+this generates a [page](https://en.wikipedia.org/wiki/Page_%28computer_memory%29) fault and schedules a display update to happen after a preset time. During this time, the application continues writing to memory.
 When the display update happens, all pages in video memory that have changed, will be written to the display.
 
 This scenario works fine on slow displays that can't keep up with all the changes.
