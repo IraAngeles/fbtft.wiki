@@ -122,7 +122,7 @@ Using the Adafruit 2.2" display as an example
    For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
 
 If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
-The Raspberry Pi [Screens and displays](http://www.raspberrypi.org/phpBB3/viewforum.php?f=64) forum can be used to discuss these kinds of displays.
+For the Raspberry Pi, the [Other projects](http://www.raspberrypi.org/phpBB3/viewforum.php?f=41) forum can be used to discuss these kinds of displays.
 
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Home)
