@@ -147,7 +147,7 @@ Product page: http://www.sainsmart.com/sainsmart-3-2-tft-lcd-display-touch-panel
 * 3=Rotate counterclockwise
 
 Usage:
-```modprobe fbtft_device=sainsmart32fb rotate=3```
+```modprobe fbtft_device name=sainsmart32fb rotate=3```
 
 #### SPI
 Use [SPI interface circuit](SPI-interface-circuit)  
@@ -227,7 +227,7 @@ Frames per second: 32MHz ~12fps, 16MHz ~7fps
 * 3=Rotate counterclockwise
 
 Usage:
-```modprobe fbtft_device=ili9341fb rotate=3```
+```modprobe fbtft_device name=ili9341fb rotate=3```
 
 [Touchpanel](Touchpanel)
 
