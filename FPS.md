@@ -189,20 +189,48 @@ $ top
  9854 root      20   0     0    0    0 S   2.0  0.0   0:14.51 kworker/0:2
 ```
 
+#### fps=50 txbuflen=-1
+txbuflen=-1 allocates a transmit buffer with the same size as video memory (default 4096). This gives only one SPI transfer for all the pixel data, instead of ~40 small transfers.
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+real    0m49.333s
+user    0m13.010s
+sys     0m2.240s
+
+$ top
+%Cpu(s): 59.7 us, 36.4 sy,  0.0 ni,  0.6 id,  0.0 wa,  0.0 hi,  3.4 si,  0.0 st
+```
+
+#### fps=100 txbuflen=-1
+
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+real    1m10.753s
+user    0m22.180s
+sys     0m6.860s
+
+$ top
+%Cpu(s): 49.6 us, 46.9 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi,  3.5 si,  0.0 st
+```
+
 #### Conclusion
 
 ```text
- fps     real        idle
------------------------------
-  20     49.312s    19.7
-  25     49.317s    14.3
-  30     49.346s     2.0
-  50     50.323s     0.6
- 100   1m20.483s     0.3
+ fps     real        idle   txbuflen
+-------------------------------------
+  20     49.312s    19.7     4096
+  25     49.317s    14.3     4096
+  30     49.346s     2.0     4096
+  50     50.323s     0.6     4096
+ 100   1m20.483s     0.3     4096
+  50     49.333s     0.6       -1
+ 100   1m10.753s     0.0       -1
 ```
 At ```fps={50,100}``` mplayer doesn't get the CPU time it needs to play the movie at the correct speed. Linux uses too much resources to push the changed video memory to the display.
 
 Currently I don't know if the culprit is the FBTFT driver that uses to much CPU to keep track of changed pages and copying and byteflipping the change pixels for transfer, and/or it's the SPI Controller driver that has to handle an interrupt every 12 bytes to fill the transmit FIFO.
+
+Update: Increasing the transmit buffer size, gives a little performance boost.
 
 To be continued...
 
