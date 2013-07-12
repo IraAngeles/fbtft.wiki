@@ -36,7 +36,7 @@ Another issue is that above fps=20 we only have 4 distinct values: 25, 26, 34, 5
 
 Some measurements
 -----------------
-In these tests, I have run a full screen movie with different fps values.  
+In the following tests, I have run a full screen movie with different fps values.  
 I'm using the HY28A display to test with:
 ```text
 sudo modprobe fbtft_device name=hy28afb rotate=3 fps=XX
