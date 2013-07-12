@@ -32,7 +32,179 @@ I have to ponder this some more.
 
 Another issue is that above fps=20 we only have 4 distinct values: 25, 26, 34, 51 (explained further down).
 
-**Caveat**: This analysis is purely theoretical. I will be adding some code to FBTFT to verify that my understanding of this is correct.
+**Verified**: Adding some timing code to FBTFT verified the above assumptions.
+
+Some measurements
+-----------------
+In these tests, I have run a full screen movie with different fps values.  
+I'm using the HY28A display to test with:
+```text
+sudo modprobe fbtft_device name=hy28afb rotate=3 fps=XX
+sudo modprobe hy28afb
+```
+
+This is the info that mplayer displays:
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+MPlayer svn r34540 (Debian), built with gcc-4.6 (C) 2000-2012 MPlayer Team
+
+Playing /home/pi/test.mpg.
+libavformat version 53.21.1 (external)
+Mismatching header version 53.19.0
+MPEG-ES file format detected.
+VIDEO:  MPEG1  320x240  (aspect 1)  25.000 fps  6553.2 kbps (819.1 kbyte/s)
+Load subtitles in /home/pi/
+Opening video filter: [scale w=320 h=-3]
+==========================================================================
+Opening video decoder: [ffmpeg] FFmpeg's libavcodec codec family
+libavcodec version 53.35.0 (external)
+Mismatching header version 53.32.2
+Selected video codec: [ffmpeg1] vfm: ffmpeg (FFmpeg MPEG-1)
+==========================================================================
+Audio: no sound
+Starting playback...
+Unsupported PixelFormat 61
+Unsupported PixelFormat 53
+Unsupported PixelFormat 81
+Movie-Aspect is 1.33:1 - prescaling to correct movie aspect.
+[swscaler @ 0xb64f1640]No accelerated colorspace conversion found from yuv420p to rgb565le.
+[swscaler @ 0xb64f1640]using unscaled yuv420p -> rgb565le special converter
+VO: [fbdev2] 320x240 => 320x240 BGR 16-bit
+```
+I use ```time``` to find when mplayer can't keep up anymore. The _real_ value shows this.  
+I'm using ```top``` in a different SSH session to get some feeling about the CPU usage. See the %Cpu _id(le)_ value.
+
+#### fps=20
+
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+V:  xx.x xxxx/xxxx 25% 10%  0.0% 0 0
+real    0m49.312s
+user    0m20.400s
+sys     0m9.140s
+
+$ top
+%Cpu(s): 50.5 us, 28.8 sy,  0.0 ni, 19.7 id,  0.0 wa,  0.0 hi,  1.0 si,  0.0 st
+
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 9905 pi        20   0 57912  14m 6360 S  60.0  3.3   0:05.25 mplayer
+ 9880 root      20   0     0    0    0 S   4.1  0.0   0:11.60 kworker/u:2
+ 9903 pi        20   0  4676 1412 1024 R   3.7  0.3   0:00.40 top
+ 9854 root      20   0     0    0    0 S   2.8  0.0   0:16.70 kworker/0:2
+ 9894 root      20   0     0    0    0 S   1.9  0.0   0:04.93 kworker/0:1
+ 8160 pi        20   0  9804 1712 1064 S   1.2  0.4   0:07.99 sshd
+ 1581 root      20   0  1744  504  420 S   0.6  0.1   1:39.72 ifplugd
+ 7902 pi        20   0  9804 1728 1068 S   0.6  0.4   0:06.69 sshd
+```
+
+
+#### fps=25
+
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+V:  xx.x xxxx/xxxx 42% 4%  0.0% 0 0
+real    0m49.317s
+user    0m21.930s
+sys     0m10.890s
+
+$ top
+%Cpu(s): 50.5 us, 34.6 sy,  0.0 ni, 14.3 id,  0.0 wa,  0.0 hi,  0.7 si,  0.0 st
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 9918 pi        20   0 57912  14m 6360 R  64.8  3.3   0:04.05 mplayer
+ 9919 root      20   0     0    0    0 S   2.5  0.0   0:00.08 kworker/0:0
+ 9810 root      20   0     0    0    0 S   2.2  0.0   0:19.38 kworker/u:1
+ 9917 pi        20   0  4676 1412 1024 R   2.2  0.3   0:00.25 top
+ 9854 root      20   0     0    0    0 S   1.6  0.0   0:17.89 kworker/0:2
+   37 root      20   0     0    0    0 S   1.3  0.0   0:25.15 mmcqd/0
+ 8160 pi        20   0  9804 1712 1064 S   1.3  0.4   0:08.62 sshd
+ 9880 root      20   0     0    0    0 S   1.3  0.0   0:12.50 kworker/u:2
+ 9920 root      20   0     0    0    0 S   1.3  0.0   0:00.04 kworker/u:0
+```
+ 
+
+#### fps=30
+mplayer still keeps up.
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+V:  xx.x xxxx/xxxx 30% 8%  0.0% 0 0
+real    0m49.346s
+user    0m24.060s
+sys     0m14.130s
+
+$ top
+%Cpu(s): 65.0 us, 31.6 sy,  0.0 ni,  2.0 id,  0.0 wa,  0.0 hi,  1.3 si,  0.0 st
+
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 9928 pi        20   0 57912  14m 6360 R  78.1  3.3   0:09.46 mplayer
+ 9920 root      20   0     0    0    0 S   3.7  0.0   0:01.44 kworker/u:0
+ 9921 pi        20   0  4676 1412 1024 R   3.1  0.3   0:00.77 top
+ 9919 root      20   0     0    0    0 S   2.5  0.0   0:01.61 kworker/0:0
+ 9854 root      20   0     0    0    0 S   2.2  0.0   0:19.02 kworker/0:2
+ 9810 root      20   0     0    0    0 S   1.5  0.0   0:20.73 kworker/u:1
+ 8160 pi        20   0  9804 1712 1064 S   1.2  0.4   0:09.41 sshd
+ 7902 pi        20   0  9804 1728 1068 S   0.9  0.4   0:07.04 sshd
+```
+
+#### fps=50
+mplayer starts to lag behind.
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+V:  xx.x xxxx/xxxx 80% 6%  0.0% 0 0
+real    0m50.323s
+user    0m33.110s
+sys     0m8.440s
+
+$ top
+%Cpu(s): 73.3 us, 25.5 sy,  0.0 ni,  0.6 id,  0.0 wa,  0.0 hi,  0.6 si,  0.0 st
+
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 9943 pi        20   0 57912  14m 6360 R  82.3  3.3   0:08.37 mplayer
+ 9920 root      20   0     0    0    0 S   5.6  0.0   0:02.63 kworker/u:0
+ 9942 pi        20   0  4676 1412 1024 R   3.4  0.3   0:00.39 top
+ 9854 root      20   0     0    0    0 S   3.1  0.0   0:20.47 kworker/0:2
+ 9919 root      20   0     0    0    0 S   2.2  0.0   0:02.71 kworker/0:0
+ 8160 pi        20   0  9804 1712 1064 S   1.3  0.4   0:10.22 sshd
+ 1581 root      20   0  1744  504  420 S   0.9  0.1   1:40.81 ifplugd
+ 9810 root      20   0     0    0    0 S   0.6  0.0   0:22.24 kworker/u:1
+```
+
+
+#### fps=100
+mplayer lags terribly behind.
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+V:  xx.x xxxx/xxxx 120% 14%  0.0% 0 0
+real    1m20.483s
+user    0m45.020s
+sys     0m17.550s
+
+$ top
+%Cpu(s): 63.7 us, 35.2 sy,  0.0 ni,  0.3 id,  0.0 wa,  0.0 hi,  0.9 si,  0.0 st
+
+ 9897 pi        20   0 57912  14m 6360 R  79.6  3.3   0:04.38 mplayer
+ 9896 pi        20   0  4676 1412 1024 R   5.8  0.3   0:01.09 top
+ 9894 root      20   0     0    0    0 S   4.4  0.0   0:02.60 kworker/0:1
+ 9810 root      20   0     0    0    0 S   4.1  0.0   0:15.94 kworker/u:1
+ 9880 root      20   0     0    0    0 S   2.9  0.0   0:08.94 kworker/u:2
+ 9854 root      20   0     0    0    0 S   2.0  0.0   0:14.51 kworker/0:2
+```
+
+#### Conclusion
+
+```text
+ fps     real        idle
+-----------------------------
+  20     49.312s    19.7
+  25     49.317s    14.3
+  30     49.346s     2.0
+  50     50.323s     0.6
+ 100   1m20.483s     0.3
+```
+At ```fps={50,100}``` mplayer doesn't get the CPU time it needs to play the movie at the correct speed. Linux uses too much resources to push the changed video memory to the display.
+
+Currently I don't know if the culprit is the FBTFT driver that uses to much CPU to keep track of changed pages and copying and byteflipping the change pixels for transfer, and/or it's the SPI Controller driver that has to handle an interrupt every 12 bytes to fill the transmit FIFO.
+
+To be continued...
 
 Detailed walkthrough
 --------------------
