@@ -21,21 +21,22 @@ Generic driver         | flexfb            | [flexfb](flexfb)| SPI 8-bit  |     
 Generic driver         | flexpfb           | flexfb          | Parallel   |     |      |
 Adafruit 1.8           | adafruit18fb      | adafruit18fb    | SPI 8-bit  |     |      |
 Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb    | SPI 8-bit  |     |      | 
-Adafruit 2.2           | adafruit22fb      | adafruit22fb    | SPI 9/8-bit|  22 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb   | SPI 8-bit  |  60 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb   | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
-Sainsmart 3.2          | sainsmart32fb     | sainsmart32fb   | Par. 16-bit|  22 | | speed=1
+Adafruit 2.2           | adafruit22fb      | adafruit22fb    | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb   | SPI 8-bit  |  30 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb   | SPI 8-bit  |  5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+Sainsmart 3.2          | sainsmart32fb     | sainsmart32fb   | Par. 16-bit|  11 | | speed=1
 Nokia 5110/3310        | nokia3310fb       | nokia3310fb     | SPI 8-bit  |     |      |
 Watterott MI0283QT-2   | r61505ufb         | r61505ufb       | SPI 8-bit  |     |      |
-Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | 7fps with touch
-ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  25 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  17 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
-HY28A                  | hy28afb           | hy28afb         | SPI 8-bit  |  20 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-ILSoft OLED            | ssd1351fb         | ssd1351fb       | SPI 8-bit  |  62 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  6 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | 7fps with touch
+ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+HY28A                  | hy28afb           | hy28afb         | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ILSoft OLED            | ssd1351fb         | ssd1351fb       | SPI 8-bit  |  31 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 
 *- I have these displays and the drivers are tested on each release.  
 
-FPS is measured using [debug](Debug) output ```modprobe DRIVER debug=$((1<<5))```. Run a few seconds of a full screen movie, then ```dmesg```
+FPS is measured using [debug](Debug) output ```modprobe DRIVER debug=$((1<<5))```. Run a few seconds of a full screen movie, then ```dmesg```  
+**Note**: The fps numbers have been cut in half because of the issue described here: [FPS](FPS)
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
 
