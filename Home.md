@@ -23,6 +23,11 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
 
 Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
 
+* (next release)
+  * All drivers have been rewritten (except flexfb). They now contain only LCD Controller specific logic and a default init sequence. **fbtft_device** contains the display specific information.
+  * All drivers supports all interface modes: SPI 8-bit + D/C, 8-bit + startbyte, 9-bit, GPIO 8, 16 bit.
+  *  The drivers will also load automatically when the device is present (need only load fbtft_device).
+  * The init sequence can be overridden on all drivers with the fbtft_device _init_ argument.
 * [2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * The Sticky keys [issue](https://github.com/notro/fbtft/issues/21) is resolved (for me at least).
   * 'rotate' is now a device argument for all drivers.  
