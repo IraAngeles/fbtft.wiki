@@ -3,7 +3,7 @@ This is a step-by-step guide showing how to add and compile a new FBTFT driver i
 
 This guide can also be used to get the latest driver update, if a new image hasn't been released yet. Follow the guide and skip the example driver.
 
-If you want to contribute code, see [Submitting patches](submitting-patches)
+If you want to contribute code, see [Submitting patches](#submitting-patches)
 
 Boot with latest FBTFT image.
 
