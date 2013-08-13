@@ -1,7 +1,9 @@
 This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.  
-First check if [flexfb](flexfb) can be used.
+**Note:** This example driver doesn't follow the current preferred way to write FBTFT drivers.
 
 This guide can also be used to get the latest driver update, if a new image hasn't been released yet. Follow the guide and skip the example driver.
+
+If you want to contribute code, see [Submitting patches](submitting-patches)
 
 Boot with latest FBTFT image.
 
@@ -325,6 +327,26 @@ sudo modprobe fbtft_device name=hellofb
 sudo modprobe hellofb debug=3
 ```
 
+Submitting patches
+------------------
+
+I you want me to include your driver, follow these rules:
+
+* The license the code is released under has to be GPL version 2 or later. Add this information at the top of the file.
+
+* Agree with the [Developer's Certificate of Origin 1.1](https://www.kernel.org/doc/Documentation/SubmittingPatches) (12. Sign your work)
+
+* Follow the [Linux kernel coding style](https://www.kernel.org/doc/Documentation/CodingStyle)  
+Use ```linux/scripts/checkpatch.pl --file fb_xxx.c``` to verify your code.  
+Lines can exceed 80 columns if the meaning is hard to grasp when breaking up the line. Never exceed 132 columns.
+
+* Make an [issue](https://github.com/notro/fbtft/issues) and include your driver in a [code block](https://help.github.com/articles/github-flavored-markdown#fenced-code-blocks) for review.
+
+* When the driver is approved, I can just copy the code from the issue, or you can make a pull request with just one commit in it.
+If I commit the driver directly from the issue, a **Signed-off-by** line will be added to the commit message to credit the author.
+
+Except for trivial patches, make an issue first before making a pull request too see if I agree with you. Only one fix/feature per commit and vice versa.
+I can commit simple changes directly from an issue, a pull request is not needed.
 
 
 Kernel messages in SSH session
