@@ -24,6 +24,7 @@ Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-proc
 Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
 
 * (next release)
+  * **There will be no image for the next release, the kernel will be distributed using [rpi-update](https://github.com/Hexxeh/rpi-update)**
   * All drivers have been rewritten (except flexfb). They now contain only LCD Controller specific logic and a default init sequence. **fbtft_device** contains the display specific information.
   * All drivers supports all interface modes: SPI 8-bit + D/C, 8-bit + startbyte, 9-bit, GPIO 8, 16 bit.
   *  The drivers will also load automatically when the device is present (need only load fbtft_device).
