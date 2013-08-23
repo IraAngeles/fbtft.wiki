@@ -98,15 +98,11 @@ Step-by-step using FBTFT
 ------------------------
 Using the Adafruit 2.2" display as an example
 #### Enable driver
-1. **Register device**
+1. **Register device** (the driver will load automatically)
     ```text
-    sudo modprobe fbtft_device name=adafruit22fb
+    sudo modprobe fbtft_device name=adafruit22
     ```
-
-    Use _dmesg_ to show the default pin assignements, and wire according to this.
-    * 'reset' = GPIO25
-    * 'led' = GPIO23
-
+    _dmesg_ will show the default pin assignements, and that the driver is loaded.
    ```text
    fbtft_device:  SPI devices registered:
    fbtft_device:      spidev spi0.0 500kHz 8 bits mode=0x00
@@ -114,19 +110,13 @@ Using the Adafruit 2.2" display as an example
    fbtft_device:  'fb' Platform devices registered:
    fbtft_device:      bcm2708_fb id=-1 pdata? no
    fbtft_device: Deleting spi0.0
-   fbtft_device:  GPIOS used by 'adafruit22fbfb':
+   fbtft_device:  GPIOS used by 'adafruit22':
    fbtft_device:    'reset' = GPIO25
    fbtft_device:    'led' = GPIO23
    fbtft_device:  SPI devices registered:
    fbtft_device:      spidev spi0.1 500kHz 8 bits mode=0x00
-   fbtft_device:      adafruit22fbfb spi0.0 32000kHz 8 bits mode=0x00
-   ```
-
-2. **Load driver**
-   ```text
-    sudo modprobe adafruit22fb
-    dmesg
-      graphics fb1: adafruit22fb frame buffer, 75 KiB video memory, 16 KiB buffer memory, fps=20, spi0.0 at 32 MHz
+   fbtft_device:      fb_hx8340bn spi0.0 32000kHz 8 bits mode=0x00
+   graphics fb1: fb_hx8340bn frame buffer, 176x220, 75 KiB video memory, 16 KiB buffer memory, fps=20, spi0.0 at 32 MHz
    ```
 
 #### Test
@@ -143,14 +133,14 @@ Using the Adafruit 2.2" display as an example
 * **Driver**  
    Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
    ```text
-   fbtft_device name=adafruit22fb verbose=0
-   adafruit22fb
+   fbtft_device name=adafruit22 verbose=0
    ```
 
 * **Auto login and startx**  
    Auto login: modify file ```/etc/inittab```
    ```text
-   #1:2345:respawn:/sbin/getty 115200 tty1
+
+   #1:2345:respawn:/sbin/getty --noclear 38400 tty1
    1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1
    ```
    Auto startx: modify file ```/etc/rc.local```
