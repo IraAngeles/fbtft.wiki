@@ -6,7 +6,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [Supported LCD modules](wiki/LCD-Modules)
 * [LCD Shields](wiki/LCD-Shields) (Recommended: 2.8" TFT + Touch Shield Board)
 * [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki#step-by-step-using-fbtft)
-* [Downloads](https://github.com/notro/fbtft/wiki#downloads)
+* [Install](https://github.com/notro/fbtft/wiki#install)
 * [Using fbtft_device](wiki/fbtft_device)
 * [Framebuffer use](wiki/Framebuffer-use)
 * [Debug](wiki/Debug)
@@ -17,18 +17,50 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
-Downloads
----------
+**Note:** Documentation is in the process of being updated to match the latest release.
+
+Install
+-------
+Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
+
+[rpi-update](https://github.com/Hexxeh/rpi-update) is used to install this kernel. Thanks to straccio for the [idea](https://github.com/notro/fbtft/issues/32).  
+To use rpi-update it has to be the latest version (auto updating doesn't work, since it overwrites the REPO_URI variable):
+```bash
+sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
+```
+
+Remember to expand the filesystem if you haven't done so
+```bash
+sudo raspi-config
+```
+
+**Install**
+```bash
+sudo mv /lib/modules/$(uname -r) /lib/modules/$(uname -r).bak
+sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
+sudo shutdown -r now
+```
+The move command is needed while we wait for this [issue](https://github.com/Hexxeh/rpi-update/issues/106) to be resolved.
+
+A particular commit can be installed like this (preferred method on a slow network connection: [Use wget/zip instead of Git](https://github.com/Hexxeh/rpi-update/issues/95#issuecomment-22515258)):
+```bash
+sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
+```
+
+* [22-08-2013 - f5fda53ad421799c7266310d87045cab0b525dec](https://github.com/notro/rpi-firmware/commit/f5fda53ad421799c7266310d87045cab0b525dec)
+  * All drivers have been rewritten (except flexfb). They now contain only LCD Controller specific logic and a default init sequence. fbtft_device contains the display specific information.  
+    Show supported displays like this ```sudo modprobe fbtft_device name=list; dmesg | tail -30```
+  * **rotate** argument is now a conter clockwise angle: 0, 90, 180, 270
+  * All drivers support all interface modes: SPI 8-bit + D/C, 8-bit + startbyte, 9-bit, GPIO 8, 16 bit (even though the LCD controller might not).
+  * The drivers will also load automatically when the device is present (need only load fbtft_device).
+  * The init sequence can be overridden on all drivers with the fbtft_device init argument.
+
+Image Downloads
+---------------
 Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
 
 Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
 
-* (next release)
-  * **There will be no image for the next release, the kernel will be distributed using [rpi-update](https://github.com/Hexxeh/rpi-update)**
-  * All drivers have been rewritten (except flexfb). They now contain only LCD Controller specific logic and a default init sequence. **fbtft_device** contains the display specific information.
-  * All drivers supports all interface modes: SPI 8-bit + D/C, 8-bit + startbyte, 9-bit, GPIO 8, 16 bit.
-  *  The drivers will also load automatically when the device is present (need only load fbtft_device).
-  * The init sequence can be overridden on all drivers with the fbtft_device _init_ argument.
 * [2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * The Sticky keys [issue](https://github.com/notro/fbtft/issues/21) is resolved (for me at least).
   * 'rotate' is now a device argument for all drivers.  
