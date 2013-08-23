@@ -34,6 +34,12 @@ Remember to expand the filesystem if you haven't done so
 sudo raspi-config
 ```
 
+If you use raspian and need SPI, remember to enable it
+```bash
+# remove or comment out the spi blacklist line
+sudo nano /etc/modprobe.d/raspi-blacklist.conf
+```
+
 **Install**
 ```bash
 sudo mv /lib/modules/$(uname -r) /lib/modules/$(uname -r).bak
