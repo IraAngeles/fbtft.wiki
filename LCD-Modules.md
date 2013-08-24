@@ -13,25 +13,25 @@ Module                                                     | Size |  Res.   |  T
 
 [More LCD Modules](More-LCD-Modules)
 
-#### FBTFT drivers
+#### FBTFT devices
 
 Module                 | Device            | Driver          | Interface  | FPS | Test*| Note
 -----------------------|-------------------|-----------------|------------|-----|------|------------
 Generic driver         | flexfb            | [flexfb](flexfb)| SPI 8-bit  |     |      |
 Generic driver         | flexpfb           | flexfb          | Parallel   |     |      |
-Adafruit 1.8           | adafruit18fb      | adafruit18fb    | SPI 8-bit  |     |      |
-Adafruit 1.8 Green tab | adafruit18greenfb | adafruit18fb    | SPI 8-bit  |     |      | 
-Adafruit 2.2           | adafruit22fb      | adafruit22fb    | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-Sainsmart 1.8          | sainsmart18fb     | sainsmart18fb   | SPI 8-bit  |  30 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-Sainsmart 3.2          | sainsmart32spifb  | sainsmart32fb   | SPI 8-bit  |  5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
-Sainsmart 3.2          | sainsmart32fb     | sainsmart32fb   | Par. 16-bit|  11 | | speed=1
-Nokia 5110/3310        | nokia3310fb       | nokia3310fb     | SPI 8-bit  |     |      |
-Watterott MI0283QT-2   | r61505ufb         | r61505ufb       | SPI 8-bit  |     |      |
-Watterott MI0283QT-9A  | ili9341fb         | ili9341fb       | SPI 9/8-bit|  6 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | 7fps with touch
-ITDB02-2.8             | itdb28fb          | itdb28fb        | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-ITDB02-2.8             | itdb28spifb       | itdb28fb        | SPI 8-bit  |  8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
-HY28A                  | hy28afb           | hy28afb         | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-ILSoft OLED            | ssd1351fb         | ssd1351fb       | SPI 8-bit  |  31 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Adafruit 1.8           | adafruit18        | fb_st7735r      | SPI 8-bit  |     |      |
+Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     |      | 
+Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |   8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+Watterott MI0283QT-2   | mi0283qt-2        | fb_hx8347d      | SPI 8-bit  |     |      |
+Watterott MI0283QT-9A  | mi0283qt-9a       | fb_ili9341      | SPI 9/8-bit|   6 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Nokia 5110/3310        | nokia3310         | fb_pcd8544      | SPI 8-bit  |     |      |
+ILSoft OLED            | pioled            | fb_ssd1351      | SPI 8-bit  |  31 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Sainsmart 1.8          | sainsmart18       | fb_st7735r      | SPI 8-bit  |  30 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |   5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 |      |
 
 *- I have these displays and the drivers are tested on each release.  
 
