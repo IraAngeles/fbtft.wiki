@@ -9,8 +9,8 @@ Framebuffer Test suite by Geert Uytterhoeven
     make
     ./fbtest --fbdev /dev/fb1
 
-FBTFT image testing
--------------------
+FBTFT release testing
+---------------------
 The displays I own are tested before each new release.  
 I use test scripts from https://github.com/notro/fbtft_test
 
