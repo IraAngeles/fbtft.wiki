@@ -47,13 +47,11 @@ Adafruit 1.8"
 
 Product page: http://www.adafruit.com/products/358
 
-This display has a level shifter that limits the speed. The default in ''fbtft_device'' is 4Mhz as reported by [Kamal](http://www.whence.com/rpi/). But this [article](http://fabienroyer.wordpress.com/2011/05/29/driving-an-adafruit-st7735-tft-display-with-a-netduino/) indicates that 8MHz should be possible (modprobe fbtft_device name=adafruit18fb speed=8000000). I don't have this display myself, so I can't test it.
-
 **Wiring**
 
 Display | Driver gpio name | Raspberry Pi | Remark
 --------|------------------|--------------|-----------------------
-LITE    | led              | GPIO23       | Backlight 
+LITE    | led              | GPIO18       | Backlight 
 MISO    |                  |              | Used by SD-card
 SCK     |                  | SCLK         |
 MOSI    |                  | MOSI         |
@@ -70,21 +68,6 @@ Adafruit 2.2"
 ![Adafruit 2.2](http://www.adafruit.com/images/ID797.jpg)
 
 Product page: http://adafruit.com/products/797
-
-**Device argument: rotate**
-* 0=Normal
-* 1=Rotate clockwise
-* 2=Upside down
-* 3=Rotate counterclockwise
-
-Usage:
-```modprobe fbtft_device name=adafruit22fb rotate=3```
-
-**Device argument: bgr**
-* Swap RED and BLUE color.
-
-Usage:
-```modprobe fbtft_device name=adafruit22fb bgr```
 
 **Wiring**
 
@@ -107,21 +90,6 @@ Sainsmart 1.8"
 
 Product page: http://www.sainsmart.com/arduino-compatibles/module/lcd-module/sainsmart-1-8-spi-lcd-module-with-microsd-led-backlight-for-arduino-mega-atmel-atmega.html
 
-**Device argument: rotate**
-* 0=Normal
-* 1=Rotate clockwise
-* 2=Upside down
-* 3=Rotate counterclockwise
-
-Usage:
-```modprobe fbtft_device name=sainsmart18fb rotate=3```
-
-**Device argument: bgr**
-* Swap RED and BLUE color.
-
-Usage:
-```modprobe fbtft_device name=sainsmart18fb bgr```
-
 **Wiring**
 
 Display | Driver gpio name | Raspberry Pi | Remark
@@ -140,15 +108,6 @@ Sainsmart 3.2"
 ![Sainsmart 3.2](http://www.sainsmart.com/media/catalog/product/cache/1/small_image/125x/9df78eab33525d08d6e5fb8d27136e95/0/1/01_1_14.jpg)
 
 Product page: http://www.sainsmart.com/sainsmart-3-2-tft-lcd-display-touch-panel-pcb-adapter-sd-slot-for-arduino-2560.html
-
-**Device argument: rotate**
-* 0=Normal
-* 1=Rotate clockwise
-* 2=Upside down
-* 3=Rotate counterclockwise
-
-Usage:
-```modprobe fbtft_device name=sainsmart32fb rotate=3```
 
 #### SPI
 Use [SPI interface circuit](SPI-interface-circuit)  
@@ -221,15 +180,6 @@ Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-
 
 Frames per second: 32MHz ~12fps, 16MHz ~7fps
 
-**Device argument: rotate**
-* 0=Normal
-* 1=Rotate clockwise
-* 2=Upside down
-* 3=Rotate counterclockwise
-
-Usage:
-```modprobe fbtft_device name=ili9341fb rotate=3```
-
 [Touchpanel](Touchpanel)
 
 **Wiring**
@@ -242,8 +192,8 @@ SCL     |                  | SCLK         |
 SDI     |                  | MOSI         |
 SDO     |                  | MISO         |
 LCD_CS  |                  | CE0          | LCD controller Chip Select
-RST     | reset            | GPIO23       |
-LED     | led              | GPIO24       | Backlight
+RST     | reset            | GPIO25       |
+LED     | led              | GPIO18       | Backlight
 ADS_CS  |                  | CE1          | Touch controller Chip Select
 ADS_IRQ |                  | GPIOn        | Touch controller IRQ
 
@@ -255,15 +205,6 @@ Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html
 Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf  
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf  
 ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.pdf
-
-**Device argument: rotate**
-* 0=Normal
-* 1=Rotate clockwise
-* 2=Upside down
-* 3=Rotate counterclockwise
-
-Usage:
-```modprobe fbtft_device name=itdb28fb rotate=3```
 
 #### Parallel databus
 
@@ -321,21 +262,6 @@ HY28A
 Product page: http://www.hotmcu.com/28-touch-screen-tft-lcd-with-spi-interface-p-42.html  
 Schematic: http://www.haoyuelectronics.com/ebay/NXP%20LPC1768-Mini-DK/HY28A_SCH.pdf  
 ILI9320 Application Notes: http://www.densitron.com/uploadedFiles/Displays/Support/ILI9320AN_V0.92.pdf  
-
-**Device argument: rotate**
-* 0=Normal
-* 1=Rotate clockwise
-* 2=Upside down
-* 3=Rotate counterclockwise
-
-Usage:
-```modprobe fbtft_device name=hy28afb rotate=3```
-
-**Device argument: bgr**  
-BlueGreenRed instead of RedGreenBlue
-
-Usage:
-```modprobe fbtft_device name=hy28afb bgr```
 
 **Wiring**
 
