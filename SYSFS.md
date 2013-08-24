@@ -6,6 +6,9 @@ Directory: ```/sys/class/graphics/fbX```
 
 Source code: https://github.com/notro/fbtft/blob/master/fbtft-sysfs.c
 
+##### debug
+Enable debug output to kernel log. [More info](Debug)
+
 ##### gamma
 Supported by some drivers. Driver specific, see [Gamma](Gamma)  
 Read:
