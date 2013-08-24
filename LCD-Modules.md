@@ -131,11 +131,8 @@ D_Penirq|                  | GPIOxx       |
 
 #### Parallel databus
 
-**Driver argument: speed**
-* 0=Default, uses fbtft_write_gpio16_wr() (same as flexfb)
-* 1=Slower, uses gpio_set_value() only function
-
-The test was conducted with 150mm (6") jumper wires (```speed=1```). ```speed=0``` gave random glitches and ultimately the display goes white.  
+```name=sainsmart32``` The display was tested with 150mm (6") jumper wires and worked fine.  
+```name=sainsmart32_fast``` gave random glitches and ultimately the display goes white.  
 A big putoff is that the driver uses 50% of the cpu to keep up with a fullscreen movie (using ```top``` it shows as a kworker thread).  
 It should be possible to offload the cpu by using DMA to drive the GPIOs.
 
