@@ -114,7 +114,7 @@ Parameters
   Angle to rotate display counter clockwise: 0, 90, 180, 270
 
 * **bgr**  
-  BGR bit (supported by some drivers). Default is don't touch.
+  Set BGR bit (supported by some drivers). Use if Red and Blue is swapped. Default is don't touch.
 
 * **gpios**  
   Most displays need GPIOs for signaling. To simplify configuration, pins with the same functionality has been given names:
