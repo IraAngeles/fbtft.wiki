@@ -1,4 +1,4 @@
-This is **Work In Progress**.
+**Note:** This is slowly getting out of tune, but the overview still holds true.
 
 
 This is (going to be) a complete walkthrough of the inner workings of the **fbtft** module and driver.
