@@ -18,7 +18,7 @@ sudo modprobe fbtft_device name=ssd1351fb gamma=5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 /bin/echo "5 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 1 1 1 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 3 4 4 4 4 4 4 4 4 4 4 4 4 5 5 5 5 5 5 5 5 5 5 5 5" > /sys/class/graphics/fb1/gamma
 ```
 
-### itdb28fb (ILI9325)
+### fb_ili9325
 This controller has positive and negative Gamma correction values. Ref. [11. Gamma Correction](http://www.adafruit.com/datasheets/ILI9325.pdf)
 
 Gamma string format:  
@@ -67,7 +67,7 @@ convert(d)
 convert(e)
 ```
 
-### ssd1351fb (SSD1351)
+### fb_ssd1351
 This controller has one Grayscale Lookup Table with 63 values. Ref. [10.1.16 Look Up Table for Gray Scale Pulse width (B8h)](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)
 
 To make the table easier to manipulate, the values is relative to the previous value. The values are accumulated when written to the register. Max value is 180 decimal.
