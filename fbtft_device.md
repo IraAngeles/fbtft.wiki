@@ -146,7 +146,7 @@ Parameters
   [More info](FPS)
 
 * **gamma**  
-  String representation of Gamma Curve(s). Driver specific.  
+  String representation of Gamma Curve(s). Driver specific. Not supported by all drivers.  
   [Mode info](Gamma)
 
 * **txbuflen**  
