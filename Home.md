@@ -17,8 +17,6 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
-**Note:** Documentation is in the process of being updated to match the latest release.
-
 Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
