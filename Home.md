@@ -44,14 +44,20 @@ sudo mv /lib/modules/$(uname -r) /lib/modules/$(uname -r).bak
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
 sudo shutdown -r now
 ```
-The move command is needed while we wait for this [issue](https://github.com/Hexxeh/rpi-update/issues/106) to be resolved.
+The move command is needed while we wait for this [issue](https://github.com/Hexxeh/rpi-update/issues/106) to be resolved (only needed when moving from the default kernel to fbtft).
 
 A particular commit can be installed like this (preferred method on a slow network connection: [Use wget/zip instead of Git](https://github.com/Hexxeh/rpi-update/issues/95#issuecomment-22515258)):
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
-* [22-08-2013 - f5fda53ad421799c7266310d87045cab0b525dec](https://github.com/notro/rpi-firmware/commit/f5fda53ad421799c7266310d87045cab0b525dec)
+* [2013-09-03 (761e74acea69c2ae4d503cac8c529273babfef4c)](https://github.com/notro/rpi-firmware/tree/761e74acea69c2ae4d503cac8c529273babfef4c)
+  * fbtft_device: Add support for Freetronics OLED128 module and Tianma TM022HDH26
+  * fb_ssd1351: added chip gpio support (backlight)
+  * ads7846_device: moved to [notro/fbtft_tools](https://github.com/notro/fbtft_tools)
+  * fbtft: add active low backlight pinname: 'led_'
+
+* [2013-08-22 (f5fda53ad421799c7266310d87045cab0b525dec)](https://github.com/notro/rpi-firmware/tree/f5fda53ad421799c7266310d87045cab0b525dec)
   * All drivers have been rewritten (except flexfb). They now contain only LCD Controller specific logic and a default init sequence. fbtft_device contains the display specific information.  
     Show supported displays like this ```sudo modprobe fbtft_device name=list; dmesg | tail -30```
   * **rotate** argument is now a conter clockwise angle: 0, 90, 180, 270
