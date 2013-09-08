@@ -42,4 +42,14 @@ Add to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&a
 
 On Rev. 1 boards use GPIO 21 instead of 27.
 
+### RPi-ShieldBridge
+![RPi-ShieldBridge](http://static2.watterott.com/20110595_1.jpg)
+
+Product page: http://www.watterott.com/en/RPi-ShieldBridge  
+Blog post: http://lallafa.de/blog/2013/07/watterotts-new-rpi-shieldbridge/
+
+**Raspberry Pi to Arduino Shield Bridge**  
+Connect your Arduino Shields with your Raspberry Pi or use our popular MI0283QT- Adapter (2,8“ Color LCD + Touch).  
+OnBoard you find an ATmega328 with preprogrammed Arduino bootloader.
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
