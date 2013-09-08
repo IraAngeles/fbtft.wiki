@@ -10,6 +10,7 @@ Module                                                     | Size |  Res.   |  T
 [ITDB02-2.8](LCD-Modules#itdb02-28)                        | 2.8" | 240x320 | TSC2046 | Par.8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  |
 [HY28A](LCD-Modules#hy28a)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9320](http://www.techtoys.com.hk/Displays/TY240240320/ILI9320.pdf)          | 2mm spaced [headers](http://en.wikipedia.org/wiki/Pin_header)
 [ILSoft OLED](LCD-Modules#ilsoft-oled)                     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
+[Freetronics OLED128](LCD-Modules#freetronics-oled128)    | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 
 [More LCD Modules](More-LCD-Modules)
 
@@ -23,6 +24,7 @@ Adafruit 1.8           | adafruit18        | fb_st7735r      | SPI 8-bit  |     
 Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     |      | 
 Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
 ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |   8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Watterott MI0283QT-2   | mi0283qt-2        | fb_hx8347d      | SPI 8-bit  |     |      |
@@ -298,5 +300,11 @@ SDI     |                  | MOSI         |
 SCK     |                  | SCLK         |
 CS      |                  | CE0          | Chip Select
 RES     | reset            | GPIO24       |
+
+Freetronics OLED128
+-----------
+![OLED](http://cdn.shopify.com/s/files/1/0045/8932/products/OLED128-stripchart_medium.jpg)
+
+Product page: http://www.freetronics.com/products/128x128-pixel-oled-module
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
