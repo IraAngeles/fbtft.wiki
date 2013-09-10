@@ -232,6 +232,82 @@ Currently I don't know if the culprit is the FBTFT driver that uses to much CPU 
 
 Update: Increasing the transmit buffer size, gives a little performance boost.
 
+Testing with DMA support
+------------------------
+After adding experimental DMA support to FBTFT and using a DMA capable SPI master driver.
+
+#### fps=30
+
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+real    0m49.311s
+user    0m12.440s
+sys     0m0.250s
+
+$ top
+Tasks:  70 total,   2 running,  68 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 27.2 us,  7.8 sy,  0.0 ni, 64.6 id,  0.0 wa,  0.0 hi,  0.3 si,  0.0 st
+KiB Mem:    448672 total,   144736 used,   303936 free,    17044 buffers
+KiB Swap:   102396 total,        0 used,   102396 free,    89444 cached
+
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 2756 pi        20   0 57912  14m 6360 R  26.6  3.3   0:03.65 mplayer
+ 2628 root      20   0     0    0    0 S   3.6  0.0   0:00.28 kworker/0:1
+ 2403 root      20   0     0    0    0 S   2.9  0.0   0:00.91 spi0
+```
+
+#### fps=50
+
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+real    0m49.297s
+user    0m12.730s
+sys     0m0.250s
+
+$ top
+Tasks:  70 total,   2 running,  68 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 26.8 us, 10.2 sy,  0.0 ni, 63.1 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+KiB Mem:    448672 total,   145824 used,   302848 free,    17092 buffers
+KiB Swap:   102396 total,        0 used,   102396 free,    90436 cached
+
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 2763 pi        20   0 57912  14m 6360 R  26.3  3.3   0:02.85 mplayer
+ 2628 root      20   0     0    0    0 S   4.9  0.0   0:01.42 kworker/0:1
+ 2403 root      20   0     0    0    0 S   3.6  0.0   0:02.23 spi0
+```
+
+#### fps=100
+
+```text
+$ time mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+real    1m1.249s
+user    0m13.290s
+sys     0m0.300s
+
+$ top
+Tasks:  70 total,   1 running,  69 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 21.7 us, 12.7 sy,  0.0 ni, 65.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+KiB Mem:    448672 total,   145856 used,   302816 free,    17116 buffers
+KiB Swap:   102396 total,        0 used,   102396 free,    90444 cached
+
+  PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND
+ 2770 pi        20   0 57912  14m 6360 D  20.7  3.3   0:02.38 mplayer
+ 2771 root      20   0     0    0    0 D   6.1  0.0   0:00.37 kworker/0:0
+ 2403 root      20   0     0    0    0 D   4.2  0.0   0:03.89 spi0
+```
+
+#### DMA Conclusion
+
+```text
+ fps     real        idle   txbuflen
+-------------------------------------
+  30     49.311s      64     4096
+  50     49.297s      63     4096
+ 100    1m1.249s      65     4096
+```
+
+There is still a bottleneck somewhere.
+
 To be continued...
 
 Detailed walkthrough
