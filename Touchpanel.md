@@ -205,6 +205,16 @@ export SDL_MOUSEDEV=$TSLIB_TSDEVICE
 * http://www.thefanclub.co.za/how-to/how-ubuntu-1204-touchscreen-calibration
 * https://www.alwaysinnovating.com/wiki/index.php/Touchscreen_calibration
 
+### Using the touchscreen within your own programs outside of X
+![Simple Draw program](http://marks-space.com/wp-content/uploads/2013/09/touch1_tiny.png)
+
+
+To accept input from a touchscreen we have to use the event interface of the Linux input system.
+We use the ioctl capabilities of the event interface, in addition to the normal read and write calls to get information from the touchscreen.
+The URL below explains how to use the touchscreen within your own programs using C as well as writing  directly to the framebuffer. It also includes example code.
+
+* http://marks-space.com/2013/09/07/programming-a-touchscreen-on-the-raspberry-pi
+
 
 ## References
 * ![wikipedia](https://www.dokuwiki.org/lib/images/interwiki/wp.gif)[Resistive touchscreen](http://en.wikipedia.org/wiki/Resistive_touchscreen)
