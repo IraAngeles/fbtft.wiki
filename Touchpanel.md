@@ -15,7 +15,7 @@ sudo modprobe ads7846_device (use the same arguments as in the examples, except 
 
  xinput and evtest
 ------------------
-inxput and evtest is not installed by default
+xinput and evtest is not installed by default
 ```text
 sudo apt-get -y install xinput evtest
 ```
