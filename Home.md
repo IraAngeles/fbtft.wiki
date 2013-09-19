@@ -21,7 +21,7 @@ Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
 
-[rpi-update](https://github.com/Hexxeh/rpi-update) is used to install this kernel. Thanks to straccio for the [idea](https://github.com/notro/fbtft/issues/32).  
+[rpi-update](https://github.com/Hexxeh/rpi-update) is used to install this kernel. Thanks to _straccio_ for the [idea](https://github.com/notro/fbtft/issues/32).  
 To use rpi-update it has to be the latest version (auto updating doesn't work, since it overwrites the REPO_URI variable):
 ```bash
 sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
