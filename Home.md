@@ -51,6 +51,29 @@ A particular commit can be installed like this (preferred method on a slow netwo
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
+* [2013-09-18 (bf227f608bfefb6d8046b3b841d07066c26367e4)](https://github.com/notro/rpi-firmware/tree/bf227f608bfefb6d8046b3b841d07066c26367e4)  
+  * fbtft: fix performance debug output
+  * flexfb: add 9-bit SPI emulation support
+  * fb_watterott: add support for mi0283qt-v2
+  * fbtft: experimental DMA support
+  * fbtft: turn off backlight before device removal
+
+  Thanks to Derek Campbell (guzunty) there is now experimental DMA support for SPI in FBTFT.  
+  The CPU runs much lighter using DMA ([test](https://github.com/notro/fbtft/wiki/FPS#testing-with-dma-support)).  
+  If you run your display at max speed, you might need to lower that, because of less latency (time for the controller to catch up).  
+  Because it's experimental, DMA has to be enabled (this command won't take effect if fbtft is already loaded):
+  ```text
+  sudo modprobe fbtft dma
+  ```
+  
+  Verify that DMA is enabled by looking at the dmesg output (will say _4KiB buffer memory_ if DMA is not enabled):
+  ```text
+  dmesg
+    graphics fb1: fb_ili9320 frame buffer, 320x240, 150 KiB video memory, 4 KiB DMA buffer memory, fps=20, spi0.0 at 32 MHz
+  ```
+
+  To make DMA work, a DMA capable SPI master driver was needed. Luckily Martin Sperl has made one. I have [forked](https://github.com/notro/spi-bcm2708) that driver and made some changes.
+
 * [2013-09-03 (761e74acea69c2ae4d503cac8c529273babfef4c)](https://github.com/notro/rpi-firmware/tree/761e74acea69c2ae4d503cac8c529273babfef4c)
   * fbtft_device: Add support for Freetronics OLED128 module and Tianma TM022HDH26
   * fb_ssd1351: added chip gpio support (backlight)
