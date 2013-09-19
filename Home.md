@@ -27,6 +27,11 @@ To use rpi-update it has to be the latest version (auto updating doesn't work, s
 sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
 ```
 
+Because of an [issue](https://github.com/Hexxeh/rpi-update/issues/106), the following command is needed when going from the vanilla kernel to this kernel (not needed on subsequent notro/rpi-firmware updates):
+```text
+sudo mv /lib/modules/$(uname -r) /lib/modules/$(uname -r).bak
+```
+
 Remember to expand the filesystem if you haven't done so
 ```bash
 sudo raspi-config
@@ -40,12 +45,9 @@ sudo nano /etc/modprobe.d/raspi-blacklist.conf
 
 **Install**
 ```bash
-sudo mv /lib/modules/$(uname -r) /lib/modules/$(uname -r).bak
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
 sudo shutdown -r now
 ```
-The move command is needed while we wait for this [issue](https://github.com/Hexxeh/rpi-update/issues/106) to be resolved (only needed when moving from the default kernel to fbtft).
-
 A particular commit can be installed like this (preferred method on a slow network connection: [Use wget/zip instead of Git](https://github.com/Hexxeh/rpi-update/issues/95#issuecomment-22515258)):
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
