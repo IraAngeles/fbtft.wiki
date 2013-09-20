@@ -2,13 +2,16 @@ This is a step-by-step guide showing how to add and compile a new FBTFT driver i
 
 **This doesn't work with the** ```rpi-update``` **release**. See [issue](https://github.com/notro/fbtft/issues/38)
 
-This guide can also be used to get the latest driver update, if a new image hasn't been released yet. Follow the guide and skip the example driver.
+This guide can also be used to get the latest driver update, if a new image hasn't been released yet.  
+Follow the guide and skip the example driver.
+
+See this for an overview: [How-it-works](How-it-works)
 
 If you want to contribute code, see [Submitting patches](Development#submitting-patches)
 
-Boot with latest FBTFT image.
+Boot with the latest FBTFT image.
 
-Expand root file system size.
+Expand the root file system size.
 ```text
 sudo raspi-config
 # expand_rootfs
