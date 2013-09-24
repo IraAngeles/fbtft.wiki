@@ -4,6 +4,9 @@ Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
 ### 2.8" TFT + Touch Shield Board
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=48956
 
+### Guzunty LCD Driver Daughterboard
+Product page: https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard
+
 ### ITEAD Raspberry PI LCD Adapter Kit
 Product page: http://imall.iteadstudio.com/im130425001.html  
 Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
