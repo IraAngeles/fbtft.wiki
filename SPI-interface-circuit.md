@@ -2,6 +2,8 @@ This is an interface circuit for connecting a parallel interface LCD display wit
 
 The circuit is based on SpriteMods [circuit](http://spritesmods.com/?art=spitft&page=2).
 
+Alternative interface circuit: [Guzunty](https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard)
+
 **8-bit bus**  
 Connect STR to Q2  
 Skip second 74HC4094
