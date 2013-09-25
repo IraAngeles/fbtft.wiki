@@ -121,7 +121,7 @@ Use [SPI interface circuit](SPI-interface-circuit)
 Display | Driver gpio name | Raspberry Pi | Remark
 --------|------------------|--------------|-----------------------
 GND     |                  | GND          |
-VCC     |                  | 3.3V         |
+VCC     |                  | 5.0V         |
 RS      | dc               | GPIO24       | Command/data
 RESET   | reset            | GPIO25       |
 LED-A   | led              | 3.3V         | Backlight draws ~50mA
