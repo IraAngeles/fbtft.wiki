@@ -187,5 +187,8 @@ Using the Adafruit 2.2" display as an example
 If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
 For the Raspberry Pi, the [Other projects](http://www.raspberrypi.org/phpBB3/viewforum.php?f=41) forum can be used to discuss these kinds of displays.
 
+If you want to help out with my cost for displays and other accessories related to this project
+
+<a href='http://www.pledgie.com/campaigns/22319'><img alt='Click here to lend your support to: FBTFT and make a donation at www.pledgie.com !' src='http://www.pledgie.com/campaigns/22319.png?skin_name=chrome' border='0' /></a>
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Home)
