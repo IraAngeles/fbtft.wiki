@@ -157,7 +157,7 @@ Using the Adafruit 2.2" display as an example
    con2fbmap 1 1
   ```
 
-#### Make it permanent
+#### Make it permanent (Debian)
 * **Driver**  
    Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
    ```text
@@ -183,6 +183,18 @@ Using the Adafruit 2.2" display as an example
    fbcon=map:10
    ```
    For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
+
+#### Make it permanent (Arch Linux)
+* **Driver**  
+   Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)
+   ```text
+   fbtft_device
+   ```
+   Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)
+   ```text
+    options fbtft_device name=adafruit22
+   ```
+
 
 If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
 For the Raspberry Pi, the [Other projects](http://www.raspberrypi.org/phpBB3/viewforum.php?f=41) forum can be used to discuss these kinds of displays.
