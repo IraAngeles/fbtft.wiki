@@ -43,3 +43,13 @@ Forum posts
 * http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=46501
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=More_LCD_Modules)
+
+
+# Drivers in forked repos
+
+ST7565
+------
+
+Commit: https://github.com/zanaster/fbtft/commit/3fd31cdcba9021575cd911ba329b9c5904ac726f  
+Blog post: http://zanaster.blogspot.no/2013/10/linux-driver-for-st7565.html
+
