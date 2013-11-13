@@ -53,3 +53,9 @@ ST7565
 Commit: https://github.com/zanaster/fbtft/commit/3fd31cdcba9021575cd911ba329b9c5904ac726f  
 Blog post: http://zanaster.blogspot.no/2013/10/linux-driver-for-st7565.html
 
+
+SSD1331 binocular display driver
+--------------------------------
+
+Commit: https://github.com/asmecher/fbtft/commit/0283653dae7ac21f2961420253d3d77ed7fe8ad9  
+Blog post: http://cassettepunk.com/blog/2013/11/12/view-master-video-player-hacking/
