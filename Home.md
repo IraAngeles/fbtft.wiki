@@ -26,11 +26,6 @@ To use rpi-update it has to be the latest version (auto updating doesn't work, s
 sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
 ```
 
-Because of an [issue](https://github.com/Hexxeh/rpi-update/issues/106), the following command is needed when going from the vanilla kernel to this kernel (not needed on subsequent notro/rpi-firmware updates):
-```text
-sudo mv /lib/modules/$(uname -r) /lib/modules/$(uname -r).bak
-```
-
 Remember to expand the filesystem if you haven't done so
 ```bash
 sudo raspi-config
@@ -51,6 +46,11 @@ A particular commit can be installed like this (preferred method on a slow netwo
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
+
+* [2013-11-18 (d0f11a458c49057afd8e069f83da2ad029b70c82)](https://github.com/notro/rpi-firmware/commit/d0f11a458c49057afd8e069f83da2ad029b70c82)  
+  * fb_ssd1306: add support for Adafruit OLED 1.3"
+  * fb_ili9340: add support for the new Adafruit 2.2" display
+  * Enable console rotation support (fbcon=rotate:1)
 
 * [2013-09-18 (bf227f608bfefb6d8046b3b841d07066c26367e4)](https://github.com/notro/rpi-firmware/tree/bf227f608bfefb6d8046b3b841d07066c26367e4)  
   * fbtft: fix performance debug output
