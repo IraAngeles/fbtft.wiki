@@ -48,7 +48,7 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 ```
 
 * [2013-11-18 (d0f11a458c49057afd8e069f83da2ad029b70c82)](https://github.com/notro/rpi-firmware/commit/d0f11a458c49057afd8e069f83da2ad029b70c82)  
-  * fb_ssd1306: add support for Adafruit OLED 1.3"
+  * fb_ssd1306: add support for Adafruit OLED 1.3" monochrome display
   * fb_ili9340: add support for the new Adafruit 2.2" display
   * Enable console rotation support (fbcon=rotate:1)
 
