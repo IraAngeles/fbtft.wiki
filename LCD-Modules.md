@@ -18,12 +18,14 @@ Module                                                     | Size |  Res.   |  T
 
 #### FBTFT devices
 
-Module                 | Device            | Driver          | Interface  | FPS | Test*| Note
+Module                 | Device            | Driver          | Interface  | FPS*| Test*| Note
 -----------------------|-------------------|-----------------|------------|-----|------|------------
 Generic driver         | flexfb            | [flexfb](flexfb)| SPI 8-bit  |     |      |
 Generic driver         | flexpfb           | flexfb          | Parallel   |     |      |
+Adafruit 1.3           | adafruit13m       | fb_ssd1306      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Adafruit 1.8           | adafruit18        | fb_st7735r      | SPI 8-bit  |     |      |
 Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     |      | 
+Adafruit 2.2 new       | adafruit22a       | fb_ili9340      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
@@ -37,7 +39,7 @@ Sainsmart 1.8          | sainsmart18       | fb_st7735r      | SPI 8-bit  |  30 
 Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |   5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 |      |
 
-*- I have these displays and the drivers are tested on each release.  
+*- I have these displays available for testing.  
 
 [FPS](FPS) is measured using [debug](Debug) output ```modprobe fbtft_device name=... debug=$((1<<5))```.  
 Run a few seconds of a full screen movie, then ```dmesg```  
