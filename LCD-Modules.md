@@ -2,17 +2,21 @@ Module                                                     | Size |  Res.   |  T
 -----------------------------------------------------------|------|---------|---------|-----------|--------------|------------
 [Adafruit 1.3 OLED](LCD-Modules#adafruit-13-monochrome)    | 1.3" | 128x64  |         | SPI 8-bit | [SSD1306](http://www.adafruit.com/datasheets/SSD1306.pdf)  | Monochrome
 [Adafruit 1.8](LCD-Modules#adafruit-18)                    | 1.8" | 128x160 |         | SPI 8-bit | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  |
-[Adafruit 2.2 new](LCD-Modules#adafruit-22-new)            | 2.2" | 240x320 |         | SPI 8-bit | [ILI9340](http://www.adafruit.com/datasheets/ILI9340.pdf)  |
-[Adafruit 2.2](LCD-Modules#adafruit-22)                    | 2.2" | 220x176 |         | SPI 9-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  |
+[Adafruit 2.2](LCD-Modules#adafruit-22)                    | 2.2" | 240x320 |         | SPI 8-bit | [ILI9340](http://www.adafruit.com/datasheets/ILI9340.pdf)  |
 [Sainsmart 1.8](LCD-Modules#sainsmart-18)                  | 1.8" | 128x160 |         | SPI 8-bit | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  | No backlight control, always on
 [Sainsmart 3.2](LCD-Modules#sainsmart-32)                  | 3.2" | 240x320 | ADS7843 | Par.16-bit| [SSD1289](SSD1289)  |
 [Nokia 5110/3310](LCD-Modules#nokia-51103310)              | 1.5" |  84x48  |         | SPI 8-bit | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Monochrome
-[Watterott MI0283QT-2](LCD-Modules#watterott-mi0283qt-2)   | 2.8" | 240x320 |    ?    | SPI 8-bit | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
 [Watterott MI0283QT-9A](LCD-Modules#watterott-mi0283qt-9a) | 2.8" | 240x320 | ADS7846 | SPI 9-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  | Issue: [Touch breaks display](http://www.raspberrypi.org/phpBB3/viewtopic.php?p=392342#p392342)
 [ITDB02-2.8](LCD-Modules#itdb02-28)                        | 2.8" | 240x320 | TSC2046 | Par.8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  |
 [HY28A](LCD-Modules#hy28a)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9320](http://www.techtoys.com.hk/Displays/TY240240320/ILI9320.pdf)          | 2mm spaced [headers](http://en.wikipedia.org/wiki/Pin_header)
 [ILSoft OLED](LCD-Modules#ilsoft-oled)                     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
-[Freetronics OLED128](LCD-Modules#freetronics-oled128)    | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
+[Freetronics OLED128](LCD-Modules#freetronics-oled128)     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
+
+#### Discontinued products
+Module                                                     | Size |  Res.   |  Touch  | Interface | Controller   | Note
+-----------------------------------------------------------|------|---------|---------|-----------|--------------|------------
+[Adafruit 2.2](LCD-Modules#adafruit-22-old)                | 2.2" | 220x176 |         | SPI 9-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  |
+[Watterott MI0283QT-2](LCD-Modules#watterott-mi0283qt-2)   | 2.8" | 240x320 |    ?    | SPI 8-bit | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
 
 [More LCD Modules](More-LCD-Modules)
 
@@ -93,8 +97,8 @@ VCC     |                  | 3.3V         |
 GND     |                  | GND          |
 
 
-Adafruit 2.2" new
------------------
+Adafruit 2.2"
+-------------
 ![Adafruit 2.2](http://www.adafruit.com/images/1480.jpg)
 
 Product page: http://www.adafruit.com/products/1480
@@ -115,8 +119,8 @@ VIN     |                  | 3.3V         |
 GND     |                  | GND          |
 
 
-Adafruit 2.2"
--------------
+Adafruit 2.2" old
+-----------------
 ![Adafruit 2.2](http://www.adafruit.com/images/ID797.jpg)
 
 Product page: http://adafruit.com/products/797
