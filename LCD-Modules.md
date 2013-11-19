@@ -44,6 +44,26 @@ Run a few seconds of a full screen movie, then ```dmesg```
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
 
 
+Adafruit 1.3" monochrome
+------------------------
+![Adafruit 1.3](http://www.adafruit.com/images/938.jpg)
+
+Product page: http://www.adafruit.com/products/1480
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+Data    |                  | MOSI         |
+ClK     |                  | SCLK         |
+DC      | dc               | GPIO24
+Rst     | reset            | GPIO25       |
+CS      |                  | CE0          | Chip Select
+3V3     |                  |              | 3.3V out
+Vin     |                  | 5.0V         |
+GND     |                  | GND          |
+
+
 Adafruit 1.8"
 -------------
 ![Adafruit 1.8](http://adafruit.com/images/18tftbob.jpg)
@@ -63,6 +83,28 @@ CARD_CS |                  |              | microSD Chip Select
 D/C     | dc               | GPIO24       |
 RESET   | reset            | GPIO25       |
 VCC     |                  | 3.3V         |
+GND     |                  | GND          |
+
+
+Adafruit 2.2" new
+-----------------
+![Adafruit 2.2](http://www.adafruit.com/images/1480.jpg)
+
+Product page: http://www.adafruit.com/products/1480
+
+**Wiring**
+
+Display | Driver gpio name | Raspberry Pi | Remark
+--------|------------------|--------------|-----------------------
+BL      | led              | GPIO18       |
+SCK     |                  | SCLK         |
+MISO    |                  |              | Used by SD-card
+MOSI    |                  | MOSI         |
+CS      |                  | CE0          | Chip Select
+SDCS    |                  |              | SD-card Chip Select
+RST     | reset            | GPIO25       |
+D/C     | dc               | GPIO24
+VIN     |                  | 3.3V         |
 GND     |                  | GND          |
 
 
