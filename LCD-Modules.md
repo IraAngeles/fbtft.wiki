@@ -43,6 +43,7 @@ Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 
 
 [FPS](FPS) is measured using [debug](Debug) output ```modprobe fbtft_device name=... debug=$((1<<5))```.  
 Run a few seconds of a full screen movie, then ```dmesg```  
+With the experimental DMA mode, these numbers can be almost doubled on SPI displays.  
 
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
