@@ -1,6 +1,8 @@
 Module                                                     | Size |  Res.   |  Touch  | Interface | Controller   | Note
 -----------------------------------------------------------|------|---------|---------|-----------|--------------|------------
+[Adafruit 1.3 OLED](LCD-Modules#adafruit-13-monochrome)    | 1.3" | 128x64  |         | SPI 8-bit | [SSD1306](http://www.adafruit.com/datasheets/SSD1306.pdf)  | Monochrome
 [Adafruit 1.8](LCD-Modules#adafruit-18)                    | 1.8" | 128x160 |         | SPI 8-bit | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  |
+[Adafruit 2.2 new](LCD-Modules#adafruit-22-new)            | 2.2" | 240x320 |         | SPI 8-bit | [ILI9340](http://www.adafruit.com/datasheets/ILI9340.pdf)  |
 [Adafruit 2.2](LCD-Modules#adafruit-22)                    | 2.2" | 220x176 |         | SPI 9-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  |
 [Sainsmart 1.8](LCD-Modules#sainsmart-18)                  | 1.8" | 128x160 |         | SPI 8-bit | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  | No backlight control, always on
 [Sainsmart 3.2](LCD-Modules#sainsmart-32)                  | 3.2" | 240x320 | ADS7843 | Par.16-bit| [SSD1289](SSD1289)  |
