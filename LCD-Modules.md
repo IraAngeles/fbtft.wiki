@@ -42,6 +42,7 @@ ILSoft OLED            | pioled            | fb_ssd1351      | SPI 8-bit  |  31 
 Sainsmart 1.8          | sainsmart18       | fb_st7735r      | SPI 8-bit  |  30 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |   5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 |      |
+                       | ssd1331           | fb_ssd1331      |            |     |      |
 
 *- I have these displays available for testing.  
 
