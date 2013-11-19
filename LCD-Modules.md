@@ -54,6 +54,8 @@ Adafruit 1.3" monochrome
 
 Product page: http://www.adafruit.com/products/1480
 
+The display is monochrome, but the driver is implemented as RGB565 so it can be used as a console.
+
 **Wiring**
 
 Display | Driver gpio name | Raspberry Pi | Remark
