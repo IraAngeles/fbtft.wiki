@@ -1,5 +1,14 @@
 This explains how to get a boot splash image using plymouth with FBTFT on Raspian.
 
+Note: INITRD support is needed (not the default on raspberrypi/linux@rpi-3.6.y):
+```text
+$ uname -r
+3.10.19+
+
+$ zgrep INITRD /proc/config.gz
+CONFIG_BLK_DEV_INITRD=y
+```
+
 
 ### Prerequisites
 
