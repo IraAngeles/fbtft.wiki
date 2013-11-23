@@ -1,5 +1,7 @@
 This explains how to get a boot splash image using plymouth with FBTFT on Raspian.
 
+[Video: Bootsplash using Plymouth on HY28A display](http://www.youtube.com/watch?v=rrgppxLKfkg)
+
 Note: INITRD support is needed (not the default on raspberrypi/linux@rpi-3.6.y):
 ```text
 $ uname -r
