@@ -12,7 +12,7 @@ sudo apt-get install plymouth-drm
 
 Make initramfs image
 ```text
-sudo update-initramfs -v -c -k $(uname -r)
+sudo update-initramfs -c -k $(uname -r)
 ```
 
 Tell the bootloader to use the generated image. Add to */boot/config.txt*:
@@ -79,9 +79,9 @@ Set theme
 sudo plymouth-set-default-theme joy
 ```
 
-Update initramfs
+Update initramfs (add -v to get more info)
 ```text
-sudo update-initramfs -v -u
+sudo update-initramfs -u
 ```
 
 Add to */boot/cmdline.txt* (all in one line)
