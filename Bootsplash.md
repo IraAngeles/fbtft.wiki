@@ -116,6 +116,9 @@ plymouth.ignore-serial-consoles  |
 
 Reboot
 
+**Alternative solutions:**  
+* http://blog.sheasilverman.com/2013/09/adding-a-startup-movie-to-your-raspberry-pi/
+* http://www.edv-huber.com/index.php/problemloesungen/15-custom-splash-screen-for-raspberry-pi-raspbian
 
 **Links:**  
 * http://www.freedesktop.org/wiki/Software/Plymouth/
