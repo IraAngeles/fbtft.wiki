@@ -1,0 +1,165 @@
+This explains how to get a boot splash image using plymouth with FBTFT on Raspian.
+
+
+### Prerequisites
+
+Install plymouth framebuffer support (/usr/lib/arm-linux-gnueabihf/plymouth/renderers/frame-buffer.so):
+```text
+sudo apt-get install plymouth-drm
+```
+
+### Setup initramfs
+
+Make initramfs image
+```text
+sudo update-initramfs -v -c -k $(uname -r)
+```
+
+Tell the bootloader to use the generated image. Add to */boot/config.txt*:
+```text
+initramfs initrd.img-3.10.19+
+```
+
+
+### Setup loading of fbtft modules
+
+#### spi_bcm2708
+
+We need to be sure that the SPI master is available before fbtft_device is loaded.
+
+*/etc/initramfs-tools/scripts/init-top/spi*
+```text
+#!/bin/sh
+
+modprobe spi_bcm2708
+```
+Make the script executable:
+```text
+sudo chmod +x /etc/initramfs-tools/scripts/init-top/spi
+```
+
+#### fbtft modules
+
+List the modules that should be included and loaded.
+
+*/etc/initramfs-tools/modules*
+```text
+spi_bcm2708
+fbtft
+fbtft_device name=hy28a verbose=0
+fb_ili9320
+```
+Even though spi_bcm2708 is loaded earlier, we need it here so the module is included in the initramfs image.
+
+
+### Plymouth
+
+Tell plymouth to use /dev/fb1:
+```text
+echo "export FRAMEBUFFER=/dev/fb1" | sudo tee /etc/initramfs-tools/conf.d/fb1
+```
+
+List plymouth themes
+```text
+$ plymouth-set-default-theme --list
+details
+fade-in
+glow
+joy
+script
+solar
+spacefun
+spinfinity
+spinner
+text
+```
+
+Set theme
+```text
+sudo plymouth-set-default-theme joy
+```
+
+Update initramfs
+```text
+sudo update-initramfs -v -u
+```
+
+Add to */boot/cmdline.txt* (all in one line)
+```text
+fbcon=map:10 splash quiet plymouth.ignore-serial-consoles
+```
+
+```text
+Parameter                        | Description
+---------------------------------|-----------------------------------------------
+fbcon=map:10                     | Console: try /dev/fb1 first, then /dev/fb0
+splash                           | Show splash
+quiet                            | Don't show boot messages (errors will show)
+plymouth.ignore-serial-consoles  |   
+```
+
+
+Reboot
+
+
+**Links:**  
+* http://www.freedesktop.org/wiki/Software/Plymouth/
+* https://wiki.debian.org/plymouth
+* https://wiki.ubuntu.com/Plymouth#Debugging
+* https://wiki.debian.org/initramfs
+* https://wiki.debian.org/InitramfsDebug
+* Plymouth theming guide: http://brej.org/blog/?p=158
+
+
+### Debugging
+
+/init (*/usr/share/initramfs-tools/init*) is the first script that is executed in the image.
+
+plymouthd is started during premount (scripts/init-premount/plymouth)
+
+**List the initramfs files**  
+```text
+lsinitramfs /boot/initrd.img-3.10.19+
+```
+
+**Source directories**
+
+These directories are used to populate the image
+```text
+/usr/share/initramfs-tools
+/etc/initramfs-tools
+```
+
+**Debug shell**
+
+Drop into a shell during initramfs script execution: add to cmdline.txt: ```break={top,premount,bottom}```
+
+
+**Plymouth debug log**
+
+Add ```plymouth:debug``` to cmdline.txt  
+Result in: /var/log/plymouth-debug.log
+
+
+**initramfs debug output**
+
+cmdline.txt: add ```debug``` and remove ```splash quiet```
+
+
+**initramfs debug info to the kernel log**
+
+Change */usr/share/initramfs-tools/scripts/functions*
+```text
+_log_msg()
+ {
+         if [ "$quiet" = "y" ]; then return; fi
+-        printf "$@"
++        printf "$@" > /dev/kmsg
+ }
+ 
+ log_success_msg()
+```
+Add ```debug``` to cmdline.txt
+
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Bootsplash)
