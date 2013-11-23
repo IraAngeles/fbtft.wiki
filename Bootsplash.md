@@ -180,4 +180,11 @@ _log_msg()
 Add ```debug``` to cmdline.txt
 
 
+This shows that the initramfs has been received by the kernel:
+```text
+[    0.569908] Trying to unpack rootfs image as initramfs...
+[    1.526456] Freeing initrd memory: 7816K (db84d000 - dbfef000)
+```
+
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Bootsplash)
