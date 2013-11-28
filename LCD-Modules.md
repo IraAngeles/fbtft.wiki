@@ -249,7 +249,7 @@ LCD_CS  |                  | CE0          | LCD controller Chip Select
 RST     | reset            | GPIO25       |
 LED     | led              | GPIO18       | Backlight
 ADS_CS  |                  | CE1          | Touch controller Chip Select
-ADS_IRQ |                  | GPIOn        | Touch controller IRQ
+ADS_IRQ |                  | GPIO17       | Touch controller IRQ
 
 ITDB02-2.8
 ----------
