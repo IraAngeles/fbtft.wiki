@@ -24,3 +24,6 @@ sainsmart18       | fb_st7735r      | ![ok](http://icons.iconarchive.com/icons/f
 sainsmart32_spi   | fb_ssd1289      |                                                                               |
 sainsmart32       | fb_ssd1289      |                                                                               |
 ssd1331           | fb_ssd1331      |                                                                               |
+
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=BeagleBoneBlack)
