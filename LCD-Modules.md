@@ -255,7 +255,7 @@ ITDB02-2.8
 ----------
 ![ITDB02-2.8](http://imall.iteadstudio.com/media/catalog/product/cache/1/small_image/170x/9df78eab33525d08d6e5fb8d27136e95/i/m/im120419009_3.jpg)
 
-Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419009.html  
+Product page: http://imall.iteadstudio.com/itdb02-2-8.html
 Datasheet: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_IM120419009_ITDB02_2.8.pdf  
 Schematic: ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/SCH_IM120419009_ITDB02_2.8.pdf  
 ILI9325 Application Notes: http://icbank.com/data/ICBShop/board/ILI9325AN_V0.22.pdf
