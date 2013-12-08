@@ -20,18 +20,18 @@ Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
 
-[rpi-update](https://github.com/Hexxeh/rpi-update) is used to install this kernel. Thanks to _straccio_ for the [idea](https://github.com/notro/fbtft/issues/32).  
-To use rpi-update it has to be the latest version (auto updating doesn't work, since it overwrites the REPO_URI variable):
+[rpi-update](https://github.com/Hexxeh/rpi-update) is used to install this kernel.  
+It must have REPO_URI support (auto updating doesn't work, since it overwrites the REPO_URI variable):
 ```bash
 sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
 ```
 
-Remember to expand the filesystem if you haven't done so
+Raspian: Remember to expand the filesystem if you haven't done so
 ```bash
 sudo raspi-config
 ```
 
-If you use raspian and need SPI, remember to enable it
+Raspian: Remember to enable SPI if needed
 ```bash
 # remove or comment out the spi blacklist line
 sudo nano /etc/modprobe.d/raspi-blacklist.conf
@@ -46,6 +46,11 @@ A particular commit can be installed like this (preferred method on a slow netwo
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
+
+* [2013-12-08 (2dfaecfd1bfd3237f73b3da16464569b408c3fc5)](https://github.com/notro/rpi-firmware/commit/2dfaecfd1bfd3237f73b3da16464569b408c3fc5)  
+  * Moved to Linux version 3.10
+  * fbtft_device: add hy28b support
+  * Add support for S6D1121
 
 * [2013-11-18 (d0f11a458c49057afd8e069f83da2ad029b70c82)](https://github.com/notro/rpi-firmware/commit/d0f11a458c49057afd8e069f83da2ad029b70c82)  
   * fb_ssd1306: add support for Adafruit OLED 1.3" monochrome display
