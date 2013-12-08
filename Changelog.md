@@ -90,3 +90,5 @@ Images
   * spidevices - add module argument: verbose
 * [2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   First image released
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Changelog)
