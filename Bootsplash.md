@@ -11,11 +11,6 @@ $ zgrep INITRD /proc/config.gz
 CONFIG_BLK_DEV_INITRD=y
 ```
 
-Currently, the _next_ branch is needed for initrd support:
-```text
-sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=next rpi-update
-```
-
 ### Prerequisites
 
 Install plymouth framebuffer support (/usr/lib/arm-linux-gnueabihf/plymouth/renderers/frame-buffer.so):
