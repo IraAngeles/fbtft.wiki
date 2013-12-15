@@ -71,7 +71,7 @@ mkdir build
 cd build/
 cmake ..
 make
-sudo install fbcp /usr/bin/fbcp
+sudo install fbcp /usr/local/bin/fbcp
 ```
 
 Load drivers and fbcp
