@@ -100,4 +100,29 @@ Dec 15 17:38:07 raspberrypi fbcp[4836]: Primary display is 720 x 480
 Dec 15 17:38:07 raspberrypi fbcp[4836]: Second display is 480 x 320 16bps
 ```
 
+### Watch Youtube
+Using fbcp
+
+Install
+```text
+sudo apt-get install youtube-dl
+# Do this twice
+sudo youtube-dl -U
+sudo youtube-dl -U
+
+sudo apt-get install python-setuptools
+sudo easy_install whitey
+```
+
+Play
+```text
+yt --player omxplayer
+```
+
+Refs:
+* https://pypi.python.org/pypi/whitey
+* http://www.raspians.com/Knowledgebase/how-to-watch-youtube-on-the-raspberry-pi/
+* /usr/local/lib/python2.7/dist-packages/whitey-0.4-py2.7.egg/yt/
+
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Framebuffer_use)
