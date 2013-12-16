@@ -60,6 +60,7 @@ If a keyboard is plugged in after power on, a reboot may be necessary.
 By mirroring ```/dev/fb0``` onto ```/dev/fb1```, we can take advantage of the GPU for hardware accelrated video playback.  
 fbcp takes a snapshot of /dev/fb0, copies it to /dev/fb1 and waits 25ms before repeating.  
 Snapshotting takes ~10ms and with a 25ms delay it gives roughly 1000/(10+25) = 28fps  
+CPU usage: ~2%
 Note: Snapshot and /dev/fb1 driver refresh is not syncronized.
 
 Install fbcp
