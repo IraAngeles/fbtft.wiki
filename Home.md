@@ -47,6 +47,9 @@ A particular commit can be installed like this (preferred method on a slow netwo
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
+* [2013-12-14 (afe7e2abbf5cd7b8a25931e0eb2ca52a42bab7f6)](https://github.com/notro/rpi-firmware/commit/afe7e2abbf5cd7b8a25931e0eb2ca52a42bab7f6)  
+  * add tinylcd35 support
+
 * [2013-12-08 (2dfaecfd1bfd3237f73b3da16464569b408c3fc5)](https://github.com/notro/rpi-firmware/commit/2dfaecfd1bfd3237f73b3da16464569b408c3fc5)  
   * Moved to Linux version 3.10
   * fbtft_device: add hy28b support
