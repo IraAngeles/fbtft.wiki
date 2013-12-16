@@ -8,15 +8,18 @@ Module                                                     | Size |  Res.   |  T
 [Nokia 5110/3310](LCD-Modules#nokia-51103310)              | 1.5" |  84x48  |         | SPI 8-bit | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Monochrome
 [Watterott MI0283QT-9A](LCD-Modules#watterott-mi0283qt-9a) | 2.8" | 240x320 | ADS7846 | SPI 9-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  | Issue: [Touch breaks display](http://www.raspberrypi.org/phpBB3/viewtopic.php?p=392342#p392342)
 [ITDB02-2.8](LCD-Modules#itdb02-28)                        | 2.8" | 240x320 | TSC2046 | Par.8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  |
-[HY28A](LCD-Modules#hy28a)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9320](http://www.techtoys.com.hk/Displays/TY240240320/ILI9320.pdf)          | 2mm spaced [headers](http://en.wikipedia.org/wiki/Pin_header)
+[HY28B](LCD-Modules#hy28b)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  | 2mm spaced [headers](http://en.wikipedia.org/wiki/Pin_header)
 [ILSoft OLED](LCD-Modules#ilsoft-oled)                     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 [Freetronics OLED128](LCD-Modules#freetronics-oled128)     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
+[tinylcd.com 3.5" display](LCD-Modules#tinylcd35)          | 3.5" | 320x480 |         | SPI 8-bit |   | 
+
 
 #### Discontinued products
 Module                                                     | Size |  Res.   |  Touch  | Interface | Controller   | Note
 -----------------------------------------------------------|------|---------|---------|-----------|--------------|------------
 [Adafruit 2.2](LCD-Modules#adafruit-22-old)                | 2.2" | 220x176 |         | SPI 9-bit | [HX8340bn](ftp://imall.iteadstudio.com/IM120419002_ITDB02_2.2SP/DS_HX8340-B_N.pdf)  |
 [Watterott MI0283QT-2](LCD-Modules#watterott-mi0283qt-2)   | 2.8" | 240x320 |    ?    | SPI 8-bit | [HX8347D](http://www.displayfuture.com/Display/datasheet/controller/HX8347-D.pdf)  |
+[HY28A](LCD-Modules#hy28a)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9320](http://www.techtoys.com.hk/Displays/TY240240320/ILI9320.pdf)          | 2mm spaced [headers](http://en.wikipedia.org/wiki/Pin_header)
 
 [More LCD Modules](More-LCD-Modules)
 
@@ -32,6 +35,7 @@ Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     
 Adafruit 2.2 new       | adafruit22a       | fb_ili9340      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+HY28B                  | hy28b             | fb_ili9325      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
 ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |   8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
@@ -43,6 +47,8 @@ Sainsmart 1.8          | sainsmart18       | fb_st7735r      | SPI 8-bit  |  30 
 Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |   5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 |      |
                        | ssd1331           | fb_ssd1331      |            |     |      |
+tinylcd.com 3.5" display | tinylcd35       | fb_tinylcd      | SPI 8-bit  | ~12 dma | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+                       | tm022hdh26        | fb_ili9341      | SPI 8-bit  |     |      |
 
 *- I have these displays available for testing.  
 
@@ -337,6 +343,13 @@ BL_CTRL  | led              | GPIO18       |
 
 [Touchpanel](Touchpanel#hy28a)
 
+HY28B
+-----
+
+![HY28B](http://www.hotmcu.com/bmz_cache/a/adfc3a1867742b84cc4ae09011bc9478.image.225x168.jpg)
+
+Product page: http://www.hotmcu.com/28-touch-screen-tft-lcd-with-all-interface-p-63.html
+
 ILSoft OLED
 -----------
 ![OLED](https://s3.amazonaws.com/ksr/assets/000/518/917/b1ac40e557331aaf274c16c64cf5e5db_large.png?1366111779)
@@ -361,5 +374,14 @@ Freetronics OLED128
 ![OLED](http://cdn.shopify.com/s/files/1/0045/8932/products/OLED128-stripchart_medium.jpg)
 
 Product page: http://www.freetronics.com/products/128x128-pixel-oled-module
+
+tinylcd35
+---------
+
+![tinylcd35](http://www.tinylcd.com/img/p/24-107-medium.jpg)
+
+Product page: http://www.tinylcd.com/product.php?id_product=24
+
+The seller won't give up info on the LCD controller used. My best guess is a [ILI9486](http://www.displayfuture.com/Display/datasheet/controller/ILI9486.pdf) clone.
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
