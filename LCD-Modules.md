@@ -54,7 +54,7 @@ tinylcd.com 3.5" display | tinylcd35       | fb_tinylcd      | SPI 8-bit  | ~12 
 
 [FPS](FPS) is measured using [debug](Debug) output ```modprobe fbtft_device name=... debug=$((1<<5))```.  
 Run a few seconds of a full screen movie, then ```dmesg```  
-With the experimental DMA mode, these numbers can be almost doubled on SPI displays.  
+With the experimental DMA mode, these numbers can be almost doubled on SPI displays (modprobe fbtft dma).  
 
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
