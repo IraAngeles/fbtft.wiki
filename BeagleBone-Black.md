@@ -28,8 +28,9 @@ ssd1331           | fb_ssd1331      |                                           
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=BeagleBoneBlack)
 
-## Watterott MI0283QT-9A Display for BeagleBone Black
-After compiling the kernel module you have to set the DeviceTree.
+#### Create the DeviceTree for MI0283QT-9A 
+Tested on a up-to-date Angstrom distro with kernel 3.8.13.  
+After compiling the kernel module you have to set the DeviceTree for your display device.
 Save the following file as BB-LCDWATTEROTT-00A0.dts on beaglebone black.
 
 ```bash
@@ -140,18 +141,18 @@ Save the following file as BB-LCDWATTEROTT-00A0.dts on beaglebone black.
 	};
 };
 ```
-Then run :
+Then run:
 ```bash
 dtc -O dtb -o BB-LCDWATTEROTT-00A0.dtbo -b 0 -@ BB-LCDWATTEROTT-00A0.dts
 cp BB-LCDWATTEROTT-00A0.dtbo /lib/firmware/
 ```
 
-Now you can start the display with:
+#### Enable the driver
 ```bash
 echo BB-LCDWATTEROTT > /sys/devices/bone_capemgr.9/slots
 modprobe fbtft_device name=mi0283qt-9a busnum=1 gpios=reset:48,led:49
 ```
-You can disable the blank console with this command:
+Optionally you can disable the blank console on tty1 with this command:
 ```bash
 echo -ne "\033[9;0]" > /dev/tty1
 ```
