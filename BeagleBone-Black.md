@@ -148,6 +148,13 @@ cp BB-LCDWATTEROTT-00A0.dtbo /lib/firmware/
 ```
 
 #### Enable the driver
+Edit uEnv.txt for disable HDMI cape on boot. Add capemgr.disable option to optargs.
+```bash
+mount /dev/mmcblk0p1 /media/card
+cat /media/card/uEnv.txt
+optargs=text quiet capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMIN
+```
+then you can reboot. After that you can start the display:
 ```bash
 echo BB-LCDWATTEROTT > /sys/devices/bone_capemgr.9/slots
 modprobe fbtft_device name=mi0283qt-9a busnum=1 gpios=reset:48,led:49
