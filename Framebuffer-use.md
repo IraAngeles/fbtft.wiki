@@ -101,6 +101,9 @@ Dec 15 17:38:07 raspberrypi fbcp[4836]: Primary display is 720 x 480
 Dec 15 17:38:07 raspberrypi fbcp[4836]: Second display is 480 x 320 16bps
 ```
 
+Links:  
+http://www.stuffaboutcode.com/2012/06/raspberry-pi-run-program-at-start-up.html
+
 ### Watch Youtube
 Using fbcp
 
