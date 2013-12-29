@@ -16,21 +16,24 @@ Touch is not supported by the FBTFT prebuilt kernel. Adafruit provides a custom 
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
 
 
-### 2.8" TFT + Touch Shield Board
+## 2.8" TFT + Touch Shield Board
+![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsacadf341.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=48956
 
 
-### Guzunty LCD Driver Daughterboard
+## Guzunty LCD Driver Daughterboard
+![guzunty](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=https://github.com/Guzunty/Pi/wiki/Images/IMG_1893.JPG)  
 Product page: https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard
 
 
-### ITEAD Raspberry PI LCD Adapter Kit
+## ITEAD Raspberry PI LCD Adapter Kit
+![itead](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://imall.iteadstudio.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/i/m/im130425001_9_2.jpg)  
 Product page: http://imall.iteadstudio.com/im130425001.html  
 Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
 
 It's not possible to use the touch panel as a Linux mouse with this adapter. The Touch IC is not wired to the Raspberry Pi SPI bus.
 
-### PiOLED
+## PiOLED
 Product page: http://electronics.ilsoft.co.uk/PiShield.aspx
 
 This shield has a joyswitch, and it can be used as a mouse or as a "keyboard".
@@ -62,7 +65,7 @@ Add to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&a
 
 On Rev. 1 boards use GPIO 21 instead of 27.
 
-### RPi-ShieldBridge
+## RPi-ShieldBridge
 ![RPi-ShieldBridge](http://static2.watterott.com/20110595_1.jpg)
 
 Product page: http://www.watterott.com/en/RPi-ShieldBridge  
