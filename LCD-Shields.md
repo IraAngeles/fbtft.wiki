@@ -1,16 +1,19 @@
 ## 2.8" LCD for Raspberry Pi
-![rpi-display](http://raw.github.com/watterott/RPi-Display/master/img/rpi-display.jpg)  
+![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://raw.github.com/watterott/RPi-Display/master/img/rpi-display.jpg)  
 Product page: http://www.watterott.com (will be available in January 2014)  
 Github: https://github.com/watterott/RPi-Display  
 Fits a TEK-Berry enclosure.
 
 ## PiTFT Mini Kit - 320x240 2.8" TFT+Touchscreen
-![pitft](http://www.adafruit.com/images/medium/1601_MED.jpg)  
+![pitft](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://www.adafruit.com/images/medium/1601_MED.jpg)  
 Product page: http://www.adafruit.com/products/1601  
 Howto: http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi  
 Touch is not supported by the FBTFT prebuilt kernel. Adafruit provides a custom kernel.
 
 ### 1.8" TFT LCD Shield board
+
+![tft18](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsf7b9df53.jpg)  
+
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
 
 ### 2.8" TFT + Touch Shield Board
