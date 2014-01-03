@@ -11,6 +11,7 @@ Product page: http://www.adafruit.com/products/1601
 Howto: http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi  
 Touch is not supported by the FBTFT prebuilt kernel. Adafruit provides a custom kernel.
 
+
 ## 1.8" TFT LCD Shield board
 ![tft18](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsf7b9df53.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
@@ -20,18 +21,6 @@ Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
 ![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsacadf341.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=48956
 
-
-## Guzunty LCD Driver Daughterboard
-![guzunty](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=https://github.com/Guzunty/Pi/wiki/Images/IMG_1893.JPG)  
-Product page: https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard
-
-
-## ITEAD Raspberry PI LCD Adapter Kit
-![itead](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://imall.iteadstudio.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/i/m/im130425001_9_2.jpg)  
-Product page: http://imall.iteadstudio.com/im130425001.html  
-Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
-
-It's not possible to use the touch panel as a Linux mouse with this adapter. The Touch IC is not wired to the Raspberry Pi SPI bus.
 
 ## PiOLED
 Product page: http://electronics.ilsoft.co.uk/PiShield.aspx
@@ -65,6 +54,7 @@ Add to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&a
 
 On Rev. 1 boards use GPIO 21 instead of 27.
 
+
 ## RPi-ShieldBridge
 ![RPi-ShieldBridge](http://static2.watterott.com/20110595_1.jpg)
 
@@ -74,5 +64,26 @@ Blog post: http://lallafa.de/blog/2013/07/watterotts-new-rpi-shieldbridge/
 **Raspberry Pi to Arduino Shield Bridge**  
 Connect your Arduino Shields with your Raspberry Pi or use our popular MI0283QT- Adapter (2,8“ Color LCD + Touch).  
 OnBoard you find an ATmega328 with preprogrammed Arduino bootloader.
+
+
+## LCD-PI32, 3.2" TFT LCD with touchscreen
+![lcd-pi32](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://www.hwlevel.com/PI32/P1050892.JPG)  
+Product page: http://www.hwlevel.com/PI32/index.html  
+Forum thread: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=56131  
+This display is not supported by FBTFT. They provide a custom kernel.
+
+
+## Guzunty LCD Driver Daughterboard
+![guzunty](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=https://github.com/Guzunty/Pi/wiki/Images/IMG_1893.JPG)  
+Product page: https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard
+
+
+## ITEAD Raspberry PI LCD Adapter Kit
+![itead](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://imall.iteadstudio.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/i/m/im130425001_9_2.jpg)  
+Product page: http://imall.iteadstudio.com/im130425001.html  
+Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
+
+It's not possible to use the touch panel as a Linux mouse with this adapter. The Touch IC is not wired to the Raspberry Pi SPI bus.
+
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
