@@ -1,4 +1,4 @@
-This is some performance tests I have run on my SPI connected displays.  
+This is some performance tests I have run on my displays.  
 Debug output is turned on to get fps numbers in the kernel log.  
 A full screen movie is run to make sure the entire display is updated for each frame sent.  
 Wiring: From the Raspberry Pi through a 16cm (6 inch) flat cable to a protoboard with a connector for the display.
@@ -25,6 +25,7 @@ Display update          - task
 fps=5 (180.026 ms)      - 180ms since last frame sent. Assuming a full update, this gives 5 fps.
 ```
 
+See [FPS](FPS) for info on the fps parameter.
 
 ## mi0283qt-9a
 MI0283QT-9a display
@@ -90,6 +91,20 @@ mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
 sudo modprobe fbtft_device name=adafruit22a rotate=90 speed=32000000 debug=$((1<<5)) fps=50
 mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
 [ 6185.932236] fb_ili9340 spi0.0: Display update: 3381 kB/s (44.353 ms), fps=16 (60.040 ms)
+```
+
+## itdb28
+ITDB02.8 display connected with 8-bit parallel bus.  
+DMA doesn't apply here.
+```text
+sudo modprobe fbtft_device name=itdb28 rotate=90 speed=16000000 debug=$((1<<5)) gpios=reset:17,dc:3,wr:2,cs:27,db00:9,db01:11,db02:18,db03:23,db04:24,db05:25,db06:8,db07:7,led:4
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+[58612.255503] fb_ili9325 fb_ili9325.0: Display update: 3976 kB/s (37.717 ms), fps=12 (79.999 ms)
+
+sudo modprobe fbtft_device name=itdb28 rotate=90 speed=16000000 debug=$((1<<5)) gpios=reset:17,dc:3,wr:2,cs:27,db00:9,db01:11,db02:18,db03:23,db04:24,db05:25,db06:8,db07:7,led:4 fps=50
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+[58662.537677] fb_ili9325 fb_ili9325.0: Display update: 3986 kB/s (37.623 ms), fps=19 (50.010 ms)
+CPU IDLE 0%
 ```
 
 
