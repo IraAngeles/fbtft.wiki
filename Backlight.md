@@ -14,6 +14,8 @@ Brightness is currently not supported (need a kernel PWM driver for the Raspberr
 Reference:
 http://www.mjmwired.net/kernel/Documentation/ABI/stable/sysfs-class-backlight
 
+Also see [Console blanking](Boot-console#console-blanking)
+
 #### Backlight control outside of FBTFT
 [Wiring Pi](http://wiringpi.com/) can be used to dim the backlight.
 ```text
