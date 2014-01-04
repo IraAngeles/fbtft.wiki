@@ -28,6 +28,7 @@ The default is set in _/etc/kbd/config_:
 ```text
 BLANK_TIME=30
 ```
+Setting it to zero, disables blanking.
 
 Change temporarily:
  * From console: ```setterm -blank 1```
