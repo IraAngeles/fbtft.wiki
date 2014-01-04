@@ -33,6 +33,8 @@ Change temporarily:
  * From console: ```setterm -blank 1```
  * From SSH: ```sudo sh -c "TERM=linux setterm -blank 1 >/dev/tty0"```
 
+Link: http://superuser.com/questions/152347/change-linux-console-screen-blanking-behavior
+
 Kernel messages
 ---------------
 Following is the kernel messages produced with the two options.  
