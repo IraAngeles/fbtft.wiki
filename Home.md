@@ -16,6 +16,8 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
+**Important**: See [X windows doesn't work on 2013-12-20-wheezy-raspbian](https://github.com/notro/fbtft/issues/63) for startx workaround
+
 Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
