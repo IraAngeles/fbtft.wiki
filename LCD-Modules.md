@@ -35,7 +35,7 @@ Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     
 Adafruit 2.2 new       | adafruit22a       | fb_ili9340      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-HY28B                  | hy28b             | fb_ili9325      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+HY28B                  | hy28b             | fb_ili9325      | SPI 8-bit  |     |      |
 Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
 ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |   8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
