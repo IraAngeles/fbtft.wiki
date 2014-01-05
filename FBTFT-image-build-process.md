@@ -1,6 +1,6 @@
 This shows the steps used to make the prebuilt FBTFT images. All done on the Raspberry Pi itself.
 
-Start with a fresh image: [2013-05-25-wheezy-raspbian](http://downloads.raspberrypi.org/images/raspbian/2013-05-25-wheezy-raspbian/2013-05-25-wheezy-raspbian.zip)
+Start with a fresh image: [2013-12-20-wheezy-raspbian](http://downloads.raspberrypi.org/raspbian/images/raspbian-2013-12-24/2013-12-20-wheezy-raspbian.zip)
 
 
 Preparation
@@ -25,64 +25,31 @@ Setup
 
 ```text
 sudo apt-get update
-sudo apt-get -y install git libncurses5-dev zip kpartx
+sudo apt-get -y install git bc libncurses5-dev zip kpartx
 ```
 
-
-#### Enable: make zinstall
-''make zinstall'' won't work out of the box. One piece is missing.  
-''/sbin/installkernel'' needs a script to copy the kernel to /boot.
-
-This is a simple solution with the caveat that ''make install'' will actually do ''zinstall''
-
-Create file ```/etc/kernel/postinst.d/kernel_img```
+Update rpi-update
 ```text
-#!/bin/sh
-
-ver="$1"
-img="$2"
-
-exec </dev/null >&2
-
-# backup current kernel
-mv /boot/kernel.img /boot/kernel_last.img
-
-# fat doesn't support symlinks
-mv $img /boot/kernel.img
+sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
 ```
 
-Make the file execuable
-```text
-sudo chmod +x /etc/kernel/postinst.d/kernel_img
-```
 
-#### Enable SPI
-SPI is disabled on this distro. Comment out blacklisting.
-
-Edit file ```/etc/modprobe.d/raspi-blacklist.conf```
-```text
-#blacklist spi-bcm2708
-```
-
-#### Customize rpi-update
-We will use rpi-update to update the firmware on the new image, but we want to store the repo locally.
-
-Edit ```/usr/bin/rpi-update```
-```text
-# Change this line
--FW_REPOLOCAL="${ROOT_PATH}/root/.rpi-firmware"
-+FW_REPOLOCAL=${FW_REPOLOCAL:-"${ROOT_PATH}/root/.rpi-firmware"}
-```
 
 Source
 ------
+Kernel source.  
 We don't need the complete git history (--depth 1). This will speed things up considerly.
 ```text
 cd
 git clone --depth 1 git://github.com/raspberrypi/linux.git
 ```
 
-fbtft source
+DMA capable SPI master driver
+```text
+wget -O ~/linux/drivers/spi/spi-bcm2708.c https://raw.github.com/notro/spi-bcm2708/master/spi-bcm2708.c
+```
+
+FBTFT source
 ```text
 cd linux/drivers/video/
 git clone https://github.com/notro/fbtft.git
@@ -91,49 +58,16 @@ git clone https://github.com/notro/fbtft.git
 echo "obj-y += fbtft/" >> Makefile
 sed -i 's/endmenu/source "drivers\/video\/fbtft\/Kconfig"\n\nendmenu/' Kconfig
 
-# Make the header file available to the platform file
-ln fbtft/fbtft.h ../../include/linux/fbtft.h
 ```
 
-
-SPI speed
----------
-The SPI controller driver ```spi-bcm2708``` puts a restriction on the available speed choices ([more](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=44&t=43442)).
-
-Edit ```~/linux/drivers/spi/spi-bcm2708.c```
-* Enable debug output
-* Remove _roundup_pow_of_two()_
-
-```diff
-diff --git a/drivers/spi/spi-bcm2708.c b/drivers/spi/spi-bcm2708.c
-index 1744c1e..5a81b15 100644
---- a/drivers/spi/spi-bcm2708.c
-+++ b/drivers/spi/spi-bcm2708.c
-@@ -1,3 +1,4 @@
-+#define DEBUG
- /*
-  * Driver for Broadcom BCM2708 SPI Controllers
-  *
-@@ -235,9 +236,6 @@ static int bcm2708_setup_state(struct spi_master *master,
-        } else if (hz) {
-                cdiv = DIV_ROUND_UP(bus_hz, hz);
-
--               /* CDIV must be a power of 2, so round up */
--               cdiv = roundup_pow_of_two(cdiv);
--
-                if (cdiv > 65536) {
-                        dev_dbg(dev,
-                                "setup: %d Hz too slow, cdiv %u; min %ld Hz\n",
-```
 
 
 Configuration
 -------------
 
-Use configuration from the running kernel
+Use default config
 ```text
-cd ~/linux
-zcat /proc/config.gz > .config
+cd ~/linux && make bcmrpi_defconfig
 ```
 
 Start kernel configuration program
@@ -148,12 +82,6 @@ Device Drivers  ---> Graphics support  --->
 --- Support for small TFT LCD display modules
 Enable all as modules
 
-```
-
-ADS7846 device adder module
-```text
-Device Drivers  ---> Graphics support  --->
-<M> Module for adding an ads7846 device
 ```
 
 Framebuffer Console Config
@@ -215,6 +143,7 @@ Device Drivers  ---> Input device support  --->
 ```
 
 
+
 Build
 -----
 
@@ -227,19 +156,22 @@ Tip:
 I run this command on a laptop through SSH. Some time after the laptop goes to sleep, the SSH connection terminates and the build process stops. To alleviate this I use [screen](http://ss64.com/bash/screen.html) (terminal multiplexer)
 
 
+
 Install
 -------
 
 ```text
+# Install modules
 sudo make modules_install
 
 # Install kernel
-sudo make zinstall
+sudo cp --preserve=timestamps ~/linux/arch/arm/boot/zImage /boot/kernel.img
 
 # Reboot into the new kernel
 sudo shutdown -r now
 
 ```
+
 
 Install helper modules
 ----------------------
@@ -247,10 +179,12 @@ Install helper modules
 ```text
 cd
 git clone https://github.com/notro/fbtft_tools.git
+cd ~/fbtft_tools/ads7846_device; make && sudo make install
 cd ~/fbtft_tools/gpio_keys_device; make && sudo make install
 cd ~/fbtft_tools/gpio_mouse_device; make && sudo make install
 
 ```
+
 
 
 Image
@@ -258,8 +192,8 @@ Image
 
 Set variables
 ```text
-IMAGE=2013-05-25-wheezy-raspbian
-FBTFT=2013-07-07-fbtft
+IMAGE=2013-12-20-wheezy-raspbian
+FBTFT=2014-01-03-fbtft
 ```
 
 Copy $IMAGE.zip to working dir ([Tunnelier](http://www.bitvise.com/tunnelier) is free for Windows)
@@ -285,13 +219,13 @@ sudo mount /dev/mapper/loop0p2 /media/rootfs
 
 Update firmware
 ```text
-sudo UPDATE_SELF=0 SKIP_KERNEL=1 ROOT_PATH=/media/rootfs BOOT_PATH=/media/bootfs FW_REPOLOCAL=/root/.rpi-firmware rpi-update
+sudo UPDATE_SELF=0 SKIP_KERNEL=1 ROOT_PATH=/media/rootfs BOOT_PATH=/media/bootfs WORK_PATH=~/rpi-firmware rpi-update
 ```
 
 Copy kernel and modules into image
 ```text
-sudo cp /boot/kernel.img /media/bootfs/
-sudo rm -R /media/rootfs/lib/modules/$(uname -r)
+sudo cp --preserve=timestamps /boot/kernel.img /media/bootfs/
+sudo rm -R /media/rootfs/lib/modules/*
 sudo cp -R /lib/modules/$(uname -r) /media/rootfs/lib/modules/
 ```
 
@@ -301,9 +235,15 @@ mkdir /media/rootfs/home/pi/extra
 cp ~/linux/{.config,Module.symvers} /media/rootfs/home/pi/extra
 ```
 
-Uncomment the SPI blacklisting
+Uncomment SPI blacklisting
 ```text
 sudo nano /media/rootfs/etc/modprobe.d/raspi-blacklist.conf
+```
+
+Fix X windows [issue](http://www.raspberrypi.org/phpBB3/viewtopic.php?p=476459#p476459)  
+Disable option in /media/rootfs/usr/share/X11/xorg.conf.d/99-fbturbo.conf
+```text
+#        Option          "fbdev" "/dev/fb0"
 ```
 
 Unmount partitions
@@ -316,7 +256,7 @@ sudo losetup -d /dev/loop0
 
 Zip up image
 ```text
-# Takes approx. 30 minutes
+# Takes approx. 45 minutes
 zip $IMAGE-$FBTFT.zip $IMAGE-$FBTFT.img
 ```
 
