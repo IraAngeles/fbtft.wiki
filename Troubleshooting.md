@@ -2,6 +2,19 @@ A white display is uninitialized. When the device and driver is loaded, the disp
 
 One problem can be changing module parameters without unloading the module first. If modprobe sees that the module is already loaded, it returns without doing anything. The option *--first-time*, instructs modprobe to tell if the module is already loaded.
 
+### Power supply
+Make sure you have an adequate power supply. A display with backlight easily draws 200-300mA.  
+A normal USB port on a computer will fail to deliver enough current (500mA).  
+I also depends on what else is connected to the Pi, and if networking is in use etc.  
+Ref: http://elinux.org/RPi_Low-level_peripherals#Power_pins
+
+
+### Cable length
+The length of the cables determines how fast you can drive the display (among other things like the type of LCD controller, level shifter etc.).  
+Diisplays that use 9-bit SPI is escpecially suspectible to noise, since the first bit decides between Command/Data. If this bit is flipped during display update, the display setup can be messed up, and the display can turn white.
+
+
+### Wiring
 A common problem is faulty wiring, either miswired or bad connections.
 
 Here is a python script I used to find a miswiring on a parallel bus display I have:
