@@ -87,25 +87,12 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 
 * [Changelog](wiki/Changelog)
 
-Image Downloads
+Image Download
 ---------------
-Raspberry Pi [images](https://github.com/notro/fbtft/wiki/FBTFT-image-build-process) with FBTFT support
+Raspberry Pi image with FBTFT support
+* [2013-12-20-wheezy-raspbian-2014-01-03-fbtft.zip](http://tronnes.org/fbtft/download.html)  
 
 Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
-
-Note: This image is rather old now, and the drivers have different names.
-
-* [2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-  * The Sticky keys [issue](https://github.com/notro/fbtft/issues/21) is resolved (for me at least).
-  * 'rotate' is now a device argument for all drivers.  
-  * 16-bit latched is not tested.  
-  **Changes**
-  * fbtft: [gamma](Gamma) correction support, fix 16-bit databus write function
-  * fbtft_device: added 'chip' argument
-  * itdb28fb: gamma support
-  * nokia3310fb: added console support
-  * sainsmart32fb: fix 16-bit databus support
-  * ssd1351fb: added
 
 Step-by-step using FBTFT
 ------------------------
