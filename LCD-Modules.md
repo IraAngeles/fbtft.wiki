@@ -33,29 +33,28 @@ Adafruit 1.3           | adafruit13m       | fb_ssd1306      | SPI 8-bit  |     
 Adafruit 1.8           | adafruit18        | fb_st7735r      | SPI 8-bit  |     |      |
 Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     |      | 
 Adafruit 2.2 new       | adafruit22a       | fb_ili9340      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  11 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  10 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  16 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  20 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28B                  | hy28b             | fb_ili9325      | SPI 8-bit  |     |      |
 Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
-ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |   8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  19 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Watterott MI0283QT-2   | mi0283qt-2        | fb_hx8347d      | SPI 8-bit  |     |      |
-Watterott MI0283QT-9A  | mi0283qt-9a       | fb_ili9341      | SPI 9/8-bit|   6 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+Watterott MI0283QT-9A  | mi0283qt-9a       | fb_ili9341      | SPI 9/8-bit|   8 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Nokia 5110/3310        | nokia3310         | fb_pcd8544      | SPI 8-bit  |     |      |
 ILSoft OLED            | pioled            | fb_ssd1351      | SPI 8-bit  |  31 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Sainsmart 1.8          | sainsmart18       | fb_st7735r      | SPI 8-bit  |  30 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |   5 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
+Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 |      |
                        | ssd1331           | fb_ssd1331      |            |     |      |
-tinylcd.com 3.5" display | tinylcd35       | fb_tinylcd      | SPI 8-bit  | ~12 dma | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
+tinylcd.com 3.5" display | tinylcd35       | fb_tinylcd      | SPI 8-bit  | 12  | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
                        | tm022hdh26        | fb_ili9341      | SPI 8-bit  |     |      |
 
 *- I have these displays available for testing.  
 
-[FPS](FPS) is measured using [debug](Debug) output ```modprobe fbtft_device name=... debug=$((1<<5))```.  
+*- [FPS](FPS) is measured using [debug](Debug) output ```modprobe fbtft_device name=... debug=$((1<<5))```.  
 Run a few seconds of a full screen movie, then ```dmesg```  
-With the experimental DMA mode, these numbers can be almost doubled on SPI displays (modprobe fbtft dma).  
-
+The numbers are the maximum I have been able to push it. Not what you get with default values. See [Performance](Performance) for details.
 
 Video: [Raspberry Pi boots on a small display and shows a movie simultaneously on two displays](http://youtu.be/0vfDifIU7gw)
 
