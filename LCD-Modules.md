@@ -235,11 +235,12 @@ Watterott MI0283QT-9A
 ![MI0283QT-9A](http://static2.watterott.com/mi0283qt-2_adapter.JPG)
 
 Product page: http://www.watterott.com/en/MI0283QT-2-Adapter  
-Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/
+Blog post: http://lallafa.de/blog/2013/03/watterott-mi0283qt-9a-display-for-the-rasbperry-pi/  
+Blog post: http://lallafa.de/blog/2013/03/adding-touch-support-for-the-mi0283qt-displays/  
 
-Frames per second: 32MHz ~12fps, 16MHz ~7fps
+Power consumption: 150-200mA
 
-[Touchpanel](Touchpanel)
+[Touchpanel](Touchpanel#watterott-mi0283qt-9a)
 
 **Wiring**
 
