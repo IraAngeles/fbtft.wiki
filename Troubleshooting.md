@@ -6,7 +6,8 @@ One problem can be changing module parameters without unloading the module first
 Make sure you have an adequate power supply. A display with backlight easily draws 200-300mA.  
 A normal USB port on a computer will fail to deliver enough current (500mA).  
 I also depends on what else is connected to the Pi, and if networking is in use etc.  
-Ref: http://elinux.org/RPi_Low-level_peripherals#Power_pins
+http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems  
+http://elinux.org/RPi_Low-level_peripherals#Power_pins
 
 
 ### Cable length
