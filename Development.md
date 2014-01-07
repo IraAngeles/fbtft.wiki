@@ -314,7 +314,7 @@ Kernel messages in SSH session
 ------------------------------
 When doing development and testing from a SSH session, it's nice to see the that kernel panic message before everything freezes.
 
-Make file _/etc/rsyslog.d/kern_pi.conf_ with contents:
+Make file */etc/rsyslog.d/kern_pi.conf* with contents:
 
     kern.err  pi
 
