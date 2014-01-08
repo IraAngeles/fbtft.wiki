@@ -1,18 +1,21 @@
+Please update this list if you have one of these displays working on the BBB. Add a section if you have made a DTS file.
+
 I have started to test the drivers with the BeagleBone Black.
 
 The list will be updated as I work my way through it.
 
+Update: I had some strange problems when I did this testing. This could be because I was powering the BBB through my laptop USB port (max. 500mA). I haven't had time to test with a better power supply.
 
 Device            | Driver          | State                                                                         | Notes
 ------------------|-----------------|-------------------------------------------------------------------------------|----------------
 flexfb            | flexfb          |                                                                               |
 flexpfb           | flexfb          |                                                                               |
-adafruit13m       | fb_ssd1306      | ![fail](http://icons.iconarchive.com/icons/famfamfam/silk/16/cross-icon.png)  | Distorted
+adafruit13m       | fb_ssd1306      | ![fail](http://icons.iconarchive.com/icons/famfamfam/silk/16/cross-icon.png)  | Distorted.
 adafruit18        | fb_st7735r      |                                                                               |
 adafruit18_green  | fb_st7735r      |                                                                               |
 adafruit22a       | fb_ili9340      |                                                                               |
 adafruit22        | fb_hx8340bn     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png)     |
-hy28a             | fb_ili9320      | ![fail](http://icons.iconarchive.com/icons/famfamfam/silk/16/cross-icon.png)  | Pixels missing
+hy28a             | fb_ili9320      |   | Reported [working](https://github.com/notro/fbtft_tools/pull/1)
 freetronicsoled128| fb_ssd1351      |                                                                               |
 itdb28            | fb_ili9325      |                                                                               |
 itdb28_spi        | fb_ili9325      | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png)     |
@@ -25,10 +28,75 @@ sainsmart32_spi   | fb_ssd1289      |                                           
 sainsmart32       | fb_ssd1289      |                                                                               |
 ssd1331           | fb_ssd1331      |                                                                               |
 
+## Fasttrack
+Apart from building the kernel, this is what I had to do to get the drivers working.
 
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=BeagleBoneBlack)
+#### Disable HDMI and enable SPI
 
-#### Create the DeviceTree for MI0283QT-9A 
+```text
+# cat /sys/devices/bone_capemgr.*/slots
+ 0: 54:PF---
+ 1: 55:PF---
+ 2: 56:PF---
+ 3: 57:PF---
+ 4: ff:P-O-L Bone-LT-eMMC-2G,00A0,Texas Instrument,BB-BONE-EMMC-2G
+ 5: ff:P-O-L Bone-Black-HDMI,00A0,Texas Instrument,BB-BONELT-HDMI
+```
+
+```text
+mount /dev/mmcblk0p1 /media/BEAGLE_BONE
+```
+
+Edit */media/BEAGLE_BONE/uEnv.txt*
+```text
+optargs=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMIN capemgr.enable_partno=BB-SPI1
+```
+
+```text
+reboot
+```
+
+```text
+# cat /sys/devices/bone_capemgr.*/slots
+ 0: 54:PF---
+ 1: 55:PF---
+ 2: 56:PF---
+ 3: 57:PF---
+ 4: ff:P-O-L Bone-LT-eMMC-2G,00A0,Texas Instrument,BB-BONE-EMMC-2G
+ 5: ff:P-O-- Bone-Black-HDMI,00A0,Texas Instrument,BB-BONELT-HDMI
+ 6: ff:P-O-- Bone-Black-HDMIN,00A0,Texas Instrument,BB-BONELT-HDMIN
+ 7: ff:P-O-L Override Board Name,00A0,Override Manuf,BB-SPI1
+```
+
+#### GPIO
+I have all my displays on breakout boards which connect to the Pi via a flat cable.  
+This is the mapping I have used from the P1 connector on the Pi to the BBB:
+```text
+Raspi       Beagle Bone Black
+GPIO      GPIO   Header     pins
+----------------------------------
+27
+
+25         51    P9.16       19
+24         50    P9.14       18
+23         49    P9.23       17
+22         48    P9.15       16
+
+18         60    P9.12       30
+17
+```
+
+Check that these pins are in GPIO mode (no need to do any pinmuxing):
+```text
+# Make sure mode is gpio: xxxxxxx7
+cat /sys/kernel/debug/pinctrl/44e10800.pinmux/pins | grep " 16 \| 17 \| 18 \| 19 \| 30 "
+```
+Info about BBB and GPIO:
+* http://derekmolloy.ie/beaglebone/beaglebone-gpio-programming-on-arm-embedded-linux/
+* [Detailed P9 header info](https://github.com/derekmolloy/boneDeviceTree/blob/master/docs/BeagleboneBlackP9HeaderTable.pdf?raw=true)
+
+
+## Create the DeviceTree for MI0283QT-9A 
 Tested on a up-to-date Angstrom distro with kernel 3.8.13.  
 After compiling the kernel module you have to set the DeviceTree for your display device.
 Save the following file as BB-LCDWATTEROTT-00A0.dts on beaglebone black.
@@ -163,3 +231,9 @@ Optionally you can disable the blank console on tty1 with this command:
 ```bash
 echo -ne "\033[9;0]" > /dev/tty1
 ```
+
+
+
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=BeagleBoneBlack)
+
