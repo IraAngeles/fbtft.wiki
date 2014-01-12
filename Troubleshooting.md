@@ -7,7 +7,8 @@ Make sure you have an adequate power supply. A display with backlight easily dra
 A normal USB port on a computer will fail to deliver enough current (500mA).  
 I also depends on what else is connected to the Pi, and if networking is in use etc.  
 http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems  
-http://elinux.org/RPi_Low-level_peripherals#Power_pins
+http://elinux.org/RPi_Low-level_peripherals#Power_pins  
+http://nordicgroup.us/rpi/power/
 
 
 ### Cable length
