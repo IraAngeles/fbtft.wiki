@@ -1,8 +1,8 @@
 ## 2.8" LCD for Raspberry Pi
 ![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://raw.github.com/watterott/RPi-Display/master/img/rpi-display.jpg)  
-Product page: http://www.watterott.com (will be available in January 2014)  
+Product page: http://www.watterott.com/en/RPi-Display  
 Github: https://github.com/watterott/RPi-Display  
-Fits a TEK-Berry enclosure.
+The Raspberry and LCD can be mounted in the popular TEK-Berry enclosure, after you have drilled a cutout for the LCD panel.
 
 
 ## PiTFT Mini Kit - 320x240 2.8" TFT+Touchscreen
