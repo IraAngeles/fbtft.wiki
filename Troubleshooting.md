@@ -1,4 +1,4 @@
-A white display is uninitialized. When the device and driver is loaded, the display should turn black (no pixels set).
+A white display is uninitialized. When the device and driver is loaded, the display should turn black (no pixels set).  
 If 'led' is used, the backlight should turn off momentarily during initialization.
 
 One problem can be changing module parameters without unloading the module first. If modprobe sees that the module is already loaded, it returns without doing anything. The option *--first-time*, instructs modprobe to tell if the module is already loaded.
