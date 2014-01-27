@@ -113,12 +113,12 @@ Step-by-step using FBTFT
 ------------------------
 Using the Adafruit 2.2" display as an example
 #### Enable driver
-1. **Register device** (the driver will load automatically)
-    ```text
-    sudo modprobe fbtft_device name=adafruit22
-    ```
-    _dmesg_ will show the default pin assignements, and that the driver is loaded.
-   ```text
+##### Register device (the driver will load automatically)
+```text
+sudo modprobe fbtft_device name=adafruit22
+```
+_dmesg_ will show the default pin assignements, and that the driver is loaded.
+```text
    fbtft_device:  SPI devices registered:
    fbtft_device:      spidev spi0.0 500kHz 8 bits mode=0x00
    fbtft_device:      spidev spi0.1 500kHz 8 bits mode=0x00
@@ -132,55 +132,57 @@ Using the Adafruit 2.2" display as an example
    fbtft_device:      spidev spi0.1 500kHz 8 bits mode=0x00
    fbtft_device:      fb_hx8340bn spi0.0 32000kHz 8 bits mode=0x00
    graphics fb1: fb_hx8340bn frame buffer, 176x220, 75 KiB video memory, 16 KiB buffer memory, fps=20, spi0.0 at 32 MHz
-   ```
+```
 
 #### Test
-* **X Windows**
-  ```text
-   FRAMEBUFFER=/dev/fb1 startx
-  ```
-* **Console**
-  ```text
-   con2fbmap 1 1
-  ```
+##### X Windows
+```text
+FRAMEBUFFER=/dev/fb1 startx
+```
+
+##### Console
+```text
+con2fbmap 1 1
+```
 
 #### Make it permanent (Debian)
-* **Driver**  
-   Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
-   ```text
-   fbtft_device name=adafruit22 verbose=0
-   ```
+##### Driver
+Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
+```text
+fbtft_device name=adafruit22 verbose=0
+```
 
-* **Auto login and startx**  
-   Auto login: modify file ```/etc/inittab```
-   ```text
+##### Auto login and startx
+Auto login: modify file ```/etc/inittab```
+```text
 
-   #1:2345:respawn:/sbin/getty --noclear 38400 tty1
-   1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1
-   ```
-   Auto startx: modify file ```/etc/rc.local```
-   ```text
-   su -l pi -c "env FRAMEBUFFER=/dev/fb1 startx &"
-   ```
-   Ref: http://elinux.org/RPi_Debian_Auto_Login
+#1:2345:respawn:/sbin/getty --noclear 38400 tty1
+1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1
+```
+Auto startx: modify file ```/etc/rc.local```
+```text
+su -l pi -c "env FRAMEBUFFER=/dev/fb1 startx &"
+```
+Ref: http://elinux.org/RPi_Debian_Auto_Login
 
-* **Console at boot**  
-   Add kernel argument to file ```/boot/cmdline.txt```
-   ```text
-   fbcon=map:10
-   ```
-   For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
+##### Console at boot
+Add kernel argument to file ```/boot/cmdline.txt```
+```text
+fbcon=map:10
+```
+For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
 
 #### Make it permanent (Arch Linux)
-* **Driver**  
-  Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
-  ```
-  fbtft_device
-  ```  
-  Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)  
-  ```
-   options fbtft_device name=adafruit22
-  ```
+Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
+
+```text
+fbtft_device
+```
+Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)  
+
+```text
+options fbtft_device name=adafruit22
+```
 
 
 If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
