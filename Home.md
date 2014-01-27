@@ -104,6 +104,11 @@ Raspberry Pi image with FBTFT support
 
 Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
 
+
+If you want to help out with my cost for displays and other accessories related to this project:  
+[![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](http://tronnes.org/fbtft/donate.html)   
+
+
 Step-by-step using FBTFT
 ------------------------
 Using the Adafruit 2.2" display as an example
@@ -168,20 +173,18 @@ Using the Adafruit 2.2" display as an example
 
 #### Make it permanent (Arch Linux)
 * **Driver**  
-   Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)
-   ```text
-   fbtft_device
-   ```
-   Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)
-   ```text
-    options fbtft_device name=adafruit22
-   ```
+  Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
+  ```
+  fbtft_device
+  ```  
+  Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)  
+  ```
+   options fbtft_device name=adafruit22
+  ```
 
 
 If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
 For the Raspberry Pi, the [Other projects](http://www.raspberrypi.org/phpBB3/viewforum.php?f=41) forum can be used to discuss these kinds of displays.
-
-If you want to help out with my cost for displays and other accessories related to this project: [Donation](http://tronnes.org/fbtft/donate.html).
 
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Home)
