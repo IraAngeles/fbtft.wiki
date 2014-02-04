@@ -20,7 +20,8 @@ Diisplays that use 9-bit SPI is escpecially suspectible to noise, since the firs
 ### Wiring
 A common problem is faulty wiring, either miswired or bad connections.
 
-Here is a python script I used to find a miswiring on a parallel bus display I have (not SPI):
+Here is a python script I used to find a miswiring on a parallel bus display I have (not SPI).
+Attached a probe wire to PROBE_GPIO. When asked by the script, move the probe to the specified signal on the LCD header and press enter. The script will then go through all the GPIOs to find which one is connected to this LCD header pin.
 ```python
 import os
 import time
