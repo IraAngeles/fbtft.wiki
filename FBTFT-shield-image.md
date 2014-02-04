@@ -107,7 +107,7 @@ disable_overscan=1
 ```
 
 ### Adafruit Camera app
-Turn your Raspberry Pi into a simple point-and-shoot digital camera.
+If you have the Pi camera, you can turn your Raspberry Pi into a simple point-and-shoot digital camera.
 
 Enable camera
 ```text
