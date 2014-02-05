@@ -224,6 +224,18 @@ So, loading a driver when the device is not present, will just sit there. It is 
 A driver can support more than one device.
 
 
+Builtin
+-------
+The *fbtft_device* module can be built as a loadable kernel module, and built into the kernel proper (kernel.img on the RasPi).  
+When builtin, the parameters to *fbtft_device* is provided on the kernel command line (/boot/cmdline.txt on the RasPi).  
+Like this:
+```text
+fbtft_device.name=hy28a fbtft_device.speed=48000000
+```
+There is one limitation however: the linux kernel command line is limited to 1024 characters, and remember that the bootloader also adds to the commandline.
+Use ```cat /proc/cmdline | wc --chars``` to show the length.
+
+
 References
 ----------
 * [driver.txt](http://www.mjmwired.net/kernel/Documentation/driver-model/driver.txt)
