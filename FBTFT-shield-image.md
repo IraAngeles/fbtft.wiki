@@ -154,6 +154,251 @@ gpio -g pwm 18 200
 ```
 
 
+### Bootsplash
+
+[Bootsplash](http://en.wikipedia.org/wiki/Bootsplash) is a term for a graphical representation of the boot process of the operating system.
+
+
+#### Using fbi after the filesystem is mounted
+This is a quick and dirty solution for an unanimated custom splash screen during boot ([source](http://www.edv-huber.com/index.php/problemloesungen/15-custom-splash-screen-for-raspberry-pi-raspbian)).
+
+Install [fbi](http://manpages.ubuntu.com/manpages/gutsy/man1/fbi.1.html)
+```text
+sudo apt-get install fbi
+```
+Get an image and test
+```text
+wget http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg
+sudo fbi -vt 2 -d /dev/fb1 -noverbose -autozoom adapiluv320x240.jpg
+```
+
+Make startup script
+```text
+sudo nano /etc/init.d/asplashscreen
+```
+content
+```text
+#! /bin/sh
+### BEGIN INIT INFO
+# Provides:          asplashscreen
+# Required-Start:
+# Required-Stop:
+# Should-Start:      
+# Default-Start:     S
+# Default-Stop:
+# Short-Description: Show custom splashscreen
+# Description:       Show custom splashscreen
+### END INIT INFO
+
+
+do_start () {
+
+    /usr/bin/fbi -T 1 -noverbose -a /etc/splash.jpg
+    exit 0
+}
+
+case "$1" in
+  start|"")
+    do_start
+    ;;
+  restart|reload|force-reload)
+    echo "Error: argument '$1' not supported" >&2
+    exit 3
+    ;;
+  stop)
+    killall fbi
+    ;;
+  status)
+    exit 0
+    ;;
+  *)
+    echo "Usage: asplashscreen [start|stop]" >&2
+    exit 3
+    ;;
+esac
+
+:
+```
+make executable
+```text
+sudo chmod a+x /etc/init.d/asplashscreen
+```
+
+Copy image
+```text
+sudo cp adapiluv320x240.jpg /etc/splash.jpg
+```
+
+Test from SSH session
+```text
+sudo service asplashscreen start
+
+sudo service asplashscreen stop
+```
+
+Enable
+```text
+# add to /boot/cmdline.txt: quiet
+
+sudo insserv /etc/init.d/asplashscreen
+sudo reboot
+```
+
+When the display disappears and goes black, press Ctrl-F3 then Ctrl-F1 to get to the login screen.
+I haven't found a way around this.
+
+Disable
+```text
+sudo insserv /etc/init.d/asplashscreen -r
+```
+
+
+#### Showing a movie during boot
+
+http://blog.sheasilverman.com/2013/09/adding-a-startup-movie-to-your-raspberry-pi/
+
+
+#### Using Plymouth
+
+[Plymouth](http://www.freedesktop.org/wiki/Software/Plymouth/) is an application that runs very early in the boot process (even before the root filesystem is mounted!) that provides a graphical boot animation while the boot process happens in the background.
+
+Install
+```text
+sudo apt-get install plymouth-drm
+
+echo "export FRAMEBUFFER=/dev/fb1" | sudo tee /etc/initramfs-tools/conf.d/fb1
+sudo plymouth-set-default-theme fade-in
+
+sudo update-initramfs -c -k $(uname -r)
+```
+The bootloader has to be told to pass this initramfs to the kernel
+```text
+sudo nano /boot/config.txt
+```
+add 
+```text
+initramfs initrd.img-X.XX.XX+
+
+```
+Use the filename reported by the *update-initramfs* command.
+
+Enable plymouth
+```text
+sudo nano /boot/cmdline.txt
+```
+add to the beginning of the line (plymouthd can only read the first 512 bytes of the Linux kernel command line which can hold 1024 bytes)
+```text
+splash quiet plymouth.ignore-serial-consoles
+```
+Reboot to see it work.  
+Use the ESC key to toggle between graphics and boot messages.
+
+Change theme
+```text
+plymouth-set-default-theme --list
+
+# set theme and rebuild initrd
+sudo plymouth-set-default-theme -R <theme>
+
+sudo reboot
+```
+
+Disable plymouth  
+At a minimum, remove 'splash' from /boot/cmdline.txt  
+Then remove 'quiet plymouth.ignore-serial-consoles' from /boot/cmdline.txt and 'initramfs' from /boot/config.txt to be fully restored.
+
+Some more details: [Bootsplash](Bootsplash)
+
+##### Get rid of the console message: Loading, please wait...
+If there are no errors, this will give no console output before the graphics is loaded.
+```text
+sudo nano /usr/share/initramfs-tools/init
+```
+disable
+```text
+#echo "Loading, please wait..."
+```
+Update initramfs
+```text
+sudo update-initramfs -u
+sudo reboot
+```
+
+
+##### Simple example theme: adapiluv
+Here's a simple theme only using an image and nothing else. It uses the beautiful adapiluv [image](http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg) by Adafruit.  
+It's assumed that another Plymouth theme is tested and working.  
+No scaling is done, so this only fits a 320x240 display.
+
+Make theme directory
+```text
+sudo mkdir /usr/share/plymouth/themes/adapiluv
+```
+Add config file
+```text
+sudo nano /usr/share/plymouth/themes/adapiluv/adapiluv.plymouth
+```
+contents
+```text
+[Plymouth Theme]
+Name=adapiluv theme
+Description=Adafruit + Pi love theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/adapiluv
+ScriptFile=/usr/share/plymouth/themes/adapiluv/adapiluv.script
+```
+Add script file
+```text
+sudo nano /usr/share/plymouth/themes/adapiluv/adapiluv.script
+```
+contents
+```text
+flower_image = Image("adapiluv320x240.png");
+flower_sprite = Sprite(flower_image);
+
+fun refresh_callback ()
+  {
+    # Currently we do nothing here
+  }
+
+Plymouth.SetRefreshFunction (refresh_callback);
+```
+Grab and convert image
+```text
+sudo apt-get -y install imagemagick
+
+wget http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg
+convert adapiluv320x240.jpg adapiluv320x240.png
+sudo cp adapiluv320x240.png /usr/share/plymouth/themes/adapiluv/
+```
+Enable this theme
+```text
+sudo plymouth-set-default-theme adapiluv
+```
+
+Test the theme  
+In one SSH session start Plymouth daemon in debug mode to be able to see errors
+```text
+sudo plymouthd --no-daemon --debug
+
+```
+In another SSH session control the daemon
+```text
+sudo plymouth --show-splash
+sudo plymouth --quit
+```
+
+Remember to rebuild initrd before trying it for real
+```text
+sudo plymouth-set-default-theme -R adapiluv
+sudo reboot
+```
+
+Plymouth theming guide [part 1](http://brej.org/blog/?p=158), [part 2](http://brej.org/blog/?p=174), [part 3](http://brej.org/blog/?p=197), [part 4](http://brej.org/blog/?p=238)
+
+
 ### Trigger commands with switches
 It's possible to execute commands on the Pi when switches connected to GPIO's are activated.  
 This is done with the help of the [triggerhappy](http://manpages.debian.net/cgi-bin/man.cgi?query=thd&apropos=0&sektion=0&manpath=Debian+7.0+wheezy&format=html&locale=en) daemon and the gpio_keys module.
