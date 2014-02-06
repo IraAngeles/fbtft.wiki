@@ -5,6 +5,15 @@ The first part is done on the Raspberry Pi itself.
 Start with a fresh image: 2014-01-07-wheezy-raspbian
 
 
+### TODO
+List of things to fix in the next release.
+
+* Remove bash_history
+```text
+sudo rm /media/rootfs/root/.bash_history
+```
+
+
 ### Preparation
 
 Expand root file system size.
