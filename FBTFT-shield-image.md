@@ -118,6 +118,10 @@ Enable camera
 ```text
 sudo raspi-config
 ```
+Calibrate if you haven't done so already
+```text
+sudo ts_calibrate
+```
 Install picamera version 0.8
 ```text
 sudo pip install picamera==0.8
