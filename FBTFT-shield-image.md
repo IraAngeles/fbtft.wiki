@@ -1,5 +1,15 @@
 This wiki page gives information about the custom Raspberry Pi image made to work with some LCD shields.
 
+* [Touchpanel calibration](FBTFT-shield-image#wiki-touchpanel-calibration)
+* [Q&A](FBTFT-shield-image#wiki-qa)
+* [Known issues](FBTFT-shield-image#wiki-known-issues)
+* [fbcp](FBTFT-shield-image#wiki-fbcp---framebuffer-copy)
+* [Adafruit Camera app](FBTFT-shield-image#wiki-adafruit-camera-app)
+* [Backlight](FBTFT-shield-image#wiki-backlight)
+* [Bootsplash](FBTFT-shield-image#wiki-bootsplash)
+* [Trigger commands with switches](FBTFT-shield-image#wiki-trigger-commands-with-switches)
+
+
 ### First boot
 On first boot, the filesystem will be expanded to fill the entire SD-card. This triggers a reboot.
 
