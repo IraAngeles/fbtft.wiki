@@ -1,8 +1,9 @@
 Please update this list if you have one of these displays working on the BBB. Add a section if you have made a DTS file.
 
-I have started to test the drivers with the BeagleBone Black.
-
+I have started to test the drivers with the BeagleBone Black.  
 The list will be updated as I work my way through it.
+
+This article shows in detail how to build Angstrom with FBTFT: [Watterott MI0283QT-9A display on Beaglebone Black with Angstrom](http://noisezero.blogspot.it/2013/12/watterott-mi0283qt-9a-display-on.html)
 
 Update: I had some strange problems when I did this testing. This could be because I was powering the BBB through my laptop USB port (max. 500mA). I haven't had time to test with a better power supply.
 
