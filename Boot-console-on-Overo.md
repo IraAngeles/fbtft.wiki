@@ -59,3 +59,4 @@ These have to go into your u-boot config:
 console=tty1 fbcon=rotate:1,font:MINI4x6
 </pre>
 
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Boot-console-on-Overo)
