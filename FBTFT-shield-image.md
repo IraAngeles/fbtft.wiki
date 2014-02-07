@@ -340,7 +340,8 @@ sudo reboot
 
 
 ##### Simple example theme: adapiluv
-Here's a simple theme only using an image and nothing else. It uses the beautiful adapiluv [image](http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg) by Adafruit.  
+[![adapiluv320x240](http://tronnes.org/tools/imgresize.php?height=50&width=1000&url=http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg)](http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg)  
+Here's a simple theme only using an image and nothing else. It uses the beautiful adapiluv image by Adafruit.  
 It's assumed that another Plymouth theme is tested and working.  
 No scaling is done, so this only fits a 320x240 display.
 
