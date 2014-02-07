@@ -2,6 +2,19 @@
 ![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://raw.github.com/watterott/RPi-Display/master/img/rpi-display.jpg)  
 Product page: http://www.watterott.com/en/RPi-Display  
 Github: https://github.com/watterott/RPi-Display  
+Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-RPi-Display)
+
+
+## 2.8" TFT + Touch Shield Board
+![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsacadf341.jpg)  
+Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=65566  
+Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-hy28b)
+
+
+## 3.5" TFT shield with push buttons
+![tft35](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/DSC_6242_zps4e97a0de.jpg)  
+Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=67004  
+Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-tinylcd35)
 
 
 ## PiTFT Mini Kit - 320x240 2.8" TFT+Touchscreen
@@ -14,11 +27,6 @@ Touch is not supported by the FBTFT prebuilt kernel. Adafruit provides a custom 
 ## 1.8" TFT LCD Shield board
 ![tft18](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsf7b9df53.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
-
-
-## 2.8" TFT + Touch Shield Board
-![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsacadf341.jpg)  
-Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=48956
 
 
 ## PiOLED
