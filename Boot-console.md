@@ -23,17 +23,23 @@ has more info.
 
 Console blanking
 ----------------
-By default the console goes blank after 30 minutes (on the Raspberry Pi).  
-The default is set in _/etc/kbd/config_:
+By default the console goes blank after 30 minutes (Raspian).  
+This is set in _/etc/kbd/config_:
 ```text
 BLANK_TIME=30
 ```
-Setting it to zero, disables blanking.
+Setting it to zero, disables blanking.  
+Note: When using Plymouth this doesn't work. Use the kernel command line parameter *consoleblank=* (Plymouth switches the boot console to a virtual console, and the *setterm -blank* command from /etc/init.d/kbd is applied on that console)
 
 Change temporarily:
  * From console: ```setterm -blank 1```
  * From SSH: ```sudo sh -c "TERM=linux setterm -blank 1 >/dev/tty0"```
 
+Show current value (in seconds)
+```text
+cat /sys/module/kernel/parameters/consoleblank
+1800
+```
 Link: http://superuser.com/questions/152347/change-linux-console-screen-blanking-behavior
 
 Kernel messages
