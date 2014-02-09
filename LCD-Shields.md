@@ -11,6 +11,12 @@ Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=65566
 Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-hy28b)
 
 
+## 2.8" TFT + Touch + RTC Shield Board
+![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/571E0EBC-3BBB-4A56-ADFD-C9F1EB3556BB_zpsdweb7moh.jpg)  
+Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=69015  
+Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-hy28b)
+
+
 ## 3.5" TFT shield with push buttons
 ![tft35](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/DSC_6242_zps4e97a0de.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=67004  
