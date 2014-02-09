@@ -411,7 +411,7 @@ sudo plymouth-set-default-theme -R adapiluv
 sudo reboot
 ```
 
-Plymouth theming guide [part 1](http://brej.org/blog/?p=158), [part 2](http://brej.org/blog/?p=174), [part 3](http://brej.org/blog/?p=197), [part 4](http://brej.org/blog/?p=238)
+Plymouth theming guide [part 1](http://brej.org/blog/?p=158), [part 2](http://brej.org/blog/?p=174), [part 3](http://brej.org/blog/?p=197), [part 4](http://brej.org/blog/?p=238), [scripts](http://www.freedesktop.org/wiki/Software/Plymouth/Scripts/)
 
 
 ### Trigger commands with switches
