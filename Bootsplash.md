@@ -27,8 +27,9 @@ sudo update-initramfs -c -k $(uname -r)
 
 Tell the bootloader to use the generated image. Add to */boot/config.txt*:
 ```text
-initramfs initrd.img-3.10.19+
+initramfs initrd.img-X.XX.XX+
 ```
+Use the filename reported by the *update-initramfs* command.
 
 
 ### Setup loading of fbtft modules
