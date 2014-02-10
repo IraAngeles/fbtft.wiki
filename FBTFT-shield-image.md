@@ -40,8 +40,10 @@ Some applications like PyGame, uses tslib for touch support.
 sudo ts_calibrate
 ```
 Test tslib  
-This is best done from SSH, because the Quit button is off screen and Ctrl-C doesn't work from the console.
 ```text
+# install a new version with Quit button. Ctrl-C doesn't work from the console
+sudo wget -O /usr/bin/ts_test http://tronnes.org/downloads/ts_test && sudo chmod +x /usr/bin/ts_test
+
 sudo ts_test
 ```
 
