@@ -2,6 +2,7 @@
 ![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://raw.github.com/watterott/RPi-Display/master/img/rpi-display.jpg)  
 Product page: http://www.watterott.com/en/RPi-Display  
 Github: https://github.com/watterott/RPi-Display  
+Matching case: http://www.watterott.com/index.php?page=product&info=3615  
 Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-RPi-Display)
 
 
