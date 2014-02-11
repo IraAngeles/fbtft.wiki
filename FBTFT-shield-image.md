@@ -11,6 +11,8 @@ This wiki page gives information about the custom Raspberry Pi [image](http://tr
 
 
 ### First boot
+Video: [Watterott RPi-Display first boot with FBTFT image](http://youtu.be/k6j5zECDeQ4)
+
 On first boot, the filesystem will be expanded to fill the entire SD-card. This triggers a reboot.
 
 On the regular Rasbian release, *raspi-config* is started automatically on the console. This image has turned off that feature.  
