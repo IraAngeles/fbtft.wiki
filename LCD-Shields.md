@@ -7,19 +7,19 @@ Matching case: http://www.watterott.com/index.php?page=product&info=3615
 Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-RPi-Display)
 
 
-## 2.8" TFT + Touch Shield Board
+## 2.8" TFT + Touch Shield Board (320x240)
 ![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsacadf341.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=65566  
 Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-hy28b)
 
 
-## 2.8" TFT + Touch + RTC Shield Board
+## 2.8" TFT + Touch + RTC Shield Board (320x240)
 ![tft28](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/571E0EBC-3BBB-4A56-ADFD-C9F1EB3556BB_zpsdweb7moh.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=69015  
 Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-hy28b)
 
 
-## 3.5" TFT shield with push buttons
+## 3.5" TFT shield with push buttons (480x320)
 ![tft35](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/DSC_6242_zps4e97a0de.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=67004  
 Custom Raspian image: http://tronnes.org/fbtft/download.html (fbtft-tinylcd35)
@@ -81,7 +81,7 @@ Connect your Arduino Shields with your Raspberry Pi or use our popular MI0283QT-
 OnBoard you find an ATmega328 with preprogrammed Arduino bootloader.
 
 
-## LCD-PI32, 3.2" TFT LCD with touchscreen
+## LCD-PI32, 3.2" TFT LCD with touchscreen (320x240)
 ![lcd-pi32](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://www.hwlevel.com/PI32/P1050892.JPG)  
 Product page: http://www.hwlevel.com/PI32/index.html  
 Forum thread: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=56131  
