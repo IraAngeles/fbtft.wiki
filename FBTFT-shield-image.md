@@ -1,4 +1,4 @@
-This wiki page gives information about the custom Raspberry Pi image made to work with some LCD shields.
+This wiki page gives information about the custom Raspberry Pi [image](http://tronnes.org/fbtft/download.html) made to work with some LCD shields.
 
 * [Touchpanel calibration](FBTFT-shield-image#wiki-touchpanel-calibration)
 * [Q&A](FBTFT-shield-image#wiki-qa)
