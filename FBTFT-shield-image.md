@@ -78,7 +78,7 @@ sudo ts_test
   See: [FBTFT-shield-image build process](FBTFT-shield-image-build-process)
 
 * **How do I disable the filesystem expansion?**  
-  Before booting, remove the file *expand_rootfs* from the boot partition
+  Before the first boot, remove the file *expand_rootfs* from the boot partition
 
 * **How can I update the kernel?**  
   ```sudo rpi-update``` (the correct environment variables are already set: *sudo env | egrep "REPO_URI|BRANCH"*)
