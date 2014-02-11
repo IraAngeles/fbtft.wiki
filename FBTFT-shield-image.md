@@ -89,7 +89,8 @@ sudo ts_test
 ### Known issues
 * On the RPi-Display when using the 'quiet' kernel command line parameter, one error message is shown.  
   This has been muted in the source code and will not be shown in the next kernel release.
-* **raspi-config** menu choice: *Enable Boot to Desktop/Scratch -> Desktop* does not work
+* **raspi-config** menu choice: *Enable Boot to Desktop/Scratch -> Desktop* does not work  
+  Workaround: add to */usr/share/X11/xorg.conf.d/99-fbturbo.conf* ```Option          "fbdev" "/dev/fb1"```
 
 ### fbcp - Framebuffer copy
 By mirroring ```/dev/fb0``` onto ```/dev/fb1```, we can take advantage of the GPU for hardware accelrated video playback ([more](https://github.com/notro/fbtft/wiki/Framebuffer-use#framebuffer-mirroring)).
