@@ -32,7 +32,7 @@ Howto: http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-di
 Touch is not supported by the FBTFT prebuilt kernel. Adafruit provides a custom kernel.
 
 
-## 1.8" TFT LCD Shield board
+## 1.8" TFT LCD Shield board (160x128)
 ![tft18](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://i94.photobucket.com/albums/l114/TexyUK/null_zpsf7b9df53.jpg)  
 Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=59&t=43286
 
