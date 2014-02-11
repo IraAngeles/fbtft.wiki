@@ -1,5 +1,6 @@
-## 2.8" LCD for Raspberry Pi
-![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://raw.github.com/watterott/RPi-Display/master/img/rpi-display.jpg)  
+## RPi-Display - 2.8" Touch-Display (320x240)
+[![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://static4.watterott.com/20110750_1.jpg)](http://www.watterott.com/en/RPi-Display)
+[![tek-berry](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://static4.watterott.com/20110808_1.jpg)](http://www.watterott.com/en/Raspberry-Pi-RPi-Display-Bundle)  
 Product page: http://www.watterott.com/en/RPi-Display  
 Github: https://github.com/watterott/RPi-Display  
 Matching case: http://www.watterott.com/index.php?page=product&info=3615  
