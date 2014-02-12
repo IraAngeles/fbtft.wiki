@@ -1,4 +1,4 @@
-This explains how to get a boot splash image using plymouth with FBTFT on Raspian.
+This explains how to get a boot splash image using Plymouth with FBTFT on Raspian.
 
 [Video: Bootsplash using Plymouth on HY28A display](http://www.youtube.com/watch?v=rrgppxLKfkg)
 
@@ -112,17 +112,32 @@ plymouth.ignore-serial-consoles  |
 
 Reboot
 
-**Alternative solutions:**  
-* http://blog.sheasilverman.com/2013/09/adding-a-startup-movie-to-your-raspberry-pi/
-* http://www.edv-huber.com/index.php/problemloesungen/15-custom-splash-screen-for-raspberry-pi-raspbian
+### Adafruit theme
+[![adapiluv320x240](http://tronnes.org/tools/imgresize.php?height=50&width=1000&url=http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg)](http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg)  
+https://github.com/notro/adapiluv/wiki
 
-**Links:**  
+Install
+```text
+sudo sh -c "mkdir /usr/share/plymouth/themes/adapiluv && curl -L https://github.com/notro/adapiluv/tarball/master | tar xz --strip 1 -C /usr/share/plymouth/themes/adapiluv"
+```
+Enable and rebuild initramfs
+```text
+sudo plymouth-set-default-theme -R adapiluv
+```
+
+
+### Links
 * http://www.freedesktop.org/wiki/Software/Plymouth/
 * https://wiki.debian.org/plymouth
 * https://wiki.ubuntu.com/Plymouth#Debugging
 * https://wiki.debian.org/initramfs
 * https://wiki.debian.org/InitramfsDebug
-* Plymouth theming guide: http://brej.org/blog/?p=158
+* Plymouth theming guide [part 1](http://brej.org/blog/?p=158), [part 2](http://brej.org/blog/?p=174), [part 3](http://brej.org/blog/?p=197), [part 4](http://brej.org/blog/?p=238), [scripts](http://www.freedesktop.org/wiki/Software/Plymouth/Scripts/)
+
+
+### Alternative solutions
+* http://blog.sheasilverman.com/2013/09/adding-a-startup-movie-to-your-raspberry-pi/
+* http://www.edv-huber.com/index.php/problemloesungen/15-custom-splash-screen-for-raspberry-pi-raspbian
 
 
 ### Debugging
