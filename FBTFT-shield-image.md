@@ -344,65 +344,70 @@ sudo reboot
 ```
 
 
-##### Simple example theme: adapiluv
-[![adapiluv320x240](http://tronnes.org/tools/imgresize.php?height=50&width=1000&url=http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg)](http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg)  
-Here's a simple theme only using an image and nothing else. It uses the beautiful adapiluv image by Adafruit.  
+##### Simple example theme: pi
+[![Raspberry-Pi-logo](http://tronnes.org/tools/imgresize.php?height=50&width=1000&url=http://wiki.openelec.tv/images/b/be/Raspberry-Pi-logo.jpg)](http://wiki.openelec.tv/images/b/be/Raspberry-Pi-logo.jpg)  
+Here's a simple theme only using an image and nothing else.  
 It's assumed that another Plymouth theme is tested and working.  
-No scaling is done, so this only fits a 320x240 display.
 
 Make theme directory
 ```text
-sudo mkdir /usr/share/plymouth/themes/adapiluv
+sudo mkdir /usr/share/plymouth/themes/pi
 ```
 Add config file
 ```text
-sudo nano /usr/share/plymouth/themes/adapiluv/adapiluv.plymouth
+sudo nano /usr/share/plymouth/themes/pi/pi.plymouth
 ```
 contents
 ```text
 [Plymouth Theme]
-Name=adapiluv theme
-Description=Adafruit + Pi love theme
+Name=pi theme
+Description=Raspberry Pi theme
 ModuleName=script
 
 [script]
-ImageDir=/usr/share/plymouth/themes/adapiluv
-ScriptFile=/usr/share/plymouth/themes/adapiluv/adapiluv.script
+ImageDir=/usr/share/plymouth/themes/pi
+ScriptFile=/usr/share/plymouth/themes/pi/pi.script
 ```
 Add script file
 ```text
-sudo nano /usr/share/plymouth/themes/adapiluv/adapiluv.script
+sudo nano /usr/share/plymouth/themes/pi/pi.script
 ```
 contents
 ```text
-flower_image = Image("adapiluv320x240.png");
-flower_sprite = Sprite(flower_image);
+pi_image = Image("Raspi_Colour_R.png");
 
-fun refresh_callback ()
-  {
-    # Currently we do nothing here
+screen_ratio = Window.GetHeight() / Window.GetWidth();
+pi_image_ratio = pi_image.GetHeight() / pi_image.GetWidth();
+
+if (screen_ratio > pi_image_ratio)
+  {  # Screen ratio is taller than image ratio, we will match the screen width
+     scale_factor =  Window.GetWidth() / pi_image.GetWidth();
+  }
+else
+  {  # Screen ratio is wider than image ratio, we will match the screen height
+     scale_factor =  Window.GetHeight() / pi_image.GetHeight();
   }
 
-Plymouth.SetRefreshFunction (refresh_callback);
-```
-Grab and convert image
-```text
-sudo apt-get -y install imagemagick
+scaled_pi_image = pi_image.Scale(pi_image.GetWidth()  * scale_factor, pi_image.GetHeight() * scale_factor);
+pi_sprite = Sprite(scaled_pi_image);
 
-wget http://adafruit-download.s3.amazonaws.com/adapiluv320x240.jpg
-convert adapiluv320x240.jpg adapiluv320x240.png
-sudo cp adapiluv320x240.png /usr/share/plymouth/themes/adapiluv/
+# Place in the centre
+pi_sprite.SetX(Window.GetWidth()  / 2 - scaled_pi_image.GetWidth () / 2);
+pi_sprite.SetY(Window.GetHeight() / 2 - scaled_pi_image.GetHeight() / 2);
+```
+Add image
+```text
+sudo wget -O /usr/share/plymouth/themes/pi/Raspi_Colour_R.png http://www.raspberrypi.org/wp-content/uploads/2012/03/Raspi_Colour_R.png
 ```
 Enable this theme
 ```text
-sudo plymouth-set-default-theme adapiluv
+sudo plymouth-set-default-theme pi
 ```
 
 Test the theme  
-In one SSH session start Plymouth daemon in debug mode to be able to see errors
+In one SSH session start Plymouth daemon in debug mode. Errors is logged to a file.
 ```text
-sudo plymouthd --no-daemon --debug
-
+sudo plymouthd --no-daemon --debug --debug-file=/var/log/plymouthd.log
 ```
 In another SSH session control the daemon
 ```text
@@ -412,7 +417,7 @@ sudo plymouth --quit
 
 Remember to rebuild initrd before trying it for real
 ```text
-sudo plymouth-set-default-theme -R adapiluv
+sudo plymouth-set-default-theme -R pi
 sudo reboot
 ```
 
