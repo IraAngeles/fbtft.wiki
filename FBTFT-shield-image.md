@@ -374,6 +374,7 @@ sudo nano /usr/share/plymouth/themes/pi/pi.script
 ```
 contents
 ```text
+# only PNG is supported
 pi_image = Image("Raspi_Colour_R.png");
 
 screen_ratio = Window.GetHeight() / Window.GetWidth();
