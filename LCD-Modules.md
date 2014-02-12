@@ -6,7 +6,7 @@ Module                                                     | Size |  Res.   |  T
 [Sainsmart 1.8](LCD-Modules#sainsmart-18)                  | 1.8" | 128x160 |         | SPI 8-bit | [ST7735R](http://www.adafruit.com/datasheets/ST7735R_V0.2.pdf)  | No backlight control, always on
 [Sainsmart 3.2](LCD-Modules#sainsmart-32)                  | 3.2" | 240x320 | ADS7843 | Par.16-bit| [SSD1289](SSD1289)  |
 [Nokia 5110/3310](LCD-Modules#nokia-51103310)              | 1.5" |  84x48  |         | SPI 8-bit | [PCD8544](http://www.adafruit.com/datasheets/pcd8544.pdf)  | Monochrome
-[Watterott MI0283QT-9A](LCD-Modules#watterott-mi0283qt-9a) | 2.8" | 240x320 | ADS7846 | SPI 9-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  | Issue: [Touch breaks display](http://www.raspberrypi.org/phpBB3/viewtopic.php?p=392342#p392342)
+[Watterott MI0283QT-9A](LCD-Modules#watterott-mi0283qt-9a) | 2.8" | 240x320 | ADS7846 | SPI 9-bit | [ILI9341](http://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/ILI9341_DS_V1.10_20110415.pdf)  | 
 [ITDB02-2.8](LCD-Modules#itdb02-28)                        | 2.8" | 240x320 | TSC2046 | Par.8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  |
 [HY28B](LCD-Modules#hy28b)                                 | 2.8" | 240x320 | XPT2046 | SPI 8-bit | [ILI9325](ftp://imall.iteadstudio.com/IM120419009_ITDB02_2.8/DS_ILI9325DS.pdf)  | 2mm spaced [headers](http://en.wikipedia.org/wiki/Pin_header)
 [ILSoft OLED](LCD-Modules#ilsoft-oled)                     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
