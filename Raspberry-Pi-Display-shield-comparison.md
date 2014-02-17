@@ -15,13 +15,14 @@ Name                                                                            
 [Texy 3.5"](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=67004)       |  3.5" |  480x320   |  no   | yes |     yes           | yes           | yes          |   yes     | £30 (~$50)
 [LCD-PI33](http://www.hwlevel.com/hwlevel/LCD-PI33/lcd-pi33.html)               |  3.3" |  320x480   | yes   |  no |      no           | yes           |  no          |   yes     | €40 (~$55)
 [LCD-PI32](http://www.hwlevel.com/hwlevel/LCD-PI32/lcd-pi32.html)               |  3.2" |  320x240   | yes   |  no |      no           | yes           |  no          |   yes     | €39 (~$53)
-[PiTFT](http://www.adafruit.com/products/1601)                                  |  2.8" |  320x240   | yes   |  no |     yes           | yes           |  no          |    no     | $35 
+[PiTFT](http://www.adafruit.com/products/1601)                                  |  2.8" |  320x240   | yes   |  no*|     yes           | yes           |  no*         |    no     | $35 
 [RPi-Display](http://www.watterott.com/en/RPi-Display)                          |  2.8" |  320x240   | yes   |yes* |      no           | yes           | yes          |   yes     | €30 (~$41)
 [Texy 2.8"](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=65566)       |  2.8" |  320x240   | yes   | yes |     yes           | yes           | yes          |   yes     | £25 (~$41)
 [Texy 2.8" + RTC](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=69015) |  2.8" |  320x240   | yes   | yes |     yes           | yes           | yes          |   yes     | £28 (~$47)
 [PiOLED](http://electronics.ilsoft.co.uk/ProductDescription.aspx?OLED%20Breakout%20and%20Pi%20Bundle) |  1.5" |  128x128   |  no   | yes*|      no           |  yes           |  no          |    no     | £40 (~$67)
 
 *) LCD-PI50 and LCD-PI43 will be available by the end of the month  
+*) PiTFT will get DMA support and a Custom image in the near future.  
 *) The RPi-Display has to be [reconfigured](https://github.com/watterott/RPi-Display#spi-mode) to benefit from FBTFT DMA support (8-bit + RS)  
 *) PiOLED is not tested with DMA, but it should work in theory
 
