@@ -5,6 +5,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 * [Supported LCD modules](wiki/LCD-Modules)
 * [Raspberry Pi LCD Shields](wiki/LCD-Shields)
+* [Raspberry Pi Display shield comparison](wiki/Raspberry-Pi-Display-shield-comparison)
 * [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki#wiki-step-by-step-using-fbtft)
 * [Install](https://github.com/notro/fbtft/wiki#wiki-install)
 * [Using fbtft_device](wiki/fbtft_device)
