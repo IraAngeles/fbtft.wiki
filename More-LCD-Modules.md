@@ -1,8 +1,9 @@
-This is a list of displays that work with the various **fbtft** drivers.
 
+### TFT01-2.2SP
 
-sainsmart18
------------
+Product page: http://www.elecfreaks.com/store/22%E2%80%99-tft-lcd-tft0122sp-p-672.html (cheap on Ebay)  
+Blog post: http://marcosgildavid.blogspot.no/2014/02/getting-ili9341-spi-screen-working-on.html
+
 
 ### HY-1.8 SPI
 Product page: http://www.ebay.com/itm/130906317995 ($5.95)  
@@ -27,22 +28,16 @@ LED-    |                  | GND          |
 
 Ref: https://github.com/rm-hull/st7735fb
 
-sainsmart32
------------
 
 ### ITDB02-3.2S
 Product page: http://imall.iteadstudio.com/display/tft-lcm/im120419005.html  
 Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=47460
 
-itdb28
-------
 
 ### HY-TFT240
 Forum posts
 * http://www.raspberrypi.org/phpBB3/viewtopic.php?p=366602#p366602
 * http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=46501
-
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=More_LCD_Modules)
 
 
 # Drivers in forked repos
@@ -59,3 +54,6 @@ SSD1331 binocular display driver
 
 Commit: https://github.com/asmecher/fbtft/commit/0283653dae7ac21f2961420253d3d77ed7fe8ad9  
 Blog post: http://cassettepunk.com/blog/2013/11/12/view-master-video-player-hacking/
+
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=More_LCD_Modules)
