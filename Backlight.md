@@ -4,10 +4,10 @@ This is enabled if there is a 'led' gpio present.
 These drivers will have backlight power control exposed in the sysfs filesystem.
 
     # Turn off backlight
-    sudo sh -c "echo 1 > /sys/class/backlight/<drivername>/bl_power"
+    echo 1 | sudo tee /sys/class/backlight/*/bl_power
 
     # Turn on backlight
-    sudo sh -c "echo 0 > /sys/class/backlight/<drivername>/bl_power"
+    echo 0 | sudo tee /sys/class/backlight/*/bl_power
 
 Brightness is currently not supported (need a kernel PWM driver for the Raspberry Pi).
 
