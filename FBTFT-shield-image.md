@@ -160,6 +160,14 @@ Links:
 
 ### Backlight
 Backlight is controlled by the backlight subsystem.  
+```text
+# Turn off backlight
+echo 1 | sudo tee /sys/class/backlight/*/bl_power
+
+# Turn on backlight
+echo 0 | sudo tee /sys/class/backlight/*/bl_power
+```
+
 Since there is no PWM kernel driver for the Raspberry Pi, brightness can't be controlled the usual way.  
 For displays that control backligh with GPIO18, a work around is to use the *gpio* utility to set this pin in PWM mode.  
 Note: This will mess up audio
