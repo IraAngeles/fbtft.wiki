@@ -19,15 +19,7 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 
 **Important**: See [X windows doesn't work on 2013-12-20-wheezy-raspbian](https://github.com/notro/fbtft/issues/63) for startx workaround
 
-[Forum post](http://www.raspberrypi.org/forum/viewtopic.php?f=63&t=64041) (2013/12/23):  
-> The official Raspberry Pi display is being worked on as we speak... Basically I'm working on a 7inch WVGA display with two finger touch screen.
->
-> It will be able to run at the same time as the HDMI output so you'll actually have two simultaneous display capability... As for software we've got quite some way to go, but we're hoping for the release some time in the first half of the year.
->
-> As for price, I'm not going to commit to a price yet but it will be priced in such a way as to make it affordable!
->
-> Gordon
-
+**Official Raspberry Pi Display**: http://raspi.tv/2014/raspberry-pi-official-7-inch-dsi-prototype-preview
 
 Install
 -------
