@@ -8,7 +8,7 @@ This video is used in the testing
 wget http://fredrik.hubbe.net/plugger/test.mpg
 ```
 
-Testing is done with DMA support enabled
+Testing is done with DMA support enabled (this is the default after 2014-02-22)
 ```text
 sudo modprobe fbtft dma
 ```
