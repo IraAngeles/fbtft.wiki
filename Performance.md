@@ -27,6 +27,26 @@ fps=5 (180.026 ms)      - 180ms since last frame sent. Assuming a full update, t
 
 See [FPS](FPS) for info on the fps parameter.
 
+## PiTFT
+Raspberry Pi display shield
+```text
+sudo dmesg -C; sudo modprobe fbtft_device name=pitft rotate=90 speed=32000000 debug=$((1<<5))
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+[ 1457.397695] fb_ili9340 spi0.0: Display update: 3403 kB/s (44.071 ms), fps=11 (90.028 ms)
+
+sudo dmesg -C; sudo modprobe fbtft_device name=pitft rotate=90 speed=48000000 debug=$((1<<5))
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+[ 1532.093850] fb_ili9340 spi0.0: Display update: 4392 kB/s (34.146 ms), fps=12 (80.029 ms)
+
+sudo dmesg -C; sudo modprobe fbtft_device name=pitft rotate=90 speed=48000000 debug=$((1<<5)) fps=30
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+[ 1565.276286] fb_ili9340 spi0.0: Display update: 4404 kB/s (34.051 ms), fps=16 (60.000 ms)
+
+sudo dmesg -C; sudo modprobe fbtft_device name=pitft rotate=90 speed=48000000 debug=$((1<<5)) fps=50
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+[ 1614.220047] fb_ili9340 spi0.0: Display update: 4384 kB/s (34.208 ms), fps=19 (50.019 ms)
+```
+
 ## mi0283qt-9a
 MI0283QT-9a display
 ```text
