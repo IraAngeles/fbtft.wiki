@@ -96,4 +96,9 @@ Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=64&t=43702
 It's not possible to use the touch panel as a Linux mouse with this adapter. The Touch IC is not wired to the Raspberry Pi SPI bus.
 
 
+## 2.8” USB TFT Touch Display Module For Raspberry Pi
+![itead](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://www.dfrobot.com/image/data/DFR0275/P1070211.JPG)  
+This is not strictly a display shield, but looks to be an interesting product.  
+Product page: http://www.dfrobot.com/index.php?route=product/product&product_id=1062
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Shields)
