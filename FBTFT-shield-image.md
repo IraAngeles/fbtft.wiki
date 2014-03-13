@@ -52,7 +52,7 @@ sudo ts_test
 
 ### Q&A
 * **How do I change the display rotation?**  
-  In /boot/cmdline.txt change *bcm2708.fbtft_rotate* (0,90,180,270)  
+  In /boot/cmdline.txt change *fbtft_device.rotate* (0,90,180,270)  
   If touchpanel with ads7846 is in use, and rotation is changed 90 degrees to the left or right, remember to flip the value of swap_xy (0/1) in /etc/modules. Recalibration is also needed.
 
 * **Why does the backlight turn off after 30 minutes?**  
