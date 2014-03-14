@@ -2,7 +2,8 @@ This is an interface circuit for connecting a parallel interface LCD display wit
 
 The circuit is based on SpriteMods [circuit](http://spritesmods.com/?art=spitft&page=2).
 
-Alternative interface circuit: [Guzunty](https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard)
+Alternative interface circuit: [Guzunty](https://github.com/Guzunty/Pi/wiki/LCD-Driver-Daughterboard)  
+Variation for the HX8352-a: [Proposal for modified SPI interface circuit to support HX8352-a based 3.2" TFT](https://github.com/notro/fbtft/issues/84)
 
 **8-bit bus**  
 Connect STR to Q2  
