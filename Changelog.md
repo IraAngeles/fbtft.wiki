@@ -64,6 +64,8 @@ rpi-update
 Images
 ------
 
+* [2013-12-20-wheezy-raspbian-2014-01-03-fbtft.zip](http://tronnes.org/fbtft/download.html)  
+
 * [2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip](http://tronnes.org/fbtft/download.html)  
   * The Sticky keys [issue](https://github.com/notro/fbtft/issues/21) is resolved (for me at least).
   * 'rotate' is now a device argument for all drivers.  
