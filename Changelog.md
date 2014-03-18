@@ -1,6 +1,16 @@
 rpi-update
 ----------
 
+* [2014-03-08 (0c4298610a258af0c11817e53b53fb791fe91de1)](https://github.com/notro/rpi-firmware/tree/0c4298610a258af0c11817e53b53fb791fe91de1)  
+  * fix path in install_kernel_source
+
+* [2014-03-08 (2476ca9c9e52f864d5d46fbaf12e793c5dd10ae4)](https://github.com/notro/rpi-firmware/tree/2476ca9c9e52f864d5d46fbaf12e793c5dd10ae4)  
+  * add extra/{git_hash,install_kernel_source}
+
+* [2014-03-06 (3d27746905c92164f915bba7c90f34d96f609195)](https://github.com/notro/rpi-firmware/tree/3d27746905c92164f915bba7c90f34d96f609195)  
+  * Add displays rpi-display and pitft. Add modules 'stmpe' and 'gpio_backlight'
+  * DMA is enabled by default
+
 * [2013-12-14 (afe7e2abbf5cd7b8a25931e0eb2ca52a42bab7f6)](https://github.com/notro/rpi-firmware/commit/afe7e2abbf5cd7b8a25931e0eb2ca52a42bab7f6)  
   * add tinylcd35 support
 
