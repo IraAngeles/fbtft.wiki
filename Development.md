@@ -1,7 +1,5 @@
 This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.  
 
-**This doesn't work with the** ```rpi-update``` **release**. See [issue](https://github.com/notro/fbtft/issues/38)
-
 This guide can also be used to get the latest driver update, if a new image hasn't been released yet.  
 Follow the guide and skip the example driver.
 
