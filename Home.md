@@ -42,9 +42,15 @@ Raspian: Remember to enable SPI if needed
 sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
 
-**Install**
+**Install**  
+FBTFT drivers as loadable modules
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
+sudo shutdown -r now
+```
+FBTFT drivers [built into](https://github.com/notro/rpi-firmware/wiki/branch:-builtin) the kernel proper
+```bash
+sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=builtin rpi-update
 sudo shutdown -r now
 ```
 A particular commit can be installed like this (preferred method on a slow network connection: [Use wget/zip instead of Git](https://github.com/Hexxeh/rpi-update/issues/95#issuecomment-22515258)):
