@@ -7,13 +7,9 @@ See this for an overview: [How-it-works](How-it-works)
 
 If you want to contribute code, see [Submitting patches](Development#submitting-patches)
 
-Boot with the latest FBTFT image.
+Make sure you use a version of gcc that matches the one that was used to build the kernel ([more](https://github.com/notro/fbtft-spindle/wiki/Building-kernel-modules)).
 
-Expand the root file system size.
-```text
-sudo raspi-config
-# expand_rootfs
-```
+Boot with the latest FBTFT image.
 
 
 Install dependencies
