@@ -58,6 +58,10 @@ A particular commit can be installed like this (preferred method on a slow netwo
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
+* [2014-03-28 (4454767d09c992a132403079f3c9006a5191e9ad)](https://github.com/notro/rpi-firmware/tree/4454767d09c992a132403079f3c9006a5191e9ad)  
+  * fix stmpe-ts
+  * add rpi_power_switch
+
 * [2014-03-08 (0c4298610a258af0c11817e53b53fb791fe91de1)](https://github.com/notro/rpi-firmware/tree/0c4298610a258af0c11817e53b53fb791fe91de1)  
   * fix path in install_kernel_source
 
