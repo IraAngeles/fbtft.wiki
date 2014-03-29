@@ -25,7 +25,6 @@ Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=67004
 ![pitft](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://www.adafruit.com/images/medium/1601_MED.jpg)  
 Product page: http://www.adafruit.com/products/1601  
 Howto: http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi  
-Touch is not supported by the FBTFT prebuilt kernel. Adafruit provides a custom kernel.
 
 
 ## PiOLED
