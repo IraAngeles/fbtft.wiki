@@ -25,6 +25,7 @@ Product page: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=93&t=67004
 ![pitft](http://tronnes.org/tools/imgresize.php?height=150&width=1000&url=http://www.adafruit.com/images/medium/1601_MED.jpg)  
 Product page: http://www.adafruit.com/products/1601  
 Howto: http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi  
+Custom FBTFT image: [2014-01-07-wheezy-raspbian-2014-03-12-fbtft-pitft.zip](http://adafruit-download.s3.amazonaws.com/2014-01-07-wheezy-raspbian-2014-03-12-fbtft-pitft.zip) ([wiki](https://github.com/notro/fbtft-spindle/wiki/FBTFT-image))
 
 
 ## PiOLED
