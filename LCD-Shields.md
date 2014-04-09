@@ -61,6 +61,10 @@ Add to [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&a
 On Rev. 1 boards use GPIO 21 instead of 27.
 
 
+## PiScreen - 3.5" TFT touchscreen (480x320)
+![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://ozzmaker.com/wp-content/uploads/2014/03/PiScreen-stroke.jpg)  
+Product page: https://www.kickstarter.com/projects/2135028730/piscreen-a-35-tft-with-touchscreen-for-the-raspber
+
 ## RPi-ShieldBridge
 ![RPi-ShieldBridge](http://static2.watterott.com/20110595_1.jpg)
 
