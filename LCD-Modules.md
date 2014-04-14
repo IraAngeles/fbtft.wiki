@@ -36,6 +36,7 @@ Adafruit 2.2 new       | adafruit22a       | fb_ili9340      | SPI 8-bit  |     
 Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  16 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  20 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28B                  | hy28b             | fb_ili9325      | SPI 8-bit  |     |      |
+                       | fb_hx8353d        | fb_hx8353d      |            |     |      |
 Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
 ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  19 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
