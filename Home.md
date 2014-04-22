@@ -86,11 +86,6 @@ Wiki: https://github.com/notro/fbtft-spindle/wiki/FBTFT-image
 * [2014-01-07-wheezy-raspbian-2014-03-12-fbtft-builtin-firmware.zip](http://tronnes.org/downloads/2014-01-07-wheezy-raspbian-2014-03-12-fbtft-builtin-firmware.zip)  
   FBFTF drivers are built into the kernel. More info: [branch: builtin](https://github.com/notro/rpi-firmware/wiki/branch:-builtin)
 
-**Old type Raspberry Pi image with FBTFT support**  
-* [2013-12-20-wheezy-raspbian-2014-01-03-fbtft.zip](http://tronnes.org/fbtft/download.html)  
-
-Before using ```rpi-update``` or ```apt-get upgrade```, see [issue](https://github.com/notro/fbtft/issues/10)  
-
 
 If you want to help out with my cost for displays and other accessories related to this project:  
 [![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](http://tronnes.org/fbtft/donate.html)   
