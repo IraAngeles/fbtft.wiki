@@ -1,15 +1,13 @@
 This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.  
 
-This guide can also be used to get the latest driver update, if a new image hasn't been released yet.  
+This guide can also be used to get the latest driver update, if a new kernel hasn't been released yet.  
 Follow the guide and skip the example driver.
 
 See this for an overview: [How-it-works](How-it-works)
 
 If you want to contribute code, see [Submitting patches](Development#submitting-patches)
 
-Make sure you use a version of gcc that matches the one that was used to build the kernel ([more](https://github.com/notro/fbtft-spindle/wiki/Building-kernel-modules)).
-
-Boot with the latest FBTFT image.
+Tested with **2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.img**
 
 
 Install dependencies
@@ -17,7 +15,7 @@ Install dependencies
 
 ```text
 sudo apt-get update
-sudo apt-get -y install git libncurses5-dev
+sudo apt-get -y install libncurses5-dev
 ```
 
 
@@ -55,6 +53,11 @@ sudo smbpasswd -a pi
 Home directory for user _pi_ will be available at ```\\xxx.xxx.xxx.xxx\pi```
 
 
+Possibly update gcc
+-----------------------
+Use this guide: https://github.com/notro/fbtft-spindle/wiki/Building-kernel-modules  
+Do not install the kernel source according to that guide.
+
 Source
 ---------------------
 We don't need the complete git history (--depth 1). This will speed things up considerly.
@@ -63,7 +66,7 @@ cd
 git clone --depth 1 git://github.com/raspberrypi/linux.git
 ```
 
-fbtft source
+FBTFT source
 ```text
 cd ~/linux/drivers/video/
 git clone https://github.com/notro/fbtft.git
@@ -78,7 +81,8 @@ Preparation
 --------------------
 
 ```text
-cp ~/extra/{.config,Module.symvers} ~/linux/
+sudo cp /root/.rpi-firmware/extra/{.config,Module.symvers} ~/linux/
+sudo chown pi:pi ~/linux/{.config,Module.symvers}
 ```
 
 ```text
@@ -93,10 +97,10 @@ Lets make sure it builds before we start changing things.
 
 This can be run from any directory
 ```text
-make -C /lib/modules/$(uname -r)/build SUBDIRS=drivers/video/fbtft modules
+make -C ~/linux SUBDIRS=drivers/video/fbtft modules
 
 ```
-If config asks if it should build FB drivers, answer m for module.
+If config asks if it should build FBTFT drivers, answer m for module. Just press enter to get the default value for any other changes.
 
 If you are just building the latest source and not adding a driver or display, skip to [Install](Development#install)
 
@@ -191,6 +195,7 @@ Add to ```static struct fbtft_device_display displays[]``` in file ```~/linux/dr
 			.platform_data = &(struct fbtft_platform_data) {
 				.display = {
 					.buswidth = 8,
+					.backlight = 1,
 				},
 				.bgr = true,
 				.gpios = (const struct fbtft_gpio []) {
@@ -200,6 +205,15 @@ Add to ```static struct fbtft_device_display displays[]``` in file ```~/linux/dr
 				},
 			}
 		}
+```
+When you copy code from this webpage, all tabs are turned into spaces.
+If you want to submit your work for inclusion, it has to be tabs.
+
+Show the FBTFT changes made
+```text
+cd ~/linux/drivers/video/fbtft/
+git status
+git diff
 ```
 
 
@@ -217,9 +231,14 @@ Device Drivers  ---> Graphics support  --->  Support for small TFT LCD display m
 
 <M>   Example FBTFT driver
 ```
-
+This must be done every time the kernel config has been changed
 ```text
 make prepare
+```
+Show changes to the kernel config
+```text
+./scripts/diffconfig
++FB_TFT_HELLO m
 ```
 
 Now rerun the previous build step.
@@ -269,11 +288,11 @@ Install
 
 ```text
 # install the new driver
-sudo cp /lib/modules/$(uname -r)/build/drivers/video/fbtft/{fbtft_device.ko,fb_hello.ko} /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
+sudo cp ~/linux/drivers/video/fbtft/{fbtft_device.ko,fb_hello.ko} /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
 sudo depmod
 
 # update all drivers/modules
-sudo cp -v /lib/modules/$(uname -r)/build/drivers/video/fbtft/*.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
+sudo cp -v ~/linux/drivers/video/fbtft/*.ko /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
 sudo depmod
 ```
 
