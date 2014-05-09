@@ -64,7 +64,7 @@ Adafruit 1.3" monochrome
 ------------------------
 ![Adafruit 1.3](http://www.adafruit.com/images/938.jpg)
 
-Product page: http://www.adafruit.com/products/1480
+Product page: http://www.adafruit.com/products/938
 
 The display is monochrome, but the driver is implemented as RGB565 so it can be used as a console.
 
