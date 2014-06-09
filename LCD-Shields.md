@@ -1,3 +1,8 @@
+##  3.5 inch TFT Display (320x480)
+[![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://www.neosecsolutions.com//images/products/originals/28_125_display%20pcb_image%2002222.jpg)](http://www.neosecsolutions.com//index.php?cPath=17)  
+Category page: http://www.neosecsolutions.com//index.php?cPath=17  
+Forum post: http://www.raspberrypi.org/forums/viewtopic.php?f=93&t=79120
+
 ## RPi-Display - 2.8" Touch-Display (320x240)
 [![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://static4.watterott.com/20110750_1.jpg)](http://www.watterott.com/en/RPi-Display)
 [![tek-berry](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://static4.watterott.com/20110808_1.jpg)](http://www.watterott.com/en/Raspberry-Pi-RPi-Display-Bundle)  
