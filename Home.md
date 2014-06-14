@@ -21,6 +21,7 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 
 **Official Raspberry Pi Display**: http://raspi.tv/2014/raspberry-pi-official-7-inch-dsi-prototype-preview
 
+
 Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
@@ -84,6 +85,15 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
   * DMA is enabled by default
 
 * [Changelog](wiki/Changelog)
+
+Missing kernel modules?
+-----------------------
+Use [rpi-source](https://github.com/notro/rpi-source/wiki) to get the matching kernel source, making it easy to build modules.  
+Run like this:  
+```text
+REPO_URI=https://github.com/notro/rpi-firmware rpi-source
+```
+[Examples on how to build various modules ](https://github.com/notro/rpi-source/wiki/Examples-on-how-to-build-various-modules)
 
 Image Download
 ---------------
