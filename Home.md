@@ -46,12 +46,17 @@ sudo nano /etc/modprobe.d/raspi-blacklist.conf
 FBTFT drivers as loadable modules
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
-sudo shutdown -r now
+sudo reboot
 ```
 FBTFT drivers [built into](https://github.com/notro/rpi-firmware/wiki/branch:-builtin) the kernel proper
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=builtin rpi-update
-sudo shutdown -r now
+sudo reboot
+```
+FBTFT drivers as loadable modules and latest raspberrypi/linux version
+```bash
+sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=latest rpi-update
+sudo reboot
 ```
 A particular commit can be installed like this (preferred method on a slow network connection: [Use wget/zip instead of Git](https://github.com/Hexxeh/rpi-update/issues/95#issuecomment-22515258)):
 ```bash
