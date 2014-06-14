@@ -65,7 +65,7 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 
 * [2014-06-14 (b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)](https://github.com/notro/rpi-firmware/tree/b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)  
   * fb_ssd1351: Add rotation support
-  * Add Waveshare 2.2\" (bd663474 & upd161704) support
+  * Add Waveshare 2.2" (bd663474 & upd161704) support
   * install_kernel_source is removed
   * rpi-source support added
 
