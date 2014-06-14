@@ -63,6 +63,12 @@ A particular commit can be installed like this (preferred method on a slow netwo
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
+* [2014-06-14 (b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)](https://github.com/notro/rpi-firmware/tree/b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)  
+  * fb_ssd1351: Add rotation support
+  * Add Waveshare 2.2\" (bd663474 & upd161704) support
+  * install_kernel_source is removed
+  * rpi-source support added
+
 * [2014-03-28 (4454767d09c992a132403079f3c9006a5191e9ad)](https://github.com/notro/rpi-firmware/tree/4454767d09c992a132403079f3c9006a5191e9ad)  
   * fix stmpe-ts
   * add rpi_power_switch
@@ -76,9 +82,6 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 * [2014-03-06 (3d27746905c92164f915bba7c90f34d96f609195)](https://github.com/notro/rpi-firmware/tree/3d27746905c92164f915bba7c90f34d96f609195)  
   * Add displays rpi-display and pitft. Add modules 'stmpe' and 'gpio_backlight'
   * DMA is enabled by default
-
-* [2013-12-14 (afe7e2abbf5cd7b8a25931e0eb2ca52a42bab7f6)](https://github.com/notro/rpi-firmware/commit/afe7e2abbf5cd7b8a25931e0eb2ca52a42bab7f6)  
-  * add tinylcd35 support
 
 * [Changelog](wiki/Changelog)
 
