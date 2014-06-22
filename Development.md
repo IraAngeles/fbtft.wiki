@@ -7,12 +7,23 @@ See this for an overview: [How-it-works](How-it-works)
 
 If you want to contribute code, see [Submitting patches](Development#submitting-patches)
 
-Tested with **2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.img**
+Tested with image **2014-01-07-wheezy-raspbian** and FBTFT kernel:
+```text
+# enable SPI if needed in /etc/modprobe.d/raspi-blacklist.conf
+sudo raspi-config # Expand Filesystem
+sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
+sudo reboot
+```
 
 
 Install dependencies
 ---------------------
+[rpi-source](https://github.com/notro/rpi-source/wiki) is used to download a matching kernel source
+```text
+sudo wget https://raw.githubusercontent.com/notro/rpi-source/master/rpi-source -O /usr/bin/rpi-source && sudo chmod +x /usr/bin/rpi-source && /usr/bin/rpi-source -q --tag-update
+```
 
+Needed for *make menuconfig*
 ```text
 sudo apt-get update
 sudo apt-get -y install libncurses5-dev
@@ -53,20 +64,36 @@ sudo smbpasswd -a pi
 Home directory for user _pi_ will be available at ```\\xxx.xxx.xxx.xxx\pi```
 
 
-Possibly update gcc
------------------------
-Use this guide: https://github.com/notro/fbtft-spindle/wiki/Building-kernel-modules  
-Do not install the kernel source according to that guide.
-
-Source
----------------------
-We don't need the complete git history (--depth 1). This will speed things up considerly.
+Fetch kernel source
+-------------------
+Get source, but don't prepare for building yet.
 ```text
-cd
-git clone --depth 1 git://github.com/raspberrypi/linux.git
+REPO_URI=https://github.com/notro/rpi-firmware rpi-source --nomake
+ERROR:
+gcc version check: mismatch between gcc (4.6.3) and /proc/version (4.7.2)
+```
+Follow this guide: [gcc version check](https://github.com/notro/rpi-source/wiki#gcc-version-check)
+
+
+```text
+REPO_URI=https://github.com/notro/rpi-firmware rpi-source --nomake
+ *** gcc version check: OK
+ *** rpi-update: https://github.com/notro/rpi-firmware
+ *** Firmware revision: b77683205688d3f6ae2b32a3c7f4e63de1c06a5d
+ *** Linux source commit: 342abe67d0e1f12eae17562bfe7615143d2618d1
+ *** Download kernel source
+     113MB
+ *** Unpack kernel source
+ *** set 'EXTRAVERSION = +' in Makefile
+ *** Create symlink: /home/pi/linux
+ *** Create /lib/modules/<ver>/{build,source} symlinks
+ *** .config
+ *** Module.symvers
 ```
 
+
 FBTFT source
+------------
 ```text
 cd ~/linux/drivers/video/
 git clone https://github.com/notro/fbtft.git
@@ -81,28 +108,21 @@ Preparation
 --------------------
 
 ```text
-sudo cp /root/.rpi-firmware/extra/{.config,Module.symvers} ~/linux/
-sudo chown pi:pi ~/linux/{.config,Module.symvers}
-```
-
-```text
 cd ~/linux
-make prepare scripts
+make modules_prepare
 ```
+If config asks if it should build (NEW) FBTFT drivers, answer m for module. Just press enter to get the default value for any other changes.
 
 
 Build
 -------------
-Lets make sure it builds before we start changing things.
+Let's make sure it builds before we start changing things.
 
 This can be run from any directory
 ```text
 make -C ~/linux SUBDIRS=drivers/video/fbtft modules
-
 ```
-If config asks if it should build FBTFT drivers, answer m for module. Just press enter to get the default value for any other changes.
-
-If you are just building the latest source and not adding a driver or display, skip to [Install](Development#install)
+If you just want to build the latest source and not add a driver or display, skip to [Install](Development#install)
 
 
 Example driver: fb_hello
@@ -121,6 +141,7 @@ config FB_TFT_HELLO
 Add to ```~/linux/drivers/video/fbtft/Makefile```
 ```text
 obj-$(CONFIG_FB_TFT_HELLO)       += fb_hello.o
+
 ```
 
 Create ```~/linux/drivers/video/fbtft/fb_hello.c```
@@ -177,6 +198,7 @@ MODULE_ALIAS("platform:" DRVNAME);
 MODULE_DESCRIPTION("FB driver for the Hello LCD Controller");
 MODULE_AUTHOR("Me");
 MODULE_LICENSE("GPL");
+
 ```
 
 
@@ -184,7 +206,8 @@ Example display: hello
 ----------------------
 This shows how to add a device for the Hello 1.5 inch display, which uses the SPI bus.
 
-Add to ```static struct fbtft_device_display displays[]``` in file ```~/linux/drivers/video/fbtft/fbtft_device.c```
+Add to ```static struct fbtft_device_display displays[]``` in file ```~/linux/drivers/video/fbtft/fbtft_device.c```  
+Keep the list alphabetically sorted on *name*
 ```text
 	}, {
 		.name = "hello15",
@@ -205,6 +228,7 @@ Add to ```static struct fbtft_device_display displays[]``` in file ```~/linux/dr
 				},
 			}
 		}
+
 ```
 When you copy code from this webpage, all tabs are turned into spaces.
 If you want to submit your work for inclusion, it has to be tabs.
@@ -225,13 +249,13 @@ Start kernel configuration program
 cd ~/linux
 make menuconfig
 ```
-Enable fb_hello
+Enable fb_hello (press 'm')
 ```text
 Device Drivers  ---> Graphics support  --->  Support for small TFT LCD display modules  --->
 
 <M>   Example FBTFT driver
 ```
-This must be done every time the kernel config has been changed
+This has to be done every time the kernel config has changed
 ```text
 make prepare
 ```
@@ -287,7 +311,7 @@ Install
 ---------------------
 
 ```text
-# install the new driver
+# only install the new driver
 sudo cp ~/linux/drivers/video/fbtft/{fbtft_device.ko,fb_hello.ko} /lib/modules/$(uname -r)/kernel/drivers/video/fbtft/
 sudo depmod
 
@@ -335,4 +359,3 @@ This will show kernel error messages and worse when user _pi_ is logged in.
 
     sudo service rsyslog restart
 
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Development)
