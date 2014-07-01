@@ -1,19 +1,39 @@
-The FBTFT module and drivers is now considered to be stable.
+The FBTFT module and drivers are now considered to be stable.
 
 **Download statistics**  
 
-The kernel is also distributed via rpi-update, so I don't have statistics on those.
+The kernels are also distributed via rpi-update, so I don't have statistics on those.
 
-Image                                             | Downloads
---------------------------------------------------|----------
-2013-12-20-wheezy-raspbian-2014-01-03-fbtft       | 2735
-2013-05-25-wheezy-raspbian-2013-07-07-fbtft       | 6485
-2013-02-09-wheezy-raspbian-2013-06-14-fbtft       | 1792
-2013-02-09-wheezy-raspbian-2013-05-24-fbtft       |  829
-2013-02-09-wheezy-raspbian-2013-05-07-fbtft       |  634
-2013-02-09-wheezy-raspbian-2013-04-25-fbtft       |   90
-2013-02-09-wheezy-raspbian-2013-04-11-fbtft       |   32
+FBTFT image download statistics
 
-Last update: 18. Februar 2014
+#### 2014 images
+Images                                                           |  Jan |  Feb |  Mar |  Apr |  May |  Jun 
+-----------------------------------------------------------------|------|------|------|------|------|------
+2013-12-20-wheezy-raspbian-2014-01-03-fbtft.zip                  | 1192 | 2334 | 1208 |  325 |      |      
+2014-01-07-wheezy-raspbian-2014-02-03-fbtft-hy28a.zip            |      |  285 |  206 |   22 |      |      
+2014-01-07-wheezy-raspbian-2014-02-03-fbtft-hy28b.zip            |      |  311 |  275 |   78 |      |      
+2014-01-07-wheezy-raspbian-2014-02-03-fbtft-rpi-display.zip      |      |  855 |  421 |   46 |      |      
+2014-01-07-wheezy-raspbian-2014-02-03-fbtft-tinylcd35.zip        |      |  199 |  154 |   10 |      |      
+2014-01-07-wheezy-raspbian-2014-03-12-fbtft-builtin-firmware.zip |      |      |  339 | 1687 |  847 | 1743 
+2014-01-07-wheezy-raspbian-2014-03-12-fbtft-hy28a.zip            |      |      |  635 |  213 |  171 |  255 
+2014-01-07-wheezy-raspbian-2014-03-12-fbtft-hy28b.zip            |      |      |  259 | 1063 | 1329 |  652 
+2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip  |      |      |  260 |  790 | 1166 | 3461 
+
+Images for the PiTFT and RPi-Display are sourced by their respective makers.
+
+#### 2013 images
+Images                                                |  Apr |  May |  Jun |  Jul |  Aug |  Sep |  Oct |  Nov |  Dec |  Jan |  Feb |  Mar |  Apr 
+------------------------------------------------------|------|------|------|------|------|------|------|------|------|------|------|------|------
+2013-02-09-wheezy-raspbian-2013-04-07-fbtft.zip       |   88 |      |      |      |   15 |      |   16 |      |      |      |      |      | 
+2013-02-09-wheezy-raspbian-2013-04-11-fbtft.zip       |      |      |      |      |      |      |   10 |      |      |      |      |      | 
+2013-02-09-wheezy-raspbian-2013-05-07-fbtft.zip       |      |  490 |  113 |      |      |      |      |    9 |      |      |      |      | 
+2013-02-09-wheezy-raspbian-2013-05-24-fbtft.zip       |      |   41 |  753 |      |      |      |      |      |      |      |   21 |      | 
+2013-02-09-wheezy-raspbian-ili9341-cnvogelg-fbtft.zip |      |   32 |      |  233 |   48 |   20 |   27 |  129 |   15 |   40 |      |      | 
+2013-05-25-wheezy-raspbian-2013-06-14-fbtft.zip       |      |      |  118 | 1493 |   40 |   31 |   22 |   23 |   50 |      |   11 |      | 
+2013-05-25-wheezy-raspbian-2013-07-07-fbtft.zip       |      |      |      | 1131 | 1195 | 1149 | 1040 |  902 |  906 |  128 |   76 |   76 | 1406
+
+
+
+Last update: 1. July 2014
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Status)
