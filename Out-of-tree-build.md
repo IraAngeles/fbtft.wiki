@@ -10,6 +10,7 @@ It is possible to build FBTFT out-of-tree if the [prerequisites](https://github.
 ```
 FB_BACKLIGHT is optional
 
+Thanks to [wrobell](https://github.com/wrobell) and [mweal-ed](https://github.com/mweal-ed) for making this happen.
 
 Beagle Bone Black
 -----------------
