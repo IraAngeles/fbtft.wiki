@@ -57,7 +57,7 @@ CONFIG_FB_SYS_IMAGEBLIT=y
 CONFIG_FB_SYS_FOPS=y
 CONFIG_FB_DEFERRED_IO=y
 ```
-FB_BACKLIGHT is missing, which turns off the builtin FBTFT backlight handling.  
+FB_BACKLIGHT is missing, which disables the builtin FBTFT backlight handling.  
 
 
 #### Kernel headers
