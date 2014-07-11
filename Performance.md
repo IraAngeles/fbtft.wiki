@@ -173,7 +173,7 @@ DISTORTED IMAGE
 
 Without dma
 ```text
-sudo modprobe --first-time fbtft
+sudo modprobe --first-time fbtft dma=0
 sudo modprobe fbtft_device name=sainsmart32_spi rotate=90 speed=16000000 debug=$((1<<5)) gpios=reset:25,dc:24
 mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
 [ 6957.960868] fb_ssd1289 spi0.0: Display update: 1529 kB/s (98.041 ms), fps=7 (140.003 ms)
