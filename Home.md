@@ -97,6 +97,11 @@ REPO_URI=https://github.com/notro/rpi-firmware rpi-source
 
 Image Download
 ---------------
+
+**Important**  
+Networking is broken on this image with Raspberry Pi model B+ (the latest FBTFT kernel does work however, but rpi-update can't get it without networking).
+
+
 **Raspberry Pi image with FBTFT support.**  
 Wiki: https://github.com/notro/fbtft-spindle/wiki/FBTFT-image
 * [2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip](http://tronnes.org/downloads/2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip)  
