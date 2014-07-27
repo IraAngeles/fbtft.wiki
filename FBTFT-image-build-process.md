@@ -1,3 +1,5 @@
+**Note:** This is obsolete. [fbtft-spindle](https://github.com/notro/fbtft-spindle/wiki) is used now.
+
 This shows the steps used to make the prebuilt FBTFT images. All done on the Raspberry Pi itself.
 
 Start with a fresh image: [2013-12-20-wheezy-raspbian](http://downloads.raspberrypi.org/raspbian/images/raspbian-2013-12-24/2013-12-20-wheezy-raspbian.zip)
