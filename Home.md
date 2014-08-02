@@ -64,6 +64,13 @@ A particular commit can be installed like this (preferred method on a slow netwo
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
+* 2014-08-02  
+  * add er_tftm050_2 and er_tftm070_5 support
+  * add RA8875 support
+  * add support for PiScreen
+  * add ILI9486 support
+  * add S6D02A1 support (Wolfgang Buening)
+
 * [2014-06-14 (b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)](https://github.com/notro/rpi-firmware/tree/b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)  
   * fb_ssd1351: Add rotation support
   * Add Waveshare 2.2" (bd663474 & upd161704) support
@@ -73,16 +80,6 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 * [2014-03-28 (4454767d09c992a132403079f3c9006a5191e9ad)](https://github.com/notro/rpi-firmware/tree/4454767d09c992a132403079f3c9006a5191e9ad)  
   * fix stmpe-ts
   * add rpi_power_switch
-
-* [2014-03-08 (0c4298610a258af0c11817e53b53fb791fe91de1)](https://github.com/notro/rpi-firmware/tree/0c4298610a258af0c11817e53b53fb791fe91de1)  
-  * fix path in install_kernel_source
-
-* [2014-03-08 (2476ca9c9e52f864d5d46fbaf12e793c5dd10ae4)](https://github.com/notro/rpi-firmware/tree/2476ca9c9e52f864d5d46fbaf12e793c5dd10ae4)  
-  * add extra/{git_hash,install_kernel_source}
-
-* [2014-03-06 (3d27746905c92164f915bba7c90f34d96f609195)](https://github.com/notro/rpi-firmware/tree/3d27746905c92164f915bba7c90f34d96f609195)  
-  * Add displays rpi-display and pitft. Add modules 'stmpe' and 'gpio_backlight'
-  * DMA is enabled by default
 
 * [Changelog](wiki/Changelog)
 
