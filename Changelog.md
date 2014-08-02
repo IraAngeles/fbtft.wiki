@@ -1,5 +1,11 @@
 rpi-update
 ----------
+* 2014-08-02  
+  * add er_tftm050_2 and er_tftm070_5 support
+  * add RA8875 support
+  * add support for PiScreen
+  * add ILI9486 support
+  * add S6D02A1 support (Wolfgang Buening)
 
 * [2014-06-14 (b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)](https://github.com/notro/rpi-firmware/tree/b77683205688d3f6ae2b32a3c7f4e63de1c06a5d)  
   * fb_ssd1351: Add rotation support
