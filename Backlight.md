@@ -12,7 +12,7 @@ These drivers will have backlight power control exposed in the sysfs filesystem.
 Brightness is currently not supported (need a kernel PWM driver for the Raspberry Pi).
 
 Reference:
-http://www.mjmwired.net/kernel/Documentation/ABI/stable/sysfs-class-backlight
+https://www.kernel.org/doc/Documentation/ABI/stable/sysfs-class-backlight
 
 Also see [Console blanking](Boot-console#console-blanking)
 
