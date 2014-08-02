@@ -1,7 +1,9 @@
 ### TFT01-2.2SP
 
 Product page: http://www.elecfreaks.com/store/22%E2%80%99-tft-lcd-tft0122sp-p-672.html (cheap on [Ebay](http://search.ebay.com/2.2-spi-tft-ili9341))  
-Blog post: http://marcosgildavid.blogspot.no/2014/02/getting-ili9341-spi-screen-working-on.html
+Blog posts: 
+* http://blog.riyas.org/2014/07/quickly-test-il9341-22-inch-22-spi-tft-raspbmc-fbtft.html
+* http://marcosgildavid.blogspot.no/2014/02/getting-ili9341-spi-screen-working-on.html
 
 
 ### HY-1.8 SPI
