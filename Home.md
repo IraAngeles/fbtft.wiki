@@ -26,12 +26,6 @@ Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
 
-[rpi-update](https://github.com/Hexxeh/rpi-update) is used to install this kernel.  
-It must have REPO_URI support (auto updating doesn't work, since it overwrites the REPO_URI variable):
-```bash
-sudo wget https://raw.github.com/Hexxeh/rpi-update/master/rpi-update -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
-```
-
 Raspian: Remember to expand the filesystem if you haven't done so
 ```bash
 sudo raspi-config
@@ -59,7 +53,7 @@ FBTFT drivers as loadable modules and latest raspberrypi/linux version
 sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=latest rpi-update
 sudo reboot
 ```
-A particular commit can be installed like this (preferred method on a slow network connection: [Use wget/zip instead of Git](https://github.com/Hexxeh/rpi-update/issues/95#issuecomment-22515258)):
+A particular commit can be installed like this:
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
