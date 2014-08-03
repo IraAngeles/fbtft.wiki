@@ -383,6 +383,6 @@ tinylcd35
 
 Product page: http://www.tinylcd.com/product.php?id_product=24
 
-The seller won't give up info on the LCD controller used. My best guess is a [ILI9486](http://www.displayfuture.com/Display/datasheet/controller/ILI9486.pdf) clone.
+The seller won't give up info on the LCD controller used.
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
