@@ -25,6 +25,8 @@ Module                                                     | Size |  Res.   |  T
 
 #### FBTFT devices
 
+**Note:** This list is not complete. See the displays array in [fbtft_device.c](https://github.com/notro/fbtft/blob/master/fbtft_device.c)
+
 Module                 | Device            | Driver          | Interface  | FPS*| Test*| Note
 -----------------------|-------------------|-----------------|------------|-----|------|------------
 Generic driver         | flexfb            | [flexfb](flexfb)| SPI 8-bit  |     |      |
