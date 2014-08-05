@@ -166,7 +166,7 @@ Drop into a shell during initramfs script execution: add to cmdline.txt: ```brea
 
 **Plymouth debug log**
 
-Add ```plymouth:debug``` to cmdline.txt  
+Add ```plymouth.debug``` to cmdline.txt  
 Result in: /var/log/plymouth-debug.log
 
 
