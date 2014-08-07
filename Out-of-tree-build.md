@@ -15,6 +15,8 @@ Thanks to [wrobell](https://github.com/wrobell) and [mweal-ed](https://github.co
 Beagle Bone Black
 -----------------
 
+Prebuilt modules from this example: [fbtft-2014-02-07-3.8.13-bone50.tar.gz](http://tronnes.org/downloads/fbtft-2014-02-07-3.8.13-bone50.tar.gz)
+
 I'm using BBB as an example.
 
 Debian image used:
@@ -107,4 +109,27 @@ $ sudo modprobe fbtft_device name=hy28b busnum=1 #gpios=reset:XX
 $ dmesg | tail
 <snip>
 [74822.230273] graphics fb1: fb_ili9325 frame buffer, 240x320, 150 KiB video memory, 4 KiB DMA buffer memory, fps=51, spi1.0 at 48 MHz
+```
+
+#### ADS7846
+
+While we're at it, let's look at the ads7846 touch controller as well.  
+This kernel has ads7846 builtin, but it doesn't have Device Tree support (kernel is 3.8.13, DT support added in 3.11).  
+To remedy this we use [ads7846_device](https://github.com/notro/fbtft_tools/wiki/ads7846_device).
+
+```
+$ git clone https://github.com/notro/fbtft_tools
+$ cd fbtft_tools/ads7846_device/
+$ make
+$ sudo make install
+$ sudo depmod
+
+# example
+$ sudo modprobe ads7846_device busnum=1 gpio_pendown=117 x_plate_ohms=100 pressure_max=255
+$ dmesg
+[   82.150530] edma-dma-engine edma-dma-engine.0: allocated channel for 0:45
+[   82.150702] edma-dma-engine edma-dma-engine.0: allocated channel for 0:44
+[   82.151310] spi1.1 supply vcc not found, using dummy regulator
+[   82.156800] ads7846 spi1.1: touchscreen, irq 245
+[   82.162215] input: ADS7846 Touchscreen as /devices/ocp.3/481a0000.spi/spi_master/spi1/spi1.1/input/input3
 ```
