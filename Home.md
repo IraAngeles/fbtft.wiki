@@ -181,8 +181,7 @@ options fbtft_device name=adafruit22
 ```
 
 
-If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).  
-For the Raspberry Pi, the [Other projects](http://www.raspberrypi.org/phpBB3/viewforum.php?f=41) forum can be used to discuss these kinds of displays.
+If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).
 
  Thanks
 --------
