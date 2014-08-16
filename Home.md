@@ -48,7 +48,7 @@ FBTFT drivers [built into](https://github.com/notro/rpi-firmware/wiki/branch:-bu
 sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=builtin rpi-update
 sudo reboot
 ```
-FBTFT drivers as loadable modules and latest raspberrypi/linux version
+FBTFT drivers as loadable modules and latest raspberrypi/linux version (uses [Device Tree](wiki/Device-Tree))
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=latest rpi-update
 sudo reboot
