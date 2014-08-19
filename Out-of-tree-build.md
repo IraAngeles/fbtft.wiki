@@ -113,8 +113,8 @@ $ dmesg | tail
 
 #### ADS7846
 
-While we're at it, let's look at the ads7846 touch controller as well.  
-This kernel has ads7846 builtin, but it doesn't have Device Tree support (kernel is 3.8.13, DT support added in 3.11).  
+While we're at it, let's look at the ads7846 touch driver as well.  
+This kernel has ads7846 builtin, but the driver doesn't have Device Tree support (kernel is 3.8.13, DT support added in 3.11).  
 To remedy this we use [ads7846_device](https://github.com/notro/fbtft_tools/wiki/ads7846_device).
 
 ```
