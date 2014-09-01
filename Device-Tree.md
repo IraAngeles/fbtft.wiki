@@ -27,7 +27,7 @@ $ sudo apt-get install device-tree-compiler
 $ dtc -v
 Version: DTC 1.3.0
 ```
-This dtc version can't add properties, only change the ones currently there. Build dtc from source to be able to add properties.
+This dtc version can't add properties (in dtb), only change the ones currently there. Build dtc from source to be able to add properties.
 
 There are two ways to change the Device Tree:
 - use fdtput to change the binary .dtb directly
