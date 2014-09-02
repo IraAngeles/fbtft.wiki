@@ -192,7 +192,7 @@ Without the help from other people, this project would not exist
 * [Texy](http://www.raspberrypi.org/forums/memberlist.php?mode=viewprofile&u=12676) has provided much input and testing that have helped move this project forward
 * Derek Campbell did the work to implement DMA
 * Several people have provided drivers and improvements
-* [Donations](http://tronnes.org/fbtft/donate.html) has helped me buy displays and accessories
+* [Donations](http://tronnes.org/fbtft/donate.html) have helped me buy displays and accessories
 
 Also thanks to people that help answering questions about FBTFT.
 
