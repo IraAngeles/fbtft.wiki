@@ -4,7 +4,7 @@ If 'led' is used, the backlight should turn off momentarily during initializatio
 One problem can be changing module parameters without unloading the module first. If modprobe sees that the module is already loaded, it returns without doing anything. The option *--first-time*, instructs modprobe to tell if the module is already loaded.
 
 ### Power supply
-Make sure you have an adequate power supply. A 3.5" display with backlight easily draws 200-300mA.  
+Make sure you have an adequate power supply.  
 A normal USB port on a computer will fail to deliver enough current (500mA).  
 I also depends on what else is connected to the Pi, and if networking is in use etc.  
 http://elinux.org/R-Pi_Troubleshooting#Troubleshooting_power_problems  
