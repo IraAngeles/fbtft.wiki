@@ -94,11 +94,9 @@ Wiki: https://github.com/notro/fbtft-spindle/wiki/FBTFT-image
 
 FBTFT drivers as loadable modules. See 'Step-by-step' for loading drivers.
 * [2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip](http://tronnes.org/downloads/2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip)
-* [2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip](http://tronnes.org/downloads/2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip)  
 
 FBFTF drivers are built into the kernel. More info: [branch: builtin](https://github.com/notro/rpi-firmware/wiki/branch:-builtin)
 * [2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip](http://tronnes.org/downloads/2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip)
-* [2014-01-07-wheezy-raspbian-2014-03-12-fbtft-builtin-firmware.zip](http://tronnes.org/downloads/2014-01-07-wheezy-raspbian-2014-03-12-fbtft-builtin-firmware.zip)  
 
 
 If you want to help out with my cost for displays and other accessories related to this project:  
