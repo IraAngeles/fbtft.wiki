@@ -19,7 +19,7 @@ Images                                                           |  Jan |  Feb |
 2014-01-07-wheezy-raspbian-2014-03-12-fbtft-hy28b.zip            |      |      |  259 | 1063 | 1329 |  652 |  809 |  777 |  122 |
 2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip  |      |      |  260 |  790 | 1166 | 3461 |  816 |  316 |   13 |
 2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip |      |      |      |      |      |      |   37 | 1864 | 1338 |
-2014-06-20-wheezy-raspbian-2014-07-25-fbtft-hy28b.zip            |      |      |      |      |      |      |   64 | 2905 |   55 |
+2014-06-20-wheezy-raspbian-2014-07-25-fbtft-hy28b.zip            |      |      |      |      |      |      |      |      |   55 |
 2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip  |      |      |      |      |      |      |   64 | 2905 |  592 |
 
 Images for the PiTFT and RPi-Display are sourced by their respective makers.
