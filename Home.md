@@ -5,7 +5,6 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 * [Supported LCD modules](wiki/LCD-Modules)
 * [Raspberry Pi LCD Shields](wiki/LCD-Shields)
-* [Raspberry Pi Display shield comparison](wiki/Raspberry-Pi-Display-shield-comparison)
 * [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki#wiki-step-by-step-using-fbtft)
 * [Install](https://github.com/notro/fbtft/wiki#wiki-install)
 * [Using fbtft_device](wiki/fbtft_device)
@@ -14,6 +13,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [Backlight](wiki/Backlight)
 * [Touchpanel](wiki/Touchpanel)
 * [Source code](https://github.com/notro/fbtft)
+* [News](wiki/News)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
@@ -21,6 +21,8 @@ For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pag
 
 **Official Raspberry Pi Display**: http://raspi.tv/2014/raspberry-pi-official-7-inch-dsi-prototype-preview
 
+**Cool**  
+David Menting is using FBTFT in this 16 display art work: https://vimeo.com/111864314
 
 Install
 -------
