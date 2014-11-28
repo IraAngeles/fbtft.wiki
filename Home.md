@@ -60,6 +60,13 @@ A particular commit can be installed like this:
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
+* 2014-11-28
+  * [add support for AGM1264K-FL](https://github.com/notro/fbtft/commit/de1c2adfbb7b04b90a02d0e4cf6d7d923bab3656)
+  * [uc1701: add support for UC1701](https://github.com/notro/fbtft/commit/43d452d3b2f4ce9193103603bb453d4a97ff11f6)
+  * [fbtft_device: add adafruit28](https://github.com/notro/fbtft/commit/32995715c7fb161bf539fefc7e250fef3599cd61)
+  * [add ILI9481 support](https://github.com/notro/fbtft/commit/a693c8e3692f6a4fb67468a2d3b3fdd35b9aa2e2)
+  * [add support for the TLS8204 used in the latest Nokia 3310 displays](https://github.com/notro/fbtft/commit/6da654310724c31622afa8c7d12211a6e33ec18d)
+
 * 2014-08-02  
   * add er_tftm050_2 and er_tftm070_5 support
   * add RA8875 support
@@ -72,10 +79,6 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
   * Add Waveshare 2.2" (bd663474 & upd161704) support
   * install_kernel_source is removed
   * rpi-source support added
-
-* [2014-03-28 (4454767d09c992a132403079f3c9006a5191e9ad)](https://github.com/notro/rpi-firmware/tree/4454767d09c992a132403079f3c9006a5191e9ad)  
-  * fix stmpe-ts
-  * add rpi_power_switch
 
 * [Changelog](wiki/Changelog)
 
