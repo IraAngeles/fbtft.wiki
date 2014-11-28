@@ -17,8 +17,6 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
-**Important**: See [X windows doesn't work on 2013-12-20-wheezy-raspbian](https://github.com/notro/fbtft/issues/63) for startx workaround
-
 **Official Raspberry Pi Display**: http://raspi.tv/2014/raspberry-pi-official-7-inch-dsi-prototype-preview
 
 **Cool**  
@@ -28,13 +26,15 @@ Install
 -------
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
 
-Raspian: Remember to expand the filesystem if you haven't done so
+**Raspian checklist**
 ```bash
+# Expand the filesystem
 sudo raspi-config
-```
 
-Raspian: Remember to enable SPI if needed
-```bash
+# Change fb0 to fb1
+sudo nano /usr/share/X11/xorg.conf.d/99-fbturbo.conf
+
+# Enable SPI if needed
 # remove or comment out the spi blacklist line
 sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
