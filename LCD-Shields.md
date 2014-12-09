@@ -1,5 +1,10 @@
 Please help keep this list updated with new display shields that uses FBTFT. Add to the top of the list.
 
+## PiTFT - Assembled 480x320 3.5" TFT+Touchscreen 
+[![pitft35](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=https://www.adafruit.com/images/970x728/2097-05.jpg)](https://www.adafruit.com/products/2097)  
+Product page: https://www.adafruit.com/products/2097  
+The FBTFT kernel and image doesn't support this display. Adafruit provides it's own kernel.
+
 ##  3.5 inch TFT Display (320x480)
 [![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://www.neosecsolutions.com//images/products/originals/28_125_display%20pcb_image%2002222.jpg)](http://www.neosecsolutions.com//index.php?cPath=17)  
 Category page: http://www.neosecsolutions.com//index.php?cPath=17  
