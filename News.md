@@ -1,5 +1,9 @@
 Some FBTFT related news
 
+- [MinnowBoard Max: Display](http://www.mjoldfield.com/atelier/2014/12/mbmx-display.html)
+
+- [Intel Galileo: TFT screen working under Linux framebuffer driver](https://communities.intel.com/thread/49119)
+
 - [Pristitrope (16 LCD screens)](http://vimeo.com/111864314) (*2014-11-14*)
 
 - [Intel Edison: Linux Framebuffer drivers for small TFT LCD display modules](https://communities.intel.com/thread/56538) (*2014-10-30*)
