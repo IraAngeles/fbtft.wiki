@@ -1,5 +1,7 @@
 The FBTFT module and drivers are now considered to be stable.
 
+The next version of FBTFT is in the works: https://github.com/notro/fbdbi
+
 **Download statistics**  
 
 The kernels are also distributed via rpi-update, so I don't have statistics on those.
@@ -7,8 +9,8 @@ The kernels are also distributed via rpi-update, so I don't have statistics on t
 FBTFT image download statistics
 
 #### 2014 images
-Images                                                           |  Jan |  Feb |  Mar |  Apr |  May |  Jun |  Jul |  Aug |  Sep |  Oct |  Nov |
------------------------------------------------------------------|------|------|------|------|------|------|------|------|------|------|------|
+Images                                                           |  Jan |  Feb |  Mar |  Apr |  May |  Jun |  Jul |  Aug |  Sep |  Oct |  Nov |  Dec
+-----------------------------------------------------------------|------|------|------|------|------|------|------|------|------|------|------|------
 2013-12-20-wheezy-raspbian-2014-01-03-fbtft.zip                  | 1192 | 2334 | 1208 |  325 |      |      |      |      |      |      |      |
 2014-01-07-wheezy-raspbian-2014-02-03-fbtft-hy28a.zip            |      |  285 |  206 |   22 |      |      |      |      |      |      |      |
 2014-01-07-wheezy-raspbian-2014-02-03-fbtft-hy28b.zip            |      |  311 |  275 |   78 |      |      |      |      |      |      |      |
@@ -18,19 +20,20 @@ Images                                                           |  Jan |  Feb |
 2014-01-07-wheezy-raspbian-2014-03-12-fbtft-hy28a.zip            |      |      |  635 |  213 |  171 |  255 |  262 |  151 |  228 |      |      |
 2014-01-07-wheezy-raspbian-2014-03-12-fbtft-hy28b.zip            |      |      |  259 | 1063 | 1329 |  652 |  809 |  777 |  122 |      |      |
 2014-01-07-wheezy-raspbian-2014-03-12-fbtft-master-firmware.zip  |      |      |  260 |  790 | 1166 | 3461 |  816 |  316 |   13 |      |      |
-2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip |      |      |      |      |      |      |   37 | 1864 | 1338 |  574 | 2822 |
-2014-06-20-wheezy-raspbian-2014-07-25-fbtft-hy28b.zip            |      |      |      |      |      |      |      |      |   55 |  348 |  850 |
-2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip  |      |      |      |      |      |      |   64 | 2905 |  592 | 5645 | 1070 |
-2014-06-20-wheezy-raspbian-2014-07-25-fbtft-tinylcd35.zip        |      |      |      |      |      |      |      |      |      |   24 |  463 |
+2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip |      |      |      |      |      |      |   37 | 1864 | 1338 |  574 | 2822 | 1744
+2014-06-20-wheezy-raspbian-2014-07-25-fbtft-hy28b.zip            |      |      |      |      |      |      |      |      |   55 |  348 |  850 |  255
+2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip  |      |      |      |      |      |      |   64 | 2905 |  592 | 5645 | 1070 | 2655
+2014-06-20-wheezy-raspbian-2014-07-25-fbtft-tinylcd35.zip        |      |      |      |      |      |      |      |      |      |   24 |  463 |   25
 
-Images added up            |  Jan |  Feb |  Mar |  Apr |  May |  Jun |  Jul |  Aug |  Sep |  Oct |  Nov |
----------------------------|------|------|------|------|------|------|------|------|------|------|------|
-fbtft-builtin-firmware.zip |      |      |  339 | 1687 |  847 | 1743 |  297 | 1892 | 1347 |  574 | 2822 |
-fbtft-master-firmware.zip  | 1192 | 2334 | 1468 | 1015 | 1166 | 3461 |  880 | 3221 |  605 | 5645 | 1070 |
-fbtft-hy28a.zip            |      |  285 |  841 |  235 |  171 |  255 |  262 |  151 |  228 |      |      |
-fbtft-hy28b.zip            |      |  311 |  534 | 1142 | 1329 |  652 |  809 |  777 |  177 |  348 |  850 |
-fbtft-rpi-display.zip      |      |  855 |  421 |   46 |      |      |      |      |      |      |      |
-fbtft-tinylcd35.zip        |      |  199 |  154 |   10 |      |      |      |      |      |   24 |  463 |
+Images added up            |  Jan |  Feb |  Mar |  Apr |  May |  Jun |  Jul |  Aug |  Sep |  Oct |  Nov |  Dec | Total
+---------------------------|------|------|------|------|------|------|------|------|------|------|------|------|-------
+fbtft-builtin-firmware.zip |      |      |  339 | 1687 |  847 | 1743 |  297 | 1892 | 1347 |  574 | 2822 | 1744 | 13292
+fbtft-master-firmware.zip  | 1192 | 2334 | 1468 | 1015 | 1166 | 3461 |  880 | 3221 |  605 | 5645 | 1070 | 2655 | 24712
+fbtft-hy28a.zip            |      |  285 |  841 |  235 |  171 |  255 |  262 |  151 |  228 |      |      |      |  2428
+fbtft-hy28b.zip            |      |  311 |  534 | 1142 | 1329 |  652 |  809 |  777 |  177 |  348 |  850 |  255 |  7184
+fbtft-tinylcd35.zip        |      |  199 |  154 |   10 |      |      |      |      |      |   24 |  463 |   25 |   875
+
+Total 48491
 
 Images for the PiTFT and RPi-Display are sourced by their respective makers.
 
