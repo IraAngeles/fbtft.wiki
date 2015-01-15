@@ -7,7 +7,7 @@ To understand the need for this module we need to know a little bit about the Li
 For the kernel to operate some device like a keyboard or a screen, it needs to know how to do it.
 This is what a device driver provides, it's a piece of code. 
 But there is one piece missing, and that is something informing the kernel about the presence of the keyboard or screen.
-This is what the device provides. A device is a data structure that contains information about the device, like which bus it is connected to (SPI, PCI, USB), IO addresses and other device spesific information.
+This is what the device provides. A device is a data structure that contains information about the device, like which bus it is connected to (SPI, PCI, USB), IO addresses and other device specific information.
 When the kernel has a driver that supports a device, it hands control of the device to the driver ([binding.txt](http://www.mjmwired.net/kernel/Documentation/driver-model/binding.txt)).
 
 Some ways a Linux device can be created:
