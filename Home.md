@@ -12,15 +12,14 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [Debug](wiki/Debug)
 * [Backlight](wiki/Backlight)
 * [Touchpanel](wiki/Touchpanel)
-* [Source code](https://github.com/notro/fbtft)
+* [Source code](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing)
 * [News](wiki/News)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
-**Official Raspberry Pi Display**: http://raspi.tv/2014/raspberry-pi-official-7-inch-dsi-prototype-preview
+**FBTFT development has moved**  
+The FBTFT drivers are now in the Linux kernel [staging tree](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing) ([details](wiki/Development)).
 
-**Cool**  
-David Menting is using FBTFT in this 16 display art work: https://vimeo.com/111864314
 
 Install
 -------
