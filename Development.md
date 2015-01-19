@@ -1,3 +1,43 @@
+**2015-01-19**  
+The FBTFT drivers are now in the Linux kernel [staging tree](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing).  
+Development in this github repo has ceased and will move to the staging tree.
+
+Mailinglist: [Linux Driver Project Developer List](http://driverdev.linuxdriverproject.org/mailman/listinfo/driverdev-devel)  
+Video: [Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
+
+The path from the staging tree to Linus' tree:
+```
+> So if I get this right, this is the tree I'll be basing my work on:
+> git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git
+> So what's with the various staging-* branches?
+
+I have 4 branches in that git tree:
+	master - copy of Linus's tree, used to make patches against.
+	staging-linus - patches to send to Linus for this -rc series
+	staging-next - patches to send to Linus for the next -rc series
+	staging-testing - patches that are being "tested" at the moment,
+	and will move to staging-next if they pass.
+
+These 28 patches went into staging-testing, and if everything looks ok,
+in a day or so will move automatically into staging-next.  When the next
+kernel is released by Linus (3.19), I will then have him pull from my
+staging-next branch during the merge window period (merge windows are
+for subsystem maintainers, not normal developers).
+
+Then, after the big merge window is over, I will take bugfixes that need
+to get into this kernel release into staging-linus, and stuff for the
+next release (new drivers, changes not fixing regressions, etc.) into
+the staging-next branch.
+
+staging-next and staging-linus are pulled into the linux-next tree every
+day (see Documenatation/development_model/ for more details about all of
+this.)
+
+So do your work against staging-testing, and all should be fine.
+```
+
+**Obsolete**
+
 This is a step-by-step guide showing how to add and compile a new FBTFT driver in 30 minutes.  
 
 This guide can also be used to get the latest driver update, if a new kernel hasn't been released yet.  
