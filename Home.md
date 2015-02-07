@@ -37,7 +37,7 @@ sudo nano /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 
 The FBTFT kernel is now Device Tree enabled, following the way of the official kernel.  
 It works both with Pi1 and Pi2.  
-There are still wrinkles to iron out in the official kernel, so those will also be present in this kernel.
+There are still wrinkles to iron out in the official kernel, so those will also be present in the FBTFT kernel.
 
 To continue using fbtft_device, add to /boot/config.txt:
 ```
