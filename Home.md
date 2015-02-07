@@ -33,10 +33,32 @@ sudo raspi-config
 # Change fb0 to fb1
 sudo nano /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 
-# Enable SPI if needed
-# remove or comment out the spi blacklist line
-sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
+
+The FBTFT kernel is now Device Tree enabled, following the way of the official kernel.  
+It works both with Pi1 and Pi2.  
+There are still wrinkles to iron out in the official kernel, so those will also be present in this kernel.
+
+To continue using fbtft_device, add to /boot/config.txt:
+```
+dtparam=spi=on
+```
+
+With Device Tree there is no need for fbtft_device, ads7846_device and friends. Device Tree overlays can be used instead.  
+These overlays are currently available (choose one and add to config.txt):
+```
+dtoverlay=rpi-display
+dtoverlay=pitft
+dtoverlay=hy28a
+dtoverlay=piscreen
+```
+Note: I could not get touch to work with pitft on the Pi2 (alert me if this works for someone).  
+The module ```stmpe_ts``` must loaded manually.
+
+Refs:  
+- Sources: https://github.com/notro/fbtft/tree/master/dts/overlays/rpi  
+- This is from my earlier work on DT, and can be used as a source for info on displays that don't have an overlay yet: https://github.com/notro/fbtft/blob/master/dts/rpi.dts  
+- There is more info about DT overlays in /boot/overlays/README (Phil Elwell has done a great job on documenting this).
 
 **Install**  
 FBTFT drivers as loadable modules
@@ -44,20 +66,18 @@ FBTFT drivers as loadable modules
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
 sudo reboot
 ```
-FBTFT drivers [built into](https://github.com/notro/rpi-firmware/wiki/branch:-builtin) the kernel proper
+FBTFT drivers [built into](https://github.com/notro/rpi-firmware/wiki/branch:-builtin) the kernel proper (discontinued, 3.12.34)
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=builtin rpi-update
-sudo reboot
-```
-FBTFT drivers as loadable modules and latest raspberrypi/linux version (uses [Device Tree](wiki/Device-Tree))
-```bash
-sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=latest rpi-update
 sudo reboot
 ```
 A particular commit can be installed like this:
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
+
+* 2015-02-07
+  * Add Raspberry Pi 2 support
 
 * 2014-12-07
   * [fbtft_device: added support for waveshare32b](https://github.com/notro/fbtft/commit/e67014490a9df34b9a4bf04e49c50254aebc10a8)
