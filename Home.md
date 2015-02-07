@@ -50,6 +50,7 @@ These overlays are currently available (choose one and add to config.txt):
 dtoverlay=rpi-display
 dtoverlay=pitft
 dtoverlay=hy28a
+dtoverlay=hy28b
 dtoverlay=piscreen
 ```
 Note: I could not get touch to work with pitft on the Pi2 (alert me if this works for someone).  
