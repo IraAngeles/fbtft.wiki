@@ -26,14 +26,9 @@ Install
 Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
 
 **Raspian checklist**
-```bash
-# Expand the filesystem
-sudo raspi-config
-
-# Change fb0 to fb1
-sudo nano /usr/share/X11/xorg.conf.d/99-fbturbo.conf
-
-```
+- Expand the filesystem  
+  ```sudo raspi-config```
+- [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
 
 The FBTFT kernel is now Device Tree enabled, following the way of the official kernel.  
 It works both with Pi1 and Pi2.  
