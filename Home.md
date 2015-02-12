@@ -97,14 +97,12 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 
 * [Changelog](wiki/Changelog)
 
-Missing kernel modules?
+~~Missing kernel modules?~~
 -----------------------
-Use [rpi-source](https://github.com/notro/rpi-source/wiki) to get the matching kernel source, making it easy to build modules.  
-Run like this:  
-```text
-REPO_URI=https://github.com/notro/rpi-firmware rpi-source
-```
-[Examples on how to build various modules ](https://github.com/notro/rpi-source/wiki/Examples-on-how-to-build-various-modules)
+~~Use [rpi-source](https://github.com/notro/rpi-source/wiki) to get the matching kernel source, making it easy to build modules.~~  
+~~Run like this:~~  
+~~REPO_URI=https://github.com/notro/rpi-firmware rpi-source~~  
+~~[Examples on how to build various modules ](https://github.com/notro/rpi-source/wiki/Examples-on-how-to-build-various-modules)~~
 
 Image Download
 ---------------
