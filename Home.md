@@ -107,6 +107,11 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7
 Image Download
 ---------------
 
+**Discontinued**  
+2015-02-12  
+The FBTFT images are now discontinued (I don't have time to make new releases).  
+Most of the changes from the Raspian image are listed here: [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
+
 **Raspberry Pi image with FBTFT support.**  
 Wiki: https://github.com/notro/fbtft-spindle/wiki/FBTFT-image
 
