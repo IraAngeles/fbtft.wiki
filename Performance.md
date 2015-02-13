@@ -1,7 +1,9 @@
 This is some performance tests I have run on my displays.  
 Debug output is turned on to get fps numbers in the kernel log.  
 A full screen movie is run to make sure the entire display is updated for each frame sent.  
-Wiring: From the Raspberry Pi through a 16cm (6 inch) flat cable to a protoboard with a connector for the display.
+Wiring: From the Raspberry Pi through a 16cm (6 inch) flat cable to a protoboard with a connector for the display (unless it's a display HAT).
+
+These tests are run on an otherwise idle system. No competition for the internal memory bus. USB audio would most likely stutter.
 
 This video is used in the testing
 ```text
