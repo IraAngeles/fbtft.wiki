@@ -18,6 +18,13 @@ dtoverlay=foo
 ```
 Then reboot to load the overlay.
 
+**Do you want the overlay I have made?**  
+FBTFT has become such a success that I have way to much work with it. I'm now trying to back out of much of the work related to the end use of FBTFT. I do this in hope that I can spend some time on doing more development on the FBTFT core, which has hardly seen any real work execpt for the addition of DT support.
+
+I see the need for a way to share these overlays, to prevent everyone from doing the same work over and over again.
+But I currently don't have a solution for this which doesn't include me in the loop.
+
+
 
 Refs:
 - [Example FBTFT overlays](https://github.com/notro/fbtft/tree/master/dts/overlays/rpi)
