@@ -50,10 +50,7 @@ dtoverlay=piscreen
 Note: I could not get touch to work with pitft on the Pi2 (alert me if this works for someone).  
 The module ```stmpe_ts``` must loaded manually.
 
-Refs:  
-- Sources: https://github.com/notro/fbtft/tree/master/dts/overlays/rpi  
-- This is from my earlier work on DT, and can be used as a source for info on displays that don't have an overlay yet: https://github.com/notro/fbtft/blob/master/dts/rpi.dts  
-- There is more info about DT overlays in /boot/overlays/README (Phil Elwell has done a great job on documenting this).
+See for [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) more.
 
 **Install**  
 FBTFT drivers as loadable modules
