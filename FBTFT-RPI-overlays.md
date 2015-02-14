@@ -24,9 +24,10 @@ FBTFT has become such a success that I have way to much work with it. I'm now tr
 I see the need for a way to share these overlays, to prevent everyone from doing the same work over and over again.
 But I currently don't have a solution for this which doesn't include me in the loop.
 
+Discuss here: https://github.com/notro/fbtft/issues/245
 
 
-Refs:
+**Refs:**
 - [Example FBTFT overlays](https://github.com/notro/fbtft/tree/master/dts/overlays/rpi)
 - This is from my earlier work on DT, and can be used as a source for info on displays that don't have an overlay yet: https://github.com/notro/fbtft/blob/master/dts/rpi.dts
 - [Device Trees, Overlays and Parameters](https://github.com/raspberrypi/documentation/blob/master/configuration/device-tree.md)
