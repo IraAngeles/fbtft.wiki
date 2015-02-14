@@ -21,6 +21,7 @@ Then reboot to load the overlay.
 
 Refs:
 - [Example FBTFT overlays](https://github.com/notro/fbtft/tree/master/dts/overlays/rpi)
+- This is from my earlier work on DT, and can be used as a source for info on displays that don't have an overlay yet: https://github.com/notro/fbtft/blob/master/dts/rpi.dts
 - [Device Trees, Overlays and Parameters](https://github.com/raspberrypi/documentation/blob/master/configuration/device-tree.md)
 - /boot/overlays/README
 
