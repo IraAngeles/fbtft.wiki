@@ -8,11 +8,10 @@ These tests are run on an otherwise idle system. No competition for the internal
 This video is used in the testing
 ```text
 wget http://fredrik.hubbe.net/plugger/test.mpg
-```
 
-Testing is done with DMA support enabled (this is the default after 2014-02-22)
-```text
-sudo modprobe fbtft dma
+# on 480x320 displays, a custom version of the file is used
+sudo apt-get install mencoder
+mencoder test.mpg -ovc lavc -lavcopts vcodec=mpeg4 -vf scale=480:320 -o test_480_320.mpg
 ```
 
 What does the debug output mean? (dmesg)
@@ -28,6 +27,31 @@ fps=5 (180.026 ms)      - 180ms since last frame sent. Assuming a full update, t
 ```
 
 See [FPS](FPS) for info on the fps parameter.
+
+## MZ61581-PI-EXT
+
+Tontec 3.5" 480x320 touch display
+
+/boot/config.txt
+```
+dtoverlay=mz61581,debug=32
+```
+```
+$ mplayer -nolirc -vo fbdev2:/dev/fb1 test_480_320.mpg
+[    5.158540] graphics fb1: fb_s6d02a1 frame buffer, 480x320, 300 KiB video memory, 4 KiB DMA buffer memory, fps=33, spi0.0 at 128 MHz
+[   56.904256] fb_s6d02a1 spi0.0: Display update: 12273 kB/s (24.443 ms), fps=19 (50.048 ms)
+[   56.974248] fb_s6d02a1 spi0.0: Display update: 12267 kB/s (24.453 ms), fps=14 (69.984 ms)
+```
+/boot/config.txt
+```
+dtoverlay=mz61581,fps=50,debug=32
+```
+```
+$ mplayer -nolirc -vo fbdev2:/dev/fb1 test_480_320.mpg
+[    5.487452] graphics fb1: fb_s6d02a1 frame buffer, 480x320, 300 KiB video memory, 4 KiB DMA buffer memory, fps=50, spi0.0 at 128 MHz
+[   50.444463] fb_s6d02a1 spi0.0: Display update: 12235 kB/s (24.518 ms), fps=25 (39.995 ms)
+[   50.484470] fb_s6d02a1 spi0.0: Display update: 12231 kB/s (24.525 ms), fps=25 (40.000 ms)
+```
 
 ## PiTFT
 Raspberry Pi display shield
@@ -85,12 +109,6 @@ mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
 
 ## tinylcd35
 tinylcd.com 3.5" display.
-
-Make special test video for this display
-```text
-sudo apt-get install mencoder
-mencoder test.mpg -ovc lavc -lavcopts vcodec=mpeg4 -vf scale=480:320 -o test_480_320.mpg
-```
 
 ```text
 sudo modprobe fbtft_device name=tinylcd35 rotate=90 speed=32000000 debug=$((1<<5))
