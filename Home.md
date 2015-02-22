@@ -18,7 +18,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
 **FBTFT development has moved**  
-The FBTFT drivers are now in the Linux kernel [staging tree](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing) ([details](wiki/Development)).
+The FBTFT drivers are now in the Linux kernel: [drivers/staging/fbtft](https://github.com/torvalds/linux/tree/master/drivers/staging/fbtft) ([details](wiki/Development)).
 
 
 Install
