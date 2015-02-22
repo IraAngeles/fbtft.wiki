@@ -1,9 +1,21 @@
-**2015-01-19**  
-The FBTFT drivers are now in the Linux kernel [staging tree](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing).  
-Development in this github repo has ceased and will move to the staging tree.
+The FBTFT drivers are now in the Linux kernel: [drivers/staging/fbtft](https://github.com/torvalds/linux/tree/master/drivers/staging/fbtft).  
+Development in this github repo has ceased and moved to the [staging tree](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing).
 
-Mailinglist: [Linux Driver Project Developer List](http://driverdev.linuxdriverproject.org/mailman/listinfo/driverdev-devel)  
-Video: [Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
+[MAINTAINERS](https://github.com/torvalds/linux/blob/master/MAINTAINERS) entry:
+```
+FBTFT Framebuffer drivers
+M:	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+M:	Noralf Trønnes <noralf@tronnes.org>
+S:	Maintained
+F:	drivers/staging/fbtft/
+```
+
+Resources:
+- [Documentation/SubmittingPatches](https://www.kernel.org/doc/Documentation/SubmittingPatches)
+- [Documentation/SubmitChecklist](https://www.kernel.org/doc/Documentation/SubmitChecklist)
+- [Documentation/development-process/](https://www.kernel.org/doc/Documentation/development-process/)
+- Mailinglist: [Linux Driver Project Developer List](http://driverdev.linuxdriverproject.org/mailman/listinfo/driverdev-devel)
+- Video: [Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
 
 The path from the staging tree to Linus' tree:
 ```
@@ -398,4 +410,3 @@ Make file */etc/rsyslog.d/kern_pi.conf* with contents:
 This will show kernel error messages and worse when user _pi_ is logged in.
 
     sudo service rsyslog restart
-
