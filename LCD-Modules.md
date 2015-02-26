@@ -13,7 +13,7 @@ Module                                                     | Size |  Res.   |  T
 [Freetronics OLED128](LCD-Modules#freetronics-oled128)     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 [tinylcd.com 3.5" display](LCD-Modules#tinylcd35)          | 3.5" | 320x480 |         | SPI 8-bit |   | 
 |
-[generic 1.8" display](LCD-Modules#generic18)          | 1.8" | 128x160 | HX8353 | SPI 8-bit | A variety of sources claim its controlled by the ST7753 - This one is not| 
+[generic 1.8" display](LCD-Modules#generic18)          | 1.8" | 128x160 | | SPI 8-bit | HX8353 | A variety of sources claim its controlled by the ST7753 - This one is not
 
 #### Discontinued products
 Module                                                     | Size |  Res.   |  Touch  | Interface | Controller   | Note
