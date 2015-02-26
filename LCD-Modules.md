@@ -12,7 +12,8 @@ Module                                                     | Size |  Res.   |  T
 [ILSoft OLED](LCD-Modules#ilsoft-oled)                     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 [Freetronics OLED128](LCD-Modules#freetronics-oled128)     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 [tinylcd.com 3.5" display](LCD-Modules#tinylcd35)          | 3.5" | 320x480 |         | SPI 8-bit |   | 
-
+|
+[generic 1.8" display](LCD-Modules#generic18)          | 1.8" | 128x160 | HX8353 | SPI 8-bit | A variety of sources claim its controlled by the ST7753 - This one is not| 
 
 #### Discontinued products
 Module                                                     | Size |  Res.   |  Touch  | Interface | Controller   | Note
@@ -388,3 +389,11 @@ Product page: http://www.tinylcd.com/product.php?id_product=24
 The seller won't give up info on the LCD controller used.
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=LCD_Modules)
+
+Generic 1.8"
+------------
+![generic18](http://www.ebaypa.com/albums/20120005/sku103769-2.jpg)
+
+Product Page: None - Generic Clone of this model: http://item.taobao.com/item.htm?spm=a1z10.1-c.w4023-822319401.14.TVowVl&id=26395496586
+
+The version from eBay offers three different driver IS's,S6D02A1 / HX8353 / ST7735. 2 separate items from 2 different sellers (on different sites) both run using the HX8353.
