@@ -57,16 +57,6 @@ See for [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) more.
 FBTFT drivers as loadable modules
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
-sudo reboot
-```
-FBTFT drivers [built into](https://github.com/notro/rpi-firmware/wiki/branch:-builtin) the kernel proper (discontinued, 3.12.34)
-```bash
-sudo REPO_URI=https://github.com/notro/rpi-firmware BRANCH=builtin rpi-update
-sudo reboot
-```
-A particular commit can be installed like this:
-```bash
-sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update f5fda53ad421799c7266310d87045cab0b525dec
 ```
 
 * 2015-02-07
