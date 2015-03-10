@@ -1,5 +1,9 @@
 Some FBTFT related news
 
+- [FBTFT included in RPi Foundation kernel](https://github.com/raspberrypi/firmware/commit/b9fac65dd9ff607d0c2c4ea1bbba2bbf3fbc4a10) (*2015-02-27*)
+
+- [FBTFT in mainline Linux](https://github.com/torvalds/linux/tree/master/drivers/staging/fbtft) (*2015-01-18*)
+
 - [MinnowBoard Max: Display](http://www.mjoldfield.com/atelier/2014/12/mbmx-display.html)
 
 - [Intel Galileo: TFT screen working under Linux framebuffer driver](https://communities.intel.com/thread/49119)
