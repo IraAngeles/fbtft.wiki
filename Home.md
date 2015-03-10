@@ -71,28 +71,6 @@ sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
 ~~REPO_URI=https://github.com/notro/rpi-firmware rpi-source~~  
 ~~[Examples on how to build various modules ](https://github.com/notro/rpi-source/wiki/Examples-on-how-to-build-various-modules)~~
 
-Image Download
----------------
-
-**Discontinued**  
-2015-02-12  
-The FBTFT images are now discontinued (I don't have time to make new releases).  
-Most of the changes from the Raspian image are listed here: [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
-
-**Raspberry Pi image with FBTFT support.**  
-Wiki: https://github.com/notro/fbtft-spindle/wiki/FBTFT-image
-
-FBTFT drivers as loadable modules. See 'Step-by-step' for loading drivers.
-* [2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip](http://tronnes.org/downloads/2014-06-20-wheezy-raspbian-2014-07-25-fbtft-master-firmware.zip)
-
-FBFTF drivers are built into the kernel. More info: [branch: builtin](https://github.com/notro/rpi-firmware/wiki/branch:-builtin)
-* [2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip](http://tronnes.org/downloads/2014-06-20-wheezy-raspbian-2014-07-25-fbtft-builtin-firmware.zip)
-
-
-If you want to help out with my cost for displays and other accessories related to this project:  
-[![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](http://tronnes.org/fbtft/donate.html)   
-
-
 Step-by-step using FBTFT
 ------------------------
 Using the Adafruit 2.2" display as an example
