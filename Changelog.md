@@ -1,6 +1,9 @@
 rpi-update
 ----------
 
+* 2015-02-07
+  * Add Raspberry Pi 2 support
+
 * 2014-12-07
   * [fbtft_device: added support for waveshare32b](https://github.com/notro/fbtft/commit/e67014490a9df34b9a4bf04e49c50254aebc10a8)
   * [fbtft_device: add Tontec 3.5 support](https://github.com/notro/fbtft/commit/8116d7273be8816ce70c1a017b4466ae17e27d53)
