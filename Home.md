@@ -3,6 +3,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=0vfDifIU7gw
 " target="_blank"><img src="http://www.adafruit.com/images/ID797.jpg" title="Video: Raspberry Pi boots with Adafruit 2.2" LCD display" border="10" /></a>
 
+* [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
 * [Supported LCD modules](wiki/LCD-Modules)
 * [Raspberry Pi LCD Shields](wiki/LCD-Shields)
 * [Step-by-step using FBTFT](https://github.com/notro/fbtft/wiki#wiki-step-by-step-using-fbtft)
@@ -23,38 +24,20 @@ The FBTFT drivers are now in the Linux kernel: [drivers/staging/fbtft](https://g
 
 Install
 -------
-Raspberry Pi kernel with FBTFT support: https://github.com/notro/rpi-firmware
+The FBTFT drivers are [included](https://github.com/raspberrypi/firmware/commit/b9fac65dd9ff607d0c2c4ea1bbba2bbf3fbc4a10) in the RPI Foundation kernel and can be installed with plain ```rpi-update```.  
+There is one piece missing and that is a DMA capable SPI controller driver to get max [performance](wiki/Performance). So for fbcp and showing movies, the FBTFT kernel still has to be used.
 
-**Raspian checklist**
-- Expand the filesystem  
-  ```sudo raspi-config```
-- [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
+The following Device Tree Overlays are currently available:  
+```hy28a, hy28b, mz61581, piscreen, pitft28-resistive (pitft in DMA kernel), rpi-display, tinylcd35```
 
-The FBTFT kernel is now Device Tree enabled, following the way of the official kernel.  
-It works both with Pi1 and Pi2.  
-There are still wrinkles to iron out in the official kernel, so those will also be present in the FBTFT kernel.
+See [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) for more.
 
-To continue using fbtft_device, add to /boot/config.txt:
+To use fbtft_device instead of a DT overlay, add to /boot/config.txt:
 ```
 dtparam=spi=on
 ```
 
-With Device Tree there is no need for fbtft_device, ads7846_device and friends. Device Tree overlays can be used instead.  
-These overlays are currently available (choose one and add to config.txt):
-```
-dtoverlay=rpi-display
-dtoverlay=pitft
-dtoverlay=hy28a
-dtoverlay=hy28b
-dtoverlay=piscreen
-```
-Note: I could not get touch to work with pitft on the Pi2 (alert me if this works for someone).  
-The module ```stmpe_ts``` must loaded manually.
-
-See for [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) more.
-
-**Install**  
-FBTFT drivers as loadable modules
+**FBTFT kernel with SPI DMA**
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
 ```
