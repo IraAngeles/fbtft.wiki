@@ -9,12 +9,14 @@ These drivers will have backlight power control exposed in the sysfs filesystem.
     # Turn on backlight
     echo 0 | sudo tee /sys/class/backlight/*/bl_power
 
-Brightness is currently not supported (need a kernel PWM driver for the Raspberry Pi).
+Brightness is currently not supported (need a kernel PWM driver).
 
-Reference:
-https://www.kernel.org/doc/Documentation/ABI/stable/sysfs-class-backlight
+#### Give all users backlight control permissions
 
-Also see [Console blanking](Boot-console#console-blanking)
+/etc/udev/rules.d/backlight-permissions.rules
+```
+SUBSYSTEM=="backlight",RUN+="/bin/chmod 666 /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power"
+```
 
 #### Backlight control outside of FBTFT
 [Wiring Pi](http://wiringpi.com/) can be used to dim the backlight.
@@ -23,4 +25,8 @@ gpio -g mode 18 pwm
 gpio -g pwm 18 1023
 ```
 
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Backlight)
+**References**
+- [Console blanking](Boot-console#console-blanking)
+- [X windows backlight script](https://github.com/notro/fbtft-spindle/wiki/Appendix#x-windows-backlight-script)
+- [Documentation/ABI/stable/sysfs-class-backlight](https://www.kernel.org/doc/Documentation/ABI/stable/sysfs-class-backlight)
+- [pwm-bcm2835](https://github.com/torvalds/linux/blob/master/drivers/pwm/pwm-bcm2835.c)
