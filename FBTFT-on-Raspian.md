@@ -2,6 +2,8 @@ These are some recommendations when using FBTFT on Raspian
 
 ### Prevent the FBTFT kernel from being overwritten
 
+**Note:** Now that the official kernel has FBTFT support, this is only needed if you need SPI DMA support.
+
 Installing the official kernel will overwrite the FBTFT kernel and the display drivers will be gone.
 
 Prevent booloader package from being installed
