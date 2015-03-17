@@ -12,14 +12,28 @@ Enable Console
 --------------
 To use the display as a console, add this to the end of the line in */boot/cmdline.txt*
 
-    fbcon=map:10 fbcon=font:VGA8x8
+    fbcon=map:10
 
-Other fonts: MINI4x6, VGA8x8, Acorn8x8, PEARL8x8, ProFont6x11, 7x14, VGA8x16, SUN8x16, 10x18, SUN12x22
-
-*fbcon=rotate:1* can be used to rotate the console.
+Note: The latest FBTFT kernel does not have builtin fonts (fbcon=font:XX)
 
 [fbcon.txt](http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt#72)
 has more info.
+
+Console font
+------------
+The default console font can be too big on many small displays.
+```
+# if you use a non 8 pixel wide font, this is needed
+sudo apt-get install kbd
+
+sudo dpkg-reconfigure console-setup
+
+Encoding to use on the console: <UTF-8>
+Character set to support: <Guess optimal character set>
+Font for the console: Terminus (default is VGA)
+Font size: 6x12 (framebuffer only)
+
+```
 
 Console blanking
 ----------------
