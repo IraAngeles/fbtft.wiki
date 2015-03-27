@@ -1,6 +1,25 @@
 rpi-update
 ----------
 
+2015-03-27
+* FBTFT support is now in raspberrypi/linux.
+  This release only adds SPI DMA support on top of that.
+* pitft overlay changed name to pitft28-resistive
+* These modules are no longer present:
+  - gpio_keys_device - [DT overlay example](https://github.com/raspberrypi/linux/blob/rpi-3.18.y/arch/arm/boot/dts/tinylcd35-overlay.dts)
+  - ads7846_device - Use ads7846 DT overlay instead. See [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)
+  - gpio_mouse_device
+  - stmpe_device
+  - gpio_backlight_device
+  - rpi_power_switch
+  - spi-config
+* Builtin console fonts are not enabled (fbcon=font:XX).
+  - [sudo dpkg-reconfigure console-setup](https://github.com/notro/fbtft/wiki/Boot-console#console-font)
+* Other kconfig options no longer enabled:
+  - MOUSE_GPIO
+  - GPIO_MCP23S08
+  - DYNAMIC_DEBUG
+
 * 2015-02-07
   * Add Raspberry Pi 2 support
 
