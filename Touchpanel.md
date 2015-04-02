@@ -2,6 +2,8 @@ People with a github account can edit these pages.
 Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading.  
 Remember to add a link to the information source.
 
+**Update**: *ads7846_device* is replaced by a Device Tree overlay: [ads7846-overlay.dts](https://github.com/raspberrypi/linux/blob/rpi-3.18.y/arch/arm/boot/dts/ads7846-overlay.dts). Documented in [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README).
+
 **Update**: _ads7846_test_ is removed. [ads7846_device](https://github.com/notro/fbtft_tools/wiki/ads7846_device) is used instead together with _ads7846_  
 It has the same arguments, except for _debug_ which is now _verbose_.  
 ```text
