@@ -144,6 +144,7 @@ For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
 Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
 
 ```text
+spi_bcm2708
 fbtft_device
 ```
 Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)  
