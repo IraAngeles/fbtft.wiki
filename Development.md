@@ -10,6 +10,17 @@ S:	Maintained
 F:	drivers/staging/fbtft/
 ```
 
+[Select the recipients for your patch](https://www.kernel.org/doc/Documentation/SubmittingPatches):
+```
+$ ./scripts/get_maintainer.pl --file drivers/staging/fbtft/
+Thomas Petazzoni <thomas.petazzoni@free-electrons.com> (maintainer:FBTFT Framebuffer...)
+"Noralf Trønnes" <noralf@tronnes.org> (maintainer:FBTFT Framebuffer...)
+Greg Kroah-Hartman <gregkh@linuxfoundation.org> (supporter:STAGING SUBSYSTEM)
+devel@driverdev.osuosl.org (open list:STAGING SUBSYSTEM)
+linux-kernel@vger.kernel.org (open list)
+```
+
+
 Resources:
 - [Documentation/SubmittingPatches](https://www.kernel.org/doc/Documentation/SubmittingPatches)
 - [Documentation/SubmitChecklist](https://www.kernel.org/doc/Documentation/SubmitChecklist)
