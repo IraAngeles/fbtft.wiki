@@ -31,3 +31,4 @@ If you have made an overlay and want to share it, add a link here. [GitHub Gist]
 
 - JBTEK 3.5" LCD: https://github.com/acidjazz/jbtekoverlay
 - Waveshare 3.2"/3.5": https://github.com/swkim01/waveshare-dtoverlays
+- Elecfreaks 2.2" LCD: https://github.com/philenotfound/rpi_elecfreaks_22_tft_dt_overlay
