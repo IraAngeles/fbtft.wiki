@@ -24,13 +24,10 @@ The FBTFT drivers are now in the Linux kernel: [drivers/staging/fbtft](https://g
 
 Install
 -------
-The FBTFT drivers are [included](https://github.com/raspberrypi/firmware/commit/b9fac65dd9ff607d0c2c4ea1bbba2bbf3fbc4a10) in the Raspberry Pi Foundation kernel and can be installed with plain ```rpi-update```.  
+The FBTFT drivers are now included in the Raspberry Pi Foundation kernel and can be installed with plain ```rpi-update```.  
 There is one piece missing and that is a DMA capable SPI controller driver to get max [performance](wiki/Performance). So for fbcp and showing movies, the FBTFT kernel still has to be used.
 
-The following Device Tree Overlays are currently available:  
-```hy28a, hy28b, mz61581, piscreen, pitft28-resistive (former pitft), rpi-display, tinylcd35```
-
-See [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) for more.
+See [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) for information about Device Tree overlays.
 
 To use fbtft_device instead of a DT overlay, add to /boot/config.txt:
 ```
@@ -41,6 +38,8 @@ dtparam=spi=on
 ```bash
 sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
 ```
+2015-07-11
+* Update to 4.0.7 @ [13f82f4](https://github.com/raspberrypi/linux/commit/151dc845f920bb8f38abc0a6fc89093a913f82f4)
 
 2015-03-27
 * FBTFT support is now in raspberrypi/linux.
