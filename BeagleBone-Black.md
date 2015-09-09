@@ -84,7 +84,8 @@ $ sudo reboot
 FBTFT drivers
 -------------
 
-Follow [Out of tree build ](Out-of-tree-build) to build and install the drivers.
+~~Follow [Out of tree build ](Out-of-tree-build) to build and install the drivers.~~  
+The drivers are in [drivers/staging/fbtft](http://lxr.free-electrons.com/source/drivers/staging/fbtft/) since 4.0.
 
 Prebuilt drivers for the [bone-debian-7.5-2014-05-14-2gb](http://debian.beagleboard.org/images/bone-debian-7.5-2014-05-14-2gb.img.xz) image:
 ```
