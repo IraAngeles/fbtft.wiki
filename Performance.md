@@ -73,24 +73,17 @@ mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
 [ 1614.220047] fb_ili9340 spi0.0: Display update: 4384 kB/s (34.208 ms), fps=19 (50.019 ms)
 ```
 
-## mi0283qt-9a
-MI0283QT-9a display
+## rpi-display
+Watterott 2.8" 320x240 display (MI0283QT-9a panel)
+/boot/config.txt
+```
+dtoverlay=rpi-display,fps=50,speed=48000000,debug=32
+```
 ```text
-sudo modprobe fbtft_device name=mi0283qt-9a rotate=90 speed=16000000 debug=$((1<<5))
-mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
-[  733.962701] fb_ili9341 spi0.0: Display update: 1073 kB/s (139.677 ms), fps=5 (180.026 ms)
+$ mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
+$ dmesg
+[   51.624455] fb_ili9341 spi0.0: Display update: 4434 kB/s (33.824 ms), fps=20 (49.843 ms)
 
-sudo modprobe fbtft_device name=mi0283qt-9a rotate=90 speed=32000000 debug=$((1<<5))
-mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
-[  844.076663] fb_ili9341 spi0.0: Display update: 1599 kB/s (93.722 ms), fps=7 (139.977 ms)
-
-sudo modprobe fbtft_device name=mi0283qt-9a rotate=90 speed=32000000 debug=$((1<<5)) fps=50
-mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
-[ 1280.271310] fb_ili9341 spi0.0: Display update: 1500 kB/s (99.924 ms), fps=8 (120.015 ms)
-
-sudo modprobe fbtft_device name=mi0283qt-9a rotate=90 speed=48000000 debug=$((1<<5)) fps=50
-mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
-[ 1342.246731] fb_ili9341 spi0.0: Display update: 1538 kB/s (97.506 ms), fps=8 (120.020 ms)
 ```
 
 
