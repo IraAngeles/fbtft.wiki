@@ -3,6 +3,7 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=0vfDifIU7gw
 " target="_blank"><img src="http://www.adafruit.com/images/ID797.jpg" title="Video: Raspberry Pi boots with Adafruit 2.2" LCD display" border="10" /></a>
 
+* [Development](wiki/Development)
 * [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
 * [Supported LCD modules](wiki/LCD-Modules)
 * [Raspberry Pi LCD Shields](wiki/LCD-Shields)
@@ -18,52 +19,30 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
-**FBTFT development has moved**  
-The FBTFT drivers are now in the Linux kernel: [drivers/staging/fbtft](https://github.com/torvalds/linux/tree/master/drivers/staging/fbtft) ([details](wiki/Development)).
-
-
 Install
 -------
 The FBTFT drivers are now included in the Raspberry Pi Foundation kernel and can be installed with plain ```rpi-update```.  
-There is one piece missing and that is a DMA capable SPI controller driver to get max [performance](wiki/Performance). So for fbcp and showing movies, the FBTFT kernel still has to be used.
+
+**SPI controller driver with DMA support**  
+The [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c) driver has now gotten DMA support, so we don't need the out-of-tree [spi-bcm2708](https://github.com/notro/spi-bcm2708) anymore.
+This means that I will stop making updates to the custom FBTFT kernel.
+To maximize throughput, make sure txbuflen is 16k or 32k (default is usually 4k). This is needed because of the dma mapping/engine overhead per transfer that spi-bcm2835 has.
+```
+Device Tree: txbuflen = <32768>;
+fbtft_device txbuflen=32768
+
+# Here it is 16k
+$ dmesg | grep graphics
+[    8.547173] graphics fb1: fb_ili9341 frame buffer, 320x240, 150 KiB video memory, 16 KiB DMA buffer memory, fps=50, spi0.0 at 48 MHz
+
+```
 
 See [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and [FBTFT RPI overlays](wiki/FBTFT-RPI-overlays) for information about Device Tree overlays.
 
-To use fbtft_device instead of a DT overlay, add to /boot/config.txt:
+To use [fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device) instead of a DT overlay, add to /boot/config.txt:
 ```
 dtparam=spi=on
 ```
-
-**FBTFT kernel with SPI DMA**
-```bash
-sudo REPO_URI=https://github.com/notro/rpi-firmware rpi-update
-```
-2015-07-11
-* Update to 4.0.7 @ [13f82f4](https://github.com/raspberrypi/linux/commit/151dc845f920bb8f38abc0a6fc89093a913f82f4)
-
-2015-03-27
-* FBTFT support is now in raspberrypi/linux.
-  This release only adds SPI DMA support on top of that.
-* pitft overlay changed name to pitft28-resistive
-* These modules are no longer present:
-  - gpio_keys_device - [DT overlay example](https://github.com/raspberrypi/linux/blob/rpi-3.18.y/arch/arm/boot/dts/tinylcd35-overlay.dts)
-  - ads7846_device - Use ads7846 DT overlay instead. See [/boot/overlays/README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)
-  - gpio_mouse_device
-  - stmpe_device
-  - gpio_backlight_device
-  - rpi_power_switch
-  - spi-config
-* Builtin console fonts are not enabled (fbcon=font:XX).
-  - [sudo dpkg-reconfigure console-setup](https://github.com/notro/fbtft/wiki/Boot-console#console-font)
-* Other kconfig options no longer enabled:
-  - MOUSE_GPIO
-  - GPIO_MCP23S08
-  - DYNAMIC_DEBUG
-
-* 2015-02-07
-  * Add Raspberry Pi 2 support
-
-* [Changelog](wiki/Changelog)
 
 ~~Missing kernel modules?~~
 -----------------------
