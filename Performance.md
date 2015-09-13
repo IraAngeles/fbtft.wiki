@@ -74,7 +74,7 @@ mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 /home/pi/test.mpg
 ```
 
 ## rpi-display
-Watterott 2.8" 320x240 display (MI0283QT-9a panel)
+Watterott 2.8" 320x240 display (MI0283QT-9a panel)  
 /boot/config.txt
 ```
 dtoverlay=rpi-display,fps=50,speed=48000000,debug=32
