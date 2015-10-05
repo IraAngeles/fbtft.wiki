@@ -32,3 +32,4 @@ If you have made an overlay and want to share it, add a link here. [GitHub Gist]
 - JBTEK 3.5" LCD: https://github.com/acidjazz/jbtekoverlay
 - Waveshare 3.2"/3.5": https://github.com/swkim01/waveshare-dtoverlays
 - Elecfreaks 2.2" LCD: https://github.com/philenotfound/rpi_elecfreaks_22_tft_dt_overlay
+- Adafruit 13m: https://github.com/kenrestivo/linux/blob/3d61a22b05cbf7ac2f6b620dcd45c2fb49fb9442/arch/arm/boot/dts/overlays/adafruit13m-overlay.dts
