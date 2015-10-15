@@ -95,7 +95,7 @@ RPi                         SPI speed                        VCC = 3.3 V        
 74HC4040     fmax           maximum operating frequency      VCC = 3.3 V                20   55   -    MHz
 74HC4094     fmax           maximum frequency                VCC = 3.3 V                20   58   -    MHz
 ```
-32 MHz falls within the typical values, but fails the minimum values.
+32 MHz falls within the typical values, and exceeds the minimum values.
 
 #### STR (74HC4094)
 The 74HC4094 clocks in data on the rising edge of the clock.  
