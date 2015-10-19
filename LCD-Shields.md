@@ -3,7 +3,9 @@ Please help keep this list updated with new display shields that uses FBTFT. Add
 ## PiTFT - Assembled 480x320 3.5" TFT+Touchscreen 
 [![pitft35](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=https://www.adafruit.com/images/970x728/2097-05.jpg)](https://www.adafruit.com/products/2097)  
 Product page: https://www.adafruit.com/products/2097  
-The FBTFT kernel and image doesn't support this display. Adafruit provides it's own kernel. However, it's pretty easy to make your kernel support this yourself (at least the display portion). Simply modify "drivers/staging/fbtft/fb_ili9340.c" and change the width to 320 and height to 480 (yes, seemingly backwards, but that's because the screen is actually those dimensions and the driver rotates 90 degrees to a more traditional landscape view).
+The FBTFT kernel and image doesn't support this display. Adafruit provides it's own kernel. 
+
+However, if you want to stick to the stock kernel source, it's pretty easy to add support for this screen this yourself. Simply modify "drivers/staging/fbtft/fb_ili9340.c" and change the width to 320 and height to 480. This is seemingly backwards, but that's because the screen is actually intended to be used in portrait orientation (imagine the screen in a phone). The Linux driver rotates 90 degrees for landscape orientation. The resistive touch controller works using the "stmpe-ts" driver.
 
 ##  3.5 inch TFT Display (320x480)
 [![rpi-display](http://tronnes.org/tools/imgresize.php?width=1000&height=150&url=http://www.neosecsolutions.com//images/products/originals/28_125_display%20pcb_image%2002222.jpg)](http://www.neosecsolutions.com//index.php?cPath=17)  
