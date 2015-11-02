@@ -44,15 +44,8 @@ To use [fbtft_device](https://github.com/notro/fbtft/wiki/fbtft_device) instead 
 dtparam=spi=on
 ```
 
-~~Missing kernel modules?~~
------------------------
-~~Use [rpi-source](https://github.com/notro/rpi-source/wiki) to get the matching kernel source, making it easy to build modules.~~  
-~~Run like this:~~  
-~~REPO_URI=https://github.com/notro/rpi-firmware rpi-source~~  
-~~[Examples on how to build various modules ](https://github.com/notro/rpi-source/wiki/Examples-on-how-to-build-various-modules)~~
-
-Step-by-step using FBTFT
-------------------------
+Step-by-step using FBTFT (without Device Tree)
+----------------------------------------------
 Using the Adafruit 2.2" display as an example
 #### Enable driver
 ##### Register device (the driver will load automatically)
@@ -91,34 +84,7 @@ sudo mv /usr/share/X11/xorg.conf.d/99-fbturbo.conf ~
 con2fbmap 1 1
 ```
 
-#### Make it permanent (Debian)
-##### Driver
-Add to file [/etc/modules](http://manpages.debian.net/cgi-bin/man.cgi?query=modules&apropos=0&sektion=0&manpath=Debian+testing+wheezy&format=html&locale=en)
-```text
-fbtft_device name=adafruit22 verbose=0
-```
-
-##### Auto login and startx
-Auto login: modify file ```/etc/inittab```
-```text
-
-#1:2345:respawn:/sbin/getty --noclear 38400 tty1
-1:2345:respawn:/bin/login -f pi tty1 </dev/tty1 >/dev/tty1 2>&1
-```
-Auto startx: modify file ```/etc/rc.local```
-```text
-su -l pi -c "env FRAMEBUFFER=/dev/fb1 startx &"
-```
-Ref: http://elinux.org/RPi_Debian_Auto_Login
-
-##### Console at boot
-Add kernel argument to file ```/boot/cmdline.txt```
-```text
-fbcon=map:10
-```
-For more: [Boot console](https://github.com/notro/fbtft/wiki/Boot-console)
-
-#### Make it permanent (Arch Linux)
+#### Make it permanent (Debian Jessie, Arch Linux, systemd)
 Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
 
 ```text
@@ -130,8 +96,6 @@ Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)
 options fbtft_device name=adafruit22
 ```
 
-
-If you find bugs or have problems, please submit an [issue](https://github.com/notro/fbtft/issues).
 
  Thanks
 --------
