@@ -85,11 +85,13 @@ con2fbmap 1 1
 ```
 
 #### Make it permanent (Debian Jessie, Arch Linux, systemd)
-Add to file [/etc/modules-load.d/raspberrypi.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
-
+Add to file [/etc/modules-load.d/fbtft.conf](http://www.freedesktop.org/software/systemd/man/modules-load.d.html)  
 ```text
+spi-bcm2835
 fbtft_device
 ```
+(the auto loading of spi-bcm2835 is too late for fbtft_device to find the spi bus, so it has to be manually loaded)
+
 Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)  
 
 ```text
