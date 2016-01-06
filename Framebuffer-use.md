@@ -35,8 +35,7 @@ _scale_ is used because the movie is larger than most small displays. -3 means k
 
     mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=WIDTH:-3 test.mpg
 
-    This does not work for jessie anymore. mplayer was replaced with mplayer2 missing fbdev support.
-    Workaround for this is using SDL
+This does not work for jessie anymore. mplayer was replaced with mplayer2 missing fbdev support. Workaround for this is using SDL
 
     sudo SDL_VIDEODRIVER=fbcon SDL_FBDEV=/dev/fb1 mplayer -vo sdl -framedrop test.mpg
     
