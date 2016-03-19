@@ -1,13 +1,10 @@
-**2016-01-27**
+FBTFT is a dead end
 
-FBTFT is practically dead now.
-
-The fbdev maintainer won't accept any new fbdev drivers: [No more new fbdev drivers, please](https://lkml.org/lkml/2015/9/24/253), so it can't be moved out of staging.
-And Greg Kroah-Hartman (staging maintainer) didn't include any fbtft patches in the [[GIT PULL] Staging driver patches for 4.5-rc1](http://lkml.iu.edu/hypermail/linux/kernel/1601.1/03960.html) change set.  
+The fbdev maintainer won't accept any new fbdev drivers: [No more new fbdev drivers, please](https://lkml.org/lkml/2015/9/24/253), so fbtft can't be moved out of staging.
 This means that at some point it will be deleted, since staging is a temporary place for drivers to stay while they're cleaned up for inclusion in their proper place.
 
-I have been working on and off on a [drm](https://en.wikipedia.org/wiki/Direct_Rendering_Manager) version of fbtft and I have a hack with one display working (sort of), but it's still some work to be done before I can post some patches for review.
-This is my work so far: https://github.com/notro/tinydrm
+I have been working on and off on a [drm](https://en.wikipedia.org/wiki/Direct_Rendering_Manager) version of fbtft and I have a hack with one display working.
+This is my work so far: https://github.com/notro/tinydrm ([progress](https://github.com/notro/tinydrm/issues/2))
 
 --------------------------------
 
