@@ -397,3 +397,35 @@ Generic 1.8"
 Product Page: None - Generic Clone of this model: http://item.taobao.com/item.htm?spm=a1z10.1-c.w4023-822319401.14.TVowVl&id=26395496586
 
 The version from eBay offers three different driver IS's,S6D02A1 / HX8353 / ST7735. 2 separate items from 2 different sellers (on different sites) both run using the HX8353.
+
+Generic 7" SSD1963 controller, Parallel databus
+------------
+**Wiring**
+
+Display | Driver gpio name | RaspberryPi2 | Remark model B
+--------|------------------|--------------|-----------------------
+3.3V    |                  | 5V           | Can use 3.3V if R3 is shorted. See schematic
+GND     |                  | GND          | Ground
+5V      |                  | 5V           | Connect directly or with a apart source
+LED     | led              | 3.3V         | Can't drive backlight directly. Use transistor (50mA) or GPIO X
+RS      | dc               | GPIO3        | GPIO1 rev 2
+WR      | wr               | GPIO4        | GPIO2 rev 2
+RD      |                  | 3.3V         |
+DB0     | db00             | GPIO17       |
+DB1     | db01             | GPIO27       |
+DB2     | db02             | GPIO22       |
+DB3     | db03             | GPIO6        |
+DB4     | db04             | GPIO13       |
+DB5     | db05             | GPIO19       |
+DB6     | db06             | GPIO26       |
+DB7     | db07             | GPIO20       |
+DB8     | db08             | GPIO5        |
+DB9     | db09             | GPIO8        |
+DB10    | db10             | GPIO18       |
+DB11    | db11             | GPIO23       |
+DB12    | db12             | GPIO24       |
+DB13    | db13             | GPIO21       |
+DB14    | db14             | GPIO12       |
+DB15    | db15             | GPIO16       |
+CS      | cs               | GND          | Ground
+RST     | reset            | GPIO2        |
