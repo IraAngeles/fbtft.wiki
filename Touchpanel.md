@@ -10,8 +10,13 @@ It has the same arguments, except for _debug_ which is now _verbose_.
 sudo modprobe ads7846
 sudo modprobe ads7846_device (use the same arguments as in the examples, except for debug=>verbose)
 ```
+Add permanently in Raspbian Jessie:
 
-
+$sudo nano /boot/config.txt
+ dtparam=spi=on
+ dtoverlay=ads7846,penirq=25,speed=10000,penirq_pull=2,xohms=150
+Create the file $sudo nano /etc/modprobe.d/fbtft.conf and add this:
+ options ads7846_device swap_xy=1 cs=1 speed=2000000 model=7846 x_min=300 x_max=3800 y_min=700 y_max=3400 x_plate_ohms=60 pressure_max=255 gpio_pendown=25 keep_vref_on=1
 
 ![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
 
