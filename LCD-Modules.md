@@ -31,7 +31,7 @@ Module                                                     | Size |  Res.   |  T
 Module                 | Device            | Driver          | Interface  | FPS*| Test*| Note
 -----------------------|-------------------|-----------------|------------|-----|------|------------
 Generic driver         | flexfb            | [flexfb](flexfb)| SPI 8-bit  |     |      |
-Generic driver         | flexpfb           | flexfb          | Parallel   |     |      |
+Generic driver         | flexpfb           | flexfb          | Parallel   |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Adafruit 1.3           | adafruit13m       | fb_ssd1306      | SPI 8-bit  |     | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Adafruit 1.8           | adafruit18        | fb_st7735r      | SPI 8-bit  |     |      |
 Adafruit 1.8 Green tab | adafruit18_green  | fb_st7735r      | SPI 8-bit  |     |      | 
@@ -401,7 +401,8 @@ The version from eBay offers three different driver IS's,S6D02A1 / HX8353 / ST77
 Generic 7" SSD1963 controller, Parallel databus
 ------------
 ![generic7](http://i.ebayimg.com/images/g/fdkAAOxyLiJR38Bh/s-l300.jpg)
-Product page: http://www.sainsmart.com/sainsmart-7-7-inch-tft-lcd-display-cpld-sdram-800x480-for-arduino-uno-mega2560.html
+
+Product page: http://www.ebay.com/itm/PCB-7-TFT-LCD-SSD1963-Touch-/370853025098?_ul=KZ
 
 **Wiring**
 
@@ -432,3 +433,16 @@ DB14    | db14             | GPIO12       |
 DB15    | db15             | GPIO16       |
 CS      | cs               | GND          | Ground
 RST     | reset            | GPIO2        |
+
+#### Touch
+[Touchpanel](Touchpanel)
+
+**Wiring**
+
+Display | RaspberryPi2 | Note modelB
+--------|--------------|-----------------------
+T_CLK   | SCLK         |
+T_DIN   | MOSI         |
+T_DOUT  | MISO         |
+T_CS    | CE1          |
+T_IRQ   | GPIO25       | Set default RB Jessie
