@@ -21,6 +21,9 @@ $sudo nano /boot/config.txt
 Create the file $sudo nano /etc/modprobe.d/fbtft.conf and add this:
 
  options ads7846_device swap_xy=1 cs=1 speed=2000000 model=7846 x_min=300 x_max=3800 y_min=700 y_max=3400 x_plate_ohms=60 pressure_max=255 gpio_pendown=25 keep_vref_on=1
+
+Create file sudo nano /etc/modules-load.d/fbtft.conf and add this:
+ ads7846
 ```
 
 ![touchpanel](http://www.orientlcd.com/v/vspfiles/photos/JAZZ-AT-1.jpg)
