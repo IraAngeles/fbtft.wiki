@@ -400,6 +400,9 @@ The version from eBay offers three different driver IS's,S6D02A1 / HX8353 / ST77
 
 Generic 7" SSD1963 controller, Parallel databus
 ------------
+![generic7](http://i.ebayimg.com/images/g/fdkAAOxyLiJR38Bh/s-l300.jpg)
+Product page: http://www.sainsmart.com/sainsmart-7-7-inch-tft-lcd-display-cpld-sdram-800x480-for-arduino-uno-mega2560.html
+
 **Wiring**
 
 Display | Driver gpio name | RaspberryPi2 | Remark model B
