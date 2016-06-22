@@ -19,18 +19,15 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
 
-Install
--------
-The FBTFT drivers are now included in the Raspberry Pi Foundation kernel and can be installed with plain ```rpi-update```.  
+Raspberry Pi SPI DMA
+--------------------
 
-**SPI controller driver with DMA support**  
-The [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c) driver has now gotten DMA support, so we don't need the out-of-tree [spi-bcm2708](https://github.com/notro/spi-bcm2708) anymore.
-This means that I will stop making updates to the custom FBTFT kernel.
-To maximize throughput, make sure txbuflen is 16k or 32k (default is usually 4k). This is needed because of the dma mapping/engine overhead per transfer that spi-bcm2835 has.
+To maximize throughput, make sure txbuflen is 16k or 32k (default is usually 4k). This is needed because of the DMA mapping/engine overhead per transfer that [spi-bcm2835](http://lxr.free-electrons.com/source/drivers/spi/spi-bcm2835.c) has.
+
+Device Tree: ```txbuflen = <32768>;```  
+fbtft_device: ```txbuflen=32768```
+
 ```
-Device Tree: txbuflen = <32768>;
-fbtft_device txbuflen=32768
-
 # Here it is 16k
 $ dmesg | grep graphics
 [    8.547173] graphics fb1: fb_ili9341 frame buffer, 320x240, 150 KiB video memory, 16 KiB DMA buffer memory, fps=50, spi0.0 at 48 MHz
