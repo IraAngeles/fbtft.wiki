@@ -172,6 +172,7 @@ Install [service](https://gist.github.com/notro/eac0fec51cac67bb99c7)
 ```
 sudo wget -O /etc/init.d/fbcp https://gist.github.com/notro/eac0fec51cac67bb99c7/raw/4804a36459db10b17d35451d98d4573a045084be/fbcp
 sudo chmod +x /etc/init.d/fbcp
+sudo update-rc.d fbcp defaults
 
 ```
 More: https://github.com/notro/fbtft-spindle/wiki/FBTFT-image#fbcp---framebuffer-copy
