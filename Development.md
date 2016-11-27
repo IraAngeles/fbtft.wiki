@@ -1,7 +1,8 @@
 FBTFT is a dead end
 
 The fbdev maintainer won't accept any new fbdev drivers: [No more new fbdev drivers, please](https://lkml.org/lkml/2015/9/24/253), so fbtft can't be moved out of staging.
-This means that at some point it will be deleted, since staging is a temporary place for drivers to stay while they're cleaned up for inclusion in their proper place.
+Greg Kroah-Hartman has stated that he will keep fbtft in staging [until a matching DRM driver is present in the tree](https://lists.freedesktop.org/archives/dri-devel/2016-November/124764.html).
+Patches are still accepted.
 
 I have been working on and off on a [drm](https://en.wikipedia.org/wiki/Direct_Rendering_Manager) version of fbtft and I have a hack with one display working.
 This is my work so far: https://github.com/notro/tinydrm ([progress](https://github.com/notro/tinydrm/issues/2))
