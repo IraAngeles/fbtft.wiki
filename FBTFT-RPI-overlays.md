@@ -9,7 +9,7 @@ chmod +x dtc.sh
 
 Compile dtb and put it directly into it's destination:
 ```
-sudo dtc -@ -I dts -O dtb -o /boot/overlays/foo-overlay.dtb foo-overlay.dts
+sudo dtc -@ -I dts -O dtb -o /boot/overlays/foo.dtbo foo-overlay.dts
 ```
 
 Load the overlay by adding this to /boot/config.txt:
@@ -19,10 +19,10 @@ dtoverlay=foo
 Then reboot to load the overlay.
 
 **Refs:**
-- [Example FBTFT overlays](https://github.com/notro/fbtft/tree/master/dts/overlays/rpi)
+- Official Raspberry Pi docs: [Device Trees, Overlays and Parameters](https://github.com/raspberrypi/documentation/blob/master/configuration/device-tree.md)
+- Info about all official overlays: /boot/overlays/README
+- DT overlay source: [arch/arm/boot/dts/overlays](https://github.com/raspberrypi/linux/tree/rpi-4.9.y/arch/arm/boot/dts/overlays) (this is for 4.9, make sure to pick the right version)
 - This is from my earlier work on DT, and can be used as a source for info on displays that don't have an overlay yet: https://github.com/notro/fbtft/blob/master/dts/rpi.dts
-- [Device Trees, Overlays and Parameters](https://github.com/raspberrypi/documentation/blob/master/configuration/device-tree.md)
-- /boot/overlays/README
 
 
 ## Overlays
