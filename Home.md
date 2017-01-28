@@ -73,7 +73,7 @@ FRAMEBUFFER=/dev/fb1 startx
 ```
 Note: You might need to move an xorg config out of the way if X doesn't start:
 ```
-sudo mv /usr/share/X11/xorg.conf.d/99-fbturbo.conf ~
+sudo mv /usr/share/X11/xorg.conf.d/{,.}99-fbturbo.conf
 ```
 
 ##### Console
