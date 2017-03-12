@@ -4,8 +4,8 @@ The fbdev maintainer won't accept any new fbdev drivers: [No more new fbdev driv
 Greg Kroah-Hartman has stated that he will keep fbtft in staging [until a matching DRM driver is present in the tree](https://lists.freedesktop.org/archives/dri-devel/2016-November/124764.html).
 Patches are still accepted.
 
-I have been working on and off on a [drm](https://en.wikipedia.org/wiki/Direct_Rendering_Manager) version of fbtft and I have a hack with one display working.
-This is my work so far: https://github.com/notro/tinydrm ([progress](https://github.com/notro/tinydrm/issues/2))
+There is now a base in place for converting fbtft to drm: [drivers/gpu/drm/tinydrm](https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/tinydrm)  
+Wiki: https://github.com/notro/tinydrm/wiki
 
 --------------------------------
 
