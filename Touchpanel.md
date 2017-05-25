@@ -1,4 +1,4 @@
-People with a github account can edit these pages.  
+People with a github account can edit these pages..  
 Please help advancing the knowledge on this subject. Add your experience with a particular display under it's own heading.  
 Remember to add a link to the information source.
 
