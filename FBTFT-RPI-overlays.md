@@ -1,12 +1,5 @@
 How to make your own Device Tree overlay for the Raspberry Pi
 
-Get dtc compiler with overlay support:
-```
-wget -c https://raw.githubusercontent.com/RobertCNelson/tools/master/pkgs/dtc.sh
-chmod +x dtc.sh
-./dtc.sh
-```
-
 Compile dtb and put it directly into it's destination:
 ```
 sudo dtc -@ -I dts -O dtb -o /boot/overlays/foo.dtbo foo-overlay.dts
