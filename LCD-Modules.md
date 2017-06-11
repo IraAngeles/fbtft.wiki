@@ -12,7 +12,6 @@ Module                                                     | Size |  Res.   |  T
 [ILSoft OLED](LCD-Modules#ilsoft-oled)                     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 [Freetronics OLED128](LCD-Modules#freetronics-oled128)     | 1.5" | 128x128 |         | SPI 8-bit | [SSD1351](http://www.4dsystems.com.au/downloads/micro-OLED/OLED-128/Docs/Pdf/SSD1351-Revision%201.3.pdf)          |
 [tinylcd.com 3.5" display](LCD-Modules#tinylcd35)          | 3.5" | 320x480 |         | SPI 8-bit |   | 
-|
 [generic 1.8" display](LCD-Modules#generic18)          | 1.8" | 128x160 | | SPI 8-bit | HX8353 | A variety of sources claim its controlled by the ST7753 - This one is not
 
 #### Discontinued products
@@ -39,7 +38,7 @@ Adafruit 2.2 new       | adafruit22a       | fb_ili9340      | SPI 8-bit  |     
 Adafruit 2.2           | adafruit22        | fb_hx8340bn     | SPI 9/8-bit|  16 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28A                  | hy28a             | fb_ili9320      | SPI 8-bit  |  20 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 HY28B                  | hy28b             | fb_ili9325      | SPI 8-bit  |     |      |
-                       | fb_hx8353d        | fb_hx8353d      |            |     |      |
+?                      | fb_hx8353d        | fb_hx8353d      |            |     |      |
 Freetronics OLED128    | freetronicsoled128| fb_ssd1351      | SPI 8-bit  |     |      |
 ITDB02-2.8             | itdb28            | fb_ili9325      | Par. 8-bit |  19 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 ITDB02-2.8             | itdb28_spi        | fb_ili9325      | SPI 8-bit  |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
@@ -50,9 +49,9 @@ ILSoft OLED            | pioled            | fb_ssd1351      | SPI 8-bit  |  31 
 Sainsmart 1.8          | sainsmart18       | fb_st7735r      | SPI 8-bit  |  30 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
 Sainsmart 3.2          | sainsmart32_spi   | fb_ssd1289      | SPI 8-bit  |  12 | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) | Use [interface circuit](SPI-interface-circuit)
 Sainsmart 3.2          | sainsmart32       | fb_ssd1289      | Par. 16-bit|  11 |      |
-                       | ssd1331           | fb_ssd1331      |            |     |      |
+?                      | ssd1331           | fb_ssd1331      |            |     |      |
 tinylcd.com 3.5" display | tinylcd35       | fb_tinylcd      | SPI 8-bit  | 12  | ![ok](http://icons.iconarchive.com/icons/famfamfam/silk/16/tick-icon.png) |
-                       | tm022hdh26        | fb_ili9341      | SPI 8-bit  |     |      |
+?                      | tm022hdh26        | fb_ili9341      | SPI 8-bit  |     |      |
 
 *- I have these displays available for testing.  
 
