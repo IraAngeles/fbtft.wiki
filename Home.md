@@ -1,7 +1,6 @@
 Linux Framebuffer drivers for small TFT LCD display modules.
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=0vfDifIU7gw
-" target="_blank"><img src="http://www.adafruit.com/images/ID797.jpg" title="Video: Raspberry Pi boots with Adafruit 2.2" LCD display" border="10" /></a>
+[![Video: Raspberry Pi boots with Adafruit 2.2" LCD display](http://www.adafruit.com/images/ID797.jpg)](http://www.youtube.com/watch?feature=player_embedded&v=0vfDifIU7gw)
 
 * [Development](wiki/Development)
 * [FBTFT on Raspian](wiki/FBTFT-on-Raspian)
@@ -105,9 +104,5 @@ Without the help from other people, this project would not exist
 * [Texy](http://www.raspberrypi.org/forums/memberlist.php?mode=viewprofile&u=12676) has provided much input and testing that have helped move this project forward
 * Derek Campbell did the work to implement DMA
 * Several people have provided drivers and improvements
-* [Donations](http://tronnes.org/fbtft/donate.html) have helped me buy displays and accessories
 
 Also thanks to people that help answering questions about FBTFT.
-
-
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Home)
