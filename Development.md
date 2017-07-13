@@ -16,7 +16,6 @@ Development in this github repo has ceased and moved to the [staging tree](https
 ```
 FBTFT Framebuffer drivers
 M:	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-M:	Noralf Trønnes <noralf@tronnes.org>
 S:	Maintained
 F:	drivers/staging/fbtft/
 ```
@@ -25,7 +24,6 @@ F:	drivers/staging/fbtft/
 ```
 $ ./scripts/get_maintainer.pl --file drivers/staging/fbtft/
 Thomas Petazzoni <thomas.petazzoni@free-electrons.com> (maintainer:FBTFT Framebuffer...)
-"Noralf Trønnes" <noralf@tronnes.org> (maintainer:FBTFT Framebuffer...)
 Greg Kroah-Hartman <gregkh@linuxfoundation.org> (supporter:STAGING SUBSYSTEM)
 devel@driverdev.osuosl.org (open list:STAGING SUBSYSTEM)
 linux-kernel@vger.kernel.org (open list)
