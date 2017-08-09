@@ -229,7 +229,7 @@ To accept input from a touchscreen we have to use the event interface of the Lin
 We use the ioctl capabilities of the event interface, in addition to the normal read and write calls to get information from the touchscreen.
 The URL below explains how to use the touchscreen within your own programs using C as well as writing  directly to the framebuffer. It also includes example code.
 
-* http://marks-space.com/2013/09/07/programming-a-touchscreen-on-the-raspberry-pi
+* http://ozzmaker.com/programming-a-touchscreen-on-the-raspberry-pi/
 
 
 ## References
