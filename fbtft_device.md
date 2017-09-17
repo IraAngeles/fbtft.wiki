@@ -14,7 +14,7 @@ Some ways a Linux device can be created:
 * In the platform or board file  
   When the information changes, the kernel has to be rebuilt.
 * [Device Tree](http://www.mjmwired.net/kernel/Documentation/devicetree/usage-model.txt)  
-  Not supported in Raspian.
+  Supported on later version of raspbian ([more details](https://www.raspberrypi.org/documentation/configuration/device-tree.md))
 * A bus driver detects a new hardware device on the bus, and creates a matching Linux device.  
   A bus like SPI, doesn't have enumeration capabilities. The same goes for GPIOs.
 * A kernel module
