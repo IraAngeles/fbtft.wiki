@@ -88,6 +88,8 @@ fbtft_device
 ```
 (the auto loading of spi-bcm2835 is too late for fbtft_device to find the spi bus, so it has to be manually loaded)
 
+Note: If the display is connected to SPI1, load the driver _spi-bcm2835aux_ instead of _spi-bcm2835_
+
 Add to file [/etc/modprobe.d/fbtft.conf](http://linux.die.net/man/5/modprobe.d)  
 
 ```text
@@ -106,3 +108,5 @@ Without the help from other people, this project would not exist
 * Several people have provided drivers and improvements
 
 Also thanks to people that help answering questions about FBTFT.
+
+***
