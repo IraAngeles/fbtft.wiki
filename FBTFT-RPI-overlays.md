@@ -14,7 +14,7 @@ Then reboot to load the overlay.
 **Refs:**
 - Official Raspberry Pi docs: [Device Trees, Overlays and Parameters](https://github.com/raspberrypi/documentation/blob/master/configuration/device-tree.md)
 - Info about all official overlays: /boot/overlays/README
-- DT overlay source: [arch/arm/boot/dts/overlays](https://github.com/raspberrypi/linux/tree/rpi-4.9.y/arch/arm/boot/dts/overlays) (this is for 4.9, make sure to pick the right version)
+- DT overlay source: [arch/arm/boot/dts/overlays](https://github.com/raspberrypi/linux/tree/rpi-4.19.y/arch/arm/boot/dts/overlays) (this is for 4.19, make sure to pick the right version)
 - This is from my earlier work on DT, and can be used as a source for info on displays that don't have an overlay yet: https://github.com/notro/fbtft/blob/master/dts/rpi.dts
 
 
