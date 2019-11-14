@@ -14,9 +14,19 @@ Linux Framebuffer drivers for small TFT LCD display modules.
 * [Backlight](wiki/Backlight)
 * [Touchpanel](wiki/Touchpanel)
 * [Source code](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft?h=staging-testing)
-* [News](wiki/News)
 
 For a list of all wikipages see [Pages](https://github.com/notro/fbtft/wiki/_pages)
+
+fbtft_device and flexfb are gone in 5.4
+---------------------------------------
+
+* fbtft_device was removed because the gpio code had been reworked without fixing up fbtft_device so it didn't work. fbtft_device was never intended to be included in mainline and has survived for this long since "no-one" knew that it was a pure device adder module, which doesn't belong in mainline.
+
+* flexfb was removed because it will never be ported to the DRM graphics subsystem due to its nature. The ```init=``` DT property is not accepted.
+
+* fbtft will now only work with Device Tree due to the above mentioned disruptive gpio rework.
+
+* fbtft is currently listed as orphaned in MAINTANERS so it doesn't have someone looking after it, at least officially.
 
 Raspberry Pi SPI DMA
 --------------------
