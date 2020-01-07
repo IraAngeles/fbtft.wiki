@@ -1,6 +1,6 @@
 Generic driver for various LCD Controllers.
 
-**Note:** This approach to _one driver to rule them all_, has been abandoned. Now it is the usual one driver per chip.
+**Note:** flexfb is not available starting from Linux 5.4
 
 This driver tries to be a solution for the many LCD Controllers available, without having to write drivers for them all.  
 One strength is that it is runtime configurable. Download image and start using with an "unsupported" display.
