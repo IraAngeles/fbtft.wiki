@@ -1,5 +1,7 @@
 **fbtft_device** is a kernel module for registering FBTFT devices.
 
+**Note**: fbtft_device is not available starting from Linux 5.4
+
 Background
 ----------
 
